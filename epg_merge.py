@@ -197,41 +197,35 @@ def publish(data, report, now):
     if previous:
         if previous.get(".tag")!="file":
             raise ValueError("EPG destination not a file")
-        # One-time replacement of the unrelated it999 archive uploaded by hand.
-        # Match Dropbox's content hash AND size; any other file keeps the full guard.
-        if (previous.get("size")==43529353 and previous.get("content_hash")
-                =="24be067a8ea222a3ba9ba4295c1f3c37ff71c9a05a9463f12b9f0cc0603bf12c"):
-            report["publication"]="replacing_verified_it999_upload"
-        else:
-            # Preserve the old guide if still useful and new coverage has collapsed.
-            headers={"Authorization":"Bearer "+token,"Dropbox-API-Arg":json.dumps({"path":previous["id"]})}
+        # Preserve the old guide if still useful and new coverage has collapsed.
+        headers={"Authorization":"Bearer "+token,"Dropbox-API-Arg":json.dumps({"path":previous["id"]})}
+        try:
+            with urlopen(Request("https://content.dropboxapi.com/2/files/download",headers=headers,method="POST"),timeout=45) as resp:
+                old=resp.read(LIMIT+1)
+        except HTTPError as exc:
+            if exc.code not in (401,403):
+                raise
+            exc.close()
+            direct=direct_link()
+            if not direct:
+                report["publication"]="blocked_previous_file_read"
+                raise PublishError("Dropbox token cannot read previous guide. Set GWZ_EPG_URL or grant files.content.read; previous guide untouched.") from None
+            with urlopen(Request(direct,headers={"User-Agent":"GWZ-EPG/1.0"}),timeout=45) as resp:
+                old=resp.read(LIMIT+1)
+            if content_hash(old)!=previous.get("content_hash"):
+                raise PublishError("Public link does not match previous Dropbox file; previous guide untouched.")
+        if len(old)>LIMIT:
+            raise ValueError("previous guide too large")
+        oldroot=ET.fromstring(gzip.decompress(old))
+        live=set()
+        for p in oldroot.findall("programme"):
             try:
-                with urlopen(Request("https://content.dropboxapi.com/2/files/download",headers=headers,method="POST"),timeout=45) as resp:
-                    old=resp.read(LIMIT+1)
-            except HTTPError as exc:
-                if exc.code not in (401,403):
-                    raise
-                exc.close()
-                direct=direct_link()
-                if not direct:
-                    report["publication"]="blocked_previous_file_read"
-                    raise PublishError("Dropbox token cannot read previous guide. Set GWZ_EPG_URL or grant files.content.read; previous guide untouched.") from None
-                with urlopen(Request(direct,headers={"User-Agent":"GWZ-EPG/1.0"}),timeout=45) as resp:
-                    old=resp.read(LIMIT+1)
-                if content_hash(old)!=previous.get("content_hash"):
-                    raise PublishError("Public link does not match previous Dropbox file; previous guide untouched.")
-            if len(old)>LIMIT:
-                raise ValueError("previous guide too large")
-            oldroot=ET.fromstring(gzip.decompress(old))
-            live=set()
-            for p in oldroot.findall("programme"):
-                try:
-                    if date(p.get("stop"))>now and date(p.get("start"))<now+timedelta(hours=24):
-                        live.add(p.get("channel"))
-                except ValueError:
-                    pass
-            if report["covered_keys"]<len(live)*0.7:
-                raise ValueError("fresh coverage dropped >30%; previous file retained")
+                if date(p.get("stop"))>now and date(p.get("start"))<now+timedelta(hours=24):
+                    live.add(p.get("channel"))
+            except ValueError:
+                pass
+        if report["covered_keys"]<len(live)*0.7:
+            raise ValueError("fresh coverage dropped >30%; previous file retained")
     mode={".tag":"update","update":previous["rev"]} if previous else {".tag":"add"}
     arg={"path":path,"mode":mode,"autorename":False,"mute":True,"strict_conflict":True}
     uploaded=request_json("https://content.dropboxapi.com/2/files/upload",data,{
