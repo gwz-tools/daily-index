@@ -1084,12 +1084,25 @@ def first_existing_group(groups, *names):
 
 
 def filter_source_groups(entries, source):
-    """Exclude source-specific promo entries before language and playback checks."""
-    allowed = source.get('include_groups')
-    if allowed is None:
-        return entries
-    allowed_keys = {group_key(name) for name in allowed}
-    return [entry for entry in entries if group_key(entry.group) in allowed_keys]
+    """Keep only explicitly selected channels from a supplemental catalog."""
+    allowed_groups = source.get('include_groups')
+    allowed_ids = source.get('include_tvg_ids')
+    excluded_hosts = source.get('exclude_url_hosts', [])
+    group_keys = {group_key(name) for name in allowed_groups or []}
+    ids = {name.casefold() for name in allowed_ids or []}
+    hosts = {host.casefold() for host in excluded_hosts}
+    result = []
+    for entry in entries:
+        if allowed_groups is not None and group_key(entry.group) not in group_keys:
+            continue
+        if allowed_ids is not None and entry.tvg_id.casefold() not in ids:
+            continue
+        if urlsplit(entry.url).hostname and urlsplit(entry.url).hostname.casefold() in hosts:
+            continue
+        if source.get('target_group'):
+            entry.group = source['target_group']
+        result.append(entry)
+    return result
 
 
 def source_group_target(group, groups):

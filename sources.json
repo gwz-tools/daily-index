@@ -16,8 +16,28 @@
       "name": "[loganet] kids",
       "url": "https://raw.githubusercontent.com/loganettv/playlists/refs/heads/main/kids.m3u",
       "trusted_russian": true,
-      "include_groups": ["Детям"],
+      "include_groups": [
+        "Детям"
+      ],
       "max_source_bytes": 262144
+    },
+    {
+      "name": "[iptv-org] Russian kids",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ru.m3u",
+      "trusted_russian": true,
+      "include_tvg_ids": [
+        "BabyTime.ru@SD",
+        "CartoonClassics.ru@SD",
+        "GulliGirl.ru@SD",
+        "Nickelodeon.ru@SD",
+        "RUTVKids.ru@SD",
+        "STSkids.ru@SD"
+      ],
+      "exclude_url_hosts": [
+        "stream8.cinerama.uz"
+      ],
+      "target_group": "Детские",
+      "max_source_bytes": 1048576
     },
     {
       "name": "[loganet] strawberry",
