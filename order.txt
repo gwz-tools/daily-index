@@ -552,24 +552,54 @@ UTV
 Москва Доверие
 
 [🧸 Детские]
-СТС Kids HD
+Мульт
 Мульт HD
+Ani
+Anime KIDS
+Cartoon Classics
+Cartoon Network RU
+Cartoonito
+Disney Junior
+Disney Junior IL
+FAN HD
+Gulli Girl
+JimJam
+KIDS TV HD
+MiniJam HD
+Nick Jr.
+Nickelodeon
+Nickelodeon HD
+Nicktoons
+TiJi
+ducktv HD
+В гостях у сказки
+Детский мир HD
+Капитан Фантастика HD
+Карусель
+Карусель HD
+КиноМульт
+Лёва
+Мама
 Мультиландия
-O! / О!
+Мультимузыка
 О!
 Рыжий
-Детский Мир HD
+СТС KIDS HD
+Сказки Зайки
+Смайлик ТВ
+Советские Мультфильмы
+Солнце
+Супергерои
+Тарарам! HD
+Телеканал Пингвин
+Тип-Топ HD
+Уникум
+Чижик HD
+O! / О!
 В гостях у сказки HD
 Уникум HD
 Радость моя
-Мама
-Ani
-Gulli Girl
-Капитан Фантастика HD
-Супергерои
-Мультимузыка
 Наше Аниме
-Советские мультфильмы
 СоюзМультфильм
 Смотрим 100% Детское
 Маша и медведь
@@ -590,13 +620,10 @@ Sky2000 MultSU
 МультСезон
 Мультфильмы
 Наше Детство
-Смайлик ТВ
 Тамыр
 Чип и Дейл
 Cartoon Network
 Nick Jr
-Nickelodeon HD
-Tiji
 Aqlvoy
 Aqlvoy TV UZ
 BABY TIME
@@ -608,16 +635,12 @@ Duck TV
 Gulli
 iTV Kids
 Jim jam
-JimJam
 Kids TV
 Mimi TV
 NikNik-TV
 Tiji TV
-Nickelodeon
-Nick Jr.
 Disney Channel
 Канал Солнце
-Лёва
 
 [🏒 Хоккей]
 КХЛ ТВ HD

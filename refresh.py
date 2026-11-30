@@ -1097,7 +1097,7 @@ def filter_source_groups(entries, source):
             continue
         if allowed_ids is not None and entry.tvg_id.casefold() not in ids:
             continue
-        if urlsplit(entry.url).hostname and urlsplit(entry.url).hostname.casefold() in hosts:
+        if hosts and urlsplit(entry.url).hostname in hosts:
             continue
         if source.get('target_group'):
             entry.group = source['target_group']
