@@ -1858,7 +1858,7 @@ def published_fixed_prefix(fixed_text):
         result.append(''.join(rows))
 
     # Put navigable copies of the protected feeds into their thematic folders.
-    # The original Rutube/WINK/Sportkompleks records and playback headers stay
+    # The original Rutube/WINK records and playback headers stay
     # intact; only exact channel names are promoted, never cameras or lookalikes.
     promotions = {
         ('▶️ Rutube (VPN)', 'Волейбол'): '⚽ Спорт',
@@ -1866,17 +1866,9 @@ def published_fixed_prefix(fixed_text):
         ('▶️ Rutube (VPN)', 'NHL Network [US]'): '⚽ Спорт',
         ('▶️ Rutube (VPN)', 'Marvel'): '🎬 Кино',
         ('📺 Общие каналы WINK 🇷🇺', 'Матч ТВ'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'КХЛ ТВ HD'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'КХЛ PRIME'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'КХЛ'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Матч! Футбол 3'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Футбол'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Мяч'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Старт HD'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Setanta Sports 1'): '⚽ Спорт',
-        ('🏆 Спорткомплекс', 'Setanta Sports 2'): '⚽ Спорт',
     }
     promoted = set()
+    promoted_records = set()
     for record in records:
         first_line = record.split('\n', 1)[0]
         group_match = re.search(r'group-title="([^"]+)"', first_line)
@@ -1890,11 +1882,13 @@ def published_fixed_prefix(fixed_text):
                    for row in record.splitlines()):
             continue
         promoted.add(key)
-        result.append(record.replace(
+        promoted_record = record.replace(
             'group-title="' + key[0] + '"',
             'group-title="' + target + '"',
             1
-        ))
+        )
+        promoted_records.add(promoted_record)
+        result.append(promoted_record)
 
     # Keep thematic sport folders contiguous; the promoted favorites lead Sport.
     sport_groups = ('⚽ Спорт', '🏒 Хоккей', '⚽ Футбол')
@@ -1910,11 +1904,7 @@ def published_fixed_prefix(fixed_text):
         )
         result = [record for record in result if record not in sports]
         sport_favorites = (
-            'Волейбол', 'КХЛ ТВ HD', 'КХЛ PRIME', 'КХЛ',
-            'Матч! Футбол 3', 'Футбол', 'Матч ТВ HD',
-            'Матч ТВ', 'Мяч', 'Старт HD',
-            'Setanta Sports 1', 'Setanta Sports 2',
-            'NHL Network [US]'
+            'Волейбол', 'Матч ТВ HD', 'Матч ТВ', 'NHL Network [US]'
         )
         def pinned_sport_order(record):
             line = record.split('\n', 1)[0]
@@ -1932,7 +1922,8 @@ def published_fixed_prefix(fixed_text):
                 0 if re.search(r'prime|прайм|\\bhd\\b', name, re.I)
                 else 1
             ) if group_rank == 1 else 0
-            return group_rank, favorite_rank, hockey_rank
+            promoted_rank = 0 if record in promoted_records else 1
+            return group_rank, promoted_rank, favorite_rank, hockey_rank
         result[first:first] = sorted(sports, key=pinned_sport_order)
     return ''.join(result)
 

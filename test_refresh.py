@@ -41,17 +41,17 @@ class PolicyTests(unittest.TestCase):
         self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', out)
         self.assertIn('group-title="⚽ Спорт",Матч ТВ', out)
         self.assertIn('group-title="⚽ Спорт",Волейбол', out)
-        self.assertIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
+        self.assertNotIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
         self.assertIn('group-title="🎬 Кино",Marvel', out)
         self.assertEqual(out.count('https://example.org/marvel.m3u8'), 2)
         self.assertEqual(out.count('#EXTVLCOPT:http-user-agent=Browser/1'), 2)
-        self.assertEqual(out.count('#EXTINF:'), 8)
+        self.assertEqual(out.count('#EXTINF:'), 7)
         sports = [
             line.split(',', 1)[-1]
             for line in out.splitlines()
             if line.startswith('#EXTINF:') and 'group-title="⚽ Спорт"' in line
         ]
-        self.assertEqual(sports[:3], ['Волейбол', 'КХЛ ТВ HD', 'Матч ТВ'])
+        self.assertEqual(sports[:2], ['Волейбол', 'Матч ТВ'])
 
     def test_marvel_rutube_remains_in_fixed_prefix(self):
         fixed = Path('fixed_prefix.m3u').read_text(encoding='utf-8')
@@ -315,7 +315,7 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn('group-title="🏆 Спорткомплекс"', published)
         self.assertIn('http://8.8.8.8/khl', published)
         self.assertIn('group-title="📷 Камеры"', published)
-        self.assertEqual(fixed.count('#EXTINF:') + 1, published.count('#EXTINF:'))
+        self.assertEqual(fixed.count('#EXTINF:'), published.count('#EXTINF:'))
         self.assertIn('group-title="🏆 Спорткомплекс"', fixed)
 
     def test_russia_one_keeps_only_base_and_nine_shifts(self):
