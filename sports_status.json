@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-02T21:02:36.273291+00:00",
+  "checked_at": "2026-12-03T10:34:23.633635+00:00",
   "original_sports": 38,
   "probed_unique_sports": 33,
   "verified_sports": 4,
   "excluded_sports": 34,
   "duplicates": 0,
   "reasons": {
-    "decode_failed": 6,
+    "decode_failed": 4,
     "encrypted_hls": 4,
     "http_401": 5,
     "http_403": 2,
@@ -15,6 +15,7 @@
     "missing_audio_video": 1,
     "network_failed": 3,
     "no_working_variant": 4,
+    "probe_error": 2,
     "query_parameters": 6
   },
   "original_sha256": "6c1e8dd7ab653b7073886fc1955226f081d2cb45fe4260aa0401633ee3721a26",
