@@ -20,6 +20,39 @@ class PolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(r.Reject, 'known_static_promo'):
             r.check_stream('https://stream8.cinerama.uz/1235/tracks-v1a1/mono.m3u8', Fetcher())
 
+    def test_promoted_rutube_wink_sport_and_marvel_keep_originals(self):
+        fixed = (
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="📺 Общие каналы WINK 🇷🇺",Матч ТВ\n'
+            '#EXTVLCOPT:http-user-agent=WINK/1\n'
+            'https://example.org/match.m3u8\n'
+            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Волейбол\n'
+            '#EXTVLCOPT:http-user-agent=WINK/1\n'
+            'https://example.org/volley.m3u8\n'
+            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Marvel\n'
+            '#EXTVLCOPT:http-user-agent=Browser/1\n'
+            'https://example.org/marvel.m3u8\n'
+            '#EXTINF:-1 group-title="🏆 Спорткомплекс",КХЛ ТВ HD\n'
+            'https://example.org/khl.m3u8\n'
+        )
+        out = r.published_fixed_prefix(fixed)
+        self.assertIn('group-title="📺 Общие",Матч ТВ', out)
+        self.assertIn('group-title="▶️ Rutube (VPN)",Волейбол', out)
+        self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', out)
+        self.assertIn('group-title="⚽ Спорт",Матч ТВ', out)
+        self.assertIn('group-title="⚽ Спорт",Волейбол', out)
+        self.assertIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
+        self.assertIn('group-title="🎬 Кино",Marvel', out)
+        self.assertEqual(out.count('https://example.org/marvel.m3u8'), 2)
+        self.assertEqual(out.count('#EXTVLCOPT:http-user-agent=Browser/1'), 2)
+        self.assertEqual(out.count('#EXTINF:'), 8)
+        sports = [
+            line.split(',', 1)[-1]
+            for line in out.splitlines()
+            if line.startswith('#EXTINF:') and 'group-title="⚽ Спорт"' in line
+        ]
+        self.assertEqual(sports[:3], ['Волейбол', 'КХЛ ТВ HD', 'Матч ТВ'])
+
     def test_marvel_rutube_remains_in_fixed_prefix(self):
         fixed = Path('fixed_prefix.m3u').read_text(encoding='utf-8')
         self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', fixed)
@@ -282,7 +315,7 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn('group-title="🏆 Спорткомплекс"', published)
         self.assertIn('http://8.8.8.8/khl', published)
         self.assertIn('group-title="📷 Камеры"', published)
-        self.assertEqual(fixed.count('#EXTINF:'), published.count('#EXTINF:'))
+        self.assertEqual(fixed.count('#EXTINF:') + 1, published.count('#EXTINF:'))
         self.assertIn('group-title="🏆 Спорткомплекс"', fixed)
 
     def test_russia_one_keeps_only_base_and_nine_shifts(self):

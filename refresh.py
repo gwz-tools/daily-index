@@ -1856,8 +1856,48 @@ def published_fixed_prefix(fixed_text):
                     line
                 )
         result.append(''.join(rows))
-      # Keep pinned sport folders contiguous and put KHL HD/Prime first.
-    sport_groups = ('🏒 Хоккей', '⚽ Футбол', '⚽ Спорт')
+
+    # Put navigable copies of the protected feeds into their thematic folders.
+    # The original Rutube/WINK/Sportkompleks records and playback headers stay
+    # intact; only exact channel names are promoted, never cameras or lookalikes.
+    promotions = {
+        ('▶️ Rutube (VPN)', 'Волейбол'): '⚽ Спорт',
+        ('▶️ Rutube (VPN)', 'Матч ТВ HD'): '⚽ Спорт',
+        ('▶️ Rutube (VPN)', 'NHL Network [US]'): '⚽ Спорт',
+        ('▶️ Rutube (VPN)', 'Marvel'): '🎬 Кино',
+        ('📺 Общие каналы WINK 🇷🇺', 'Матч ТВ'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'КХЛ ТВ HD'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'КХЛ PRIME'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'КХЛ'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Матч! Футбол 3'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Футбол'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Мяч'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Старт HD'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Setanta Sports 1'): '⚽ Спорт',
+        ('🏆 Спорткомплекс', 'Setanta Sports 2'): '⚽ Спорт',
+    }
+    promoted = set()
+    for record in records:
+        first_line = record.split('\n', 1)[0]
+        group_match = re.search(r'group-title="([^"]+)"', first_line)
+        if not group_match:
+            continue
+        key = (group_match.group(1), first_line.split(',', 1)[-1].strip())
+        target = promotions.get(key)
+        if not target or key in promoted:
+            continue
+        if not any(row.strip().startswith(('http://', 'https://'))
+                   for row in record.splitlines()):
+            continue
+        promoted.add(key)
+        result.append(record.replace(
+            'group-title="' + key[0] + '"',
+            'group-title="' + target + '"',
+            1
+        ))
+
+    # Keep thematic sport folders contiguous; the promoted favorites lead Sport.
+    sport_groups = ('⚽ Спорт', '🏒 Хоккей', '⚽ Футбол')
     sports = [
         record for record in result[1:]
         if any('group-title="' + group + '"' in record.split('\n', 1)[0]
@@ -1869,18 +1909,30 @@ def published_fixed_prefix(fixed_text):
             if record in sports
         )
         result = [record for record in result if record not in sports]
+        sport_favorites = (
+            'Волейбол', 'КХЛ ТВ HD', 'КХЛ PRIME', 'КХЛ',
+            'Матч! Футбол 3', 'Футбол', 'Матч ТВ HD',
+            'Матч ТВ', 'Мяч', 'Старт HD',
+            'Setanta Sports 1', 'Setanta Sports 2',
+            'NHL Network [US]'
+        )
         def pinned_sport_order(record):
             line = record.split('\n', 1)[0]
             group_rank = next(
                 i for i, group in enumerate(sport_groups)
                 if 'group-title="' + group + '"' in line
             )
-            name = line.split(',', 1)[-1].casefold()
+            name = line.split(',', 1)[-1].strip()
+            favorite_rank = (
+                sport_favorites.index(name)
+                if group_rank == 0 and name in sport_favorites
+                else len(sport_favorites)
+            )
             hockey_rank = (
-                0 if re.search(r'prime|прайм|\bhd\b', name)
+                0 if re.search(r'prime|прайм|\\bhd\\b', name, re.I)
                 else 1
-            ) if group_rank == 0 else 0
-            return group_rank, hockey_rank
+            ) if group_rank == 1 else 0
+            return group_rank, favorite_rank, hockey_rank
         result[first:first] = sorted(sports, key=pinned_sport_order)
     return ''.join(result)
 
