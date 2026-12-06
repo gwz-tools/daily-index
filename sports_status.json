@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T07:03:20.344777+00:00",
+  "checked_at": "2026-12-06T06:53:26.065322+00:00",
   "original_sports": 38,
   "probed_unique_sports": 33,
   "verified_sports": 4,
@@ -10,12 +10,12 @@
     "encrypted_hls": 4,
     "http_401": 5,
     "http_403": 2,
-    "http_404": 2,
+    "http_404": 1,
     "http_502": 2,
     "missing_audio_video": 1,
     "network_failed": 5,
     "no_working_variant": 4,
-    "query_parameters": 5
+    "query_parameters": 6
   },
   "original_sha256": "6c1e8dd7ab653b7073886fc1955226f081d2cb45fe4260aa0401633ee3721a26",
   "verified_prefix_sha256": "843671bb5b303a2956d1be9a3bcec7c08fd2a91f8b8a0e625fa8e2c5d617ab4b",
