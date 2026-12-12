@@ -1,24 +1,25 @@
 {
-  "checked_at": "2026-12-10T13:58:40.241236+00:00",
+  "checked_at": "2026-12-12T14:23:23.825729+00:00",
   "original_sports": 38,
   "probed_unique_sports": 33,
-  "verified_sports": 3,
-  "excluded_sports": 35,
+  "verified_sports": 2,
+  "excluded_sports": 36,
   "duplicates": 0,
   "reasons": {
-    "decode_failed": 4,
+    "decode_failed": 5,
     "dns_failed": 1,
     "encrypted_hls": 4,
     "http_401": 5,
     "http_403": 2,
     "http_404": 1,
+    "http_502": 2,
     "missing_audio_video": 1,
-    "network_failed": 6,
+    "network_failed": 4,
     "no_working_variant": 5,
     "query_parameters": 6
   },
   "original_sha256": "6c1e8dd7ab653b7073886fc1955226f081d2cb45fe4260aa0401633ee3721a26",
   "verified_prefix_sha256": "843671bb5b303a2956d1be9a3bcec7c08fd2a91f8b8a0e625fa8e2c5d617ab4b",
-  "verified_sport_playlist_sha256": "4a0edbd67311328402dec344b8b5237abf44c353e6bff2454bf16fecd2f3db1e",
+  "verified_sport_playlist_sha256": "e50d41d6b8691e3faa5e6e081424ff0dee03e137b8e484d86d9c2e2025ce3613",
   "status": "ok"
 }
