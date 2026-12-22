@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T04:56:25.506245+00:00",
+  "checked_at": "2026-12-22T06:13:55.794654+00:00",
   "status": "ok",
   "sources": [
     {
@@ -46,107 +46,107 @@
     },
     {
       "name": "[dmi3y-tv] D-TV6",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Dmitry-tv HD",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Playlist-01",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Playlist-04",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Playlist-05",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] ZABAVA",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] СМОТРИМ",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] AM Radio",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] SmartTV",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Калининград (MSK-1)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Москва (MSK+0)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Самара (MSK+1)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Екатеринбург (MSK+2)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Омск (MSK+3)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Красноярск (MSK+4)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Иркутск (MSK+5)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Якутск (MSK+6)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Владивосток (MSK+7)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Сахалин (MSK+8)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / Камчатка (MSK+9)",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Цифровое эфирное IPTV / ВСЕ ЧАС. ПОЯСА.",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
@@ -156,642 +156,642 @@
     },
     {
       "name": "[dmi3y-tv] GTMedia / ВСЕ МУЛЬТФИЛЬМЫ",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / Playlist-01",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / Playlist-01",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / Playlist-05",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / Playlist-05",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / ZABAVA",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Mobile / ZABAVA",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Абакан (Республика Хакасия)/ABAKAN_KHAK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Абакан/ABAKAN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Алтайский край/ZABAVA_ALTAY.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Архангельск/ARKH.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Архангельская область/ARKH_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Астраханская область/ASTRH_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Астрахань/ASTRH.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ачинск/ACHINSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Барнаул/BUL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Белгород/BELG.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Белгородская область/BELG_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Бийск/BIYSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Биробиджан/DV_BIR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Благовещенск/DV_BLAG.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Братск/BRATSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Брянск/BRYANSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Брянская область/BRYANSK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Бурятия/BURAT.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Великий Новгород/NOVG.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Владивосток/DV_VLD.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Владикавказ/VKAZ.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Владимир/VLAD.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Владимирская область/VLAD_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Волгоград/VGRAD.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Волгоградская область/VGRAD_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Вологда/VOL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Вологодская область/VOL_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Воронеж/VRZH.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Воронежская область/VRZH_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Горно-Алтайск/GALT.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Екатеринбург/EKT.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Иваново/IVAN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ижевск/IZHSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ингушетия/ING.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Иркутск/IRK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Иркутская область/IRK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Йошкар-Ола/YOLA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Казань/KZN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Калининград/KLGR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Калуга/KALUGA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Камчатка/DV_KAM.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Кемерово/KEM.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Кемеровская область/KEM_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Киров/KIROV.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Коми/KOMI.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Кострома/KOSTROMA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Краснодар/KRDAR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Краснодарский край/KRDAR_KRAI.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Красноярск/KRSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Красноярский край/KRSK_KRAI.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Курган/KRG.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Курск/KURSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Курская область/KURSK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Кызыл/TUVA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Липецк/LIPETSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Магадан/DV_MGDN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Майкоп/MAYK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Махачкала/MAHACHK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Москва/MOS.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Мурманск/MURM.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Нальчик/NALCH.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Нарьян-Мар/NAO.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Нижний Новгород/NN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Нижний Тагил/NTAG.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новгородская область/NOVG_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новозыбков/NZB.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новокузнецк/NVKZ.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новороссийск/NVR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новосибирск/NSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Новосибирская область/NSK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ноябрьск/NBK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Обнинск/OBN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Омск/OMSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Омская область/OMSK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Орел/ORL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Оренбург/ORB.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Орловская область/ORL_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Орск/ORSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Пенза/PENZA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Пермь/PERM.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Петрозаводск (Республика Карелия)/PZAV_RK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Петрозаводск/PZAV.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Псков/PSKV.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Псковская область/PSKV_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ростов на Дону/RD.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ростовская область/RD_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Рыбинск/RYB.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Рязань/RYAZ.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Самара/SAMARA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Санкт-Петербург/SPB.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Саранск/SRNK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Саратов/SARATOV.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Сахалин/DV_SLIN.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Сахалинская область/DV_SLIN_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Симферополь (Крым)/SMRPL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Смоленск/SMOL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Сочи/SOCHI.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ставрополь/STAVR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ставропольский край/STAVR_KRAI.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Старый Оскол/OSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Сургут/SUR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Сыктывкар/SKTV.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Тамбов/TAMB.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Тверская область/TVER_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Тверь/TVER.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Томск/TOMSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Томская область/TOMSK_OBL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Тула/TULA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Тюмень/TUM.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Улан-Удэ/UUDE.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ульяновск/UL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Уфа/UFA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Хабаровск/DV_HVSK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Чебоксары/CHR.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Челябинск/CHEL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Черкесия/CHERKS.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Чита (Забайкальский край)/CHITA_ZK.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Чита/CHITA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Элиста/ELISTA.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Якутск/DV_YKT.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
       "name": "[dmi3y-tv] Региональные: Ярославль/YARL.m3u",
-      "status": "http_404",
+      "status": "not_playlist",
       "entries": 0
     },
     {
@@ -802,22 +802,22 @@
     {
       "name": "[reference:sport] slava-67 SPORT",
       "status": "ok",
-      "entries": 210
+      "entries": 411
     },
     {
       "name": "[reference] slava-67 IPTV",
       "status": "ok",
-      "entries": 2481
+      "entries": 2627
     },
     {
       "name": "[reference] slava-67 AVTO FULL",
       "status": "ok",
-      "entries": 3645
+      "entries": 3846
     },
     {
       "name": "[reference] Dimonovich FREE",
       "status": "ok",
-      "entries": 2366
+      "entries": 2389
     },
     {
       "name": "[archive] garbage_clean_ru_tv_v2",
@@ -851,60 +851,58 @@
     }
   ],
   "rejected": {
-    "query_parameters": 6402,
-    "language_unknown_or_non_russian": 15737,
+    "query_parameters": 7052,
+    "language_unknown_or_non_russian": 15647,
     "opaque_path": 152,
-    "credential_like_path": 4441,
+    "credential_like_path": 4446,
     "url_syntax": 562,
     "subscription_path": 1,
     "unsupported_scheme": 1,
-    "not_direct_ts_or_hls": 2,
-    "dns_failed": 89,
-    "network_failed": 164,
-    "network_or_probe_error": 44,
+    "not_direct_ts_or_hls": 3,
+    "dns_failed": 86,
+    "network_failed": 144,
     "http_403": 42,
-    "http_404": 96,
-    "http_502": 7,
-    "no_working_variant": 48,
-    "decode_failed": 38,
+    "http_404": 76,
+    "decode_failed": 71,
+    "no_working_variant": 47,
+    "audio_not_russian": 17,
+    "http_503": 5,
     "external_rendition": 9,
-    "audio_not_russian": 15,
-    "http_503": 9,
     "http_401": 27,
     "known_static_promo": 25,
     "encrypted_hls": 11,
     "http_400": 2,
-    "missing_audio_video": 15,
+    "http_502": 1,
+    "missing_audio_video": 13,
     "camera_missing_video": 18,
     "http_423": 3,
-    "nonpublic_address": 1,
-    "camera_decode_failed": 1,
-    "not_media_playlist": 1
+    "camera_decode_failed": 3,
+    "nonpublic_address": 1
   },
-  "working_channels": 1492,
+  "working_channels": 1526,
   "fixed_channels": 803,
-  "verified_dynamic_channels": 689,
+  "verified_dynamic_channels": 723,
   "language_reference": {
     "name": "Russian-language metadata reference",
     "status": "ok",
     "entries": 595
   },
-  "verified_fixed_sport_candidates": 3,
-  "downloaded_entries": 30693,
+  "verified_fixed_sport_candidates": 2,
+  "downloaded_entries": 31263,
   "primary_candidate_channels": 964,
-  "reference_candidate_channels": 866,
+  "reference_candidate_channels": 870,
   "archive_candidate_channels": 74,
   "archive_added_channels": 74,
-  "archive_added_urls": 1060,
+  "archive_added_urls": 1059,
   "candidate_channels": 1601,
-  "candidate_urls": 2141,
+  "candidate_urls": 2132,
   "radio_sources": [
     {
       "source": "SPb Top / AlonDrilich",
       "status": "ok",
       "catalog_entries": 300,
-      "checked": 40,
-      "working": 19
+      "checked": 39,
+      "working": 20
     },
     {
       "source": "SPb Top / Dimonovich",
@@ -917,7 +915,7 @@
       "source": "AlonDrilich Russia radio",
       "status": "ok",
       "catalog_entries": 300,
-      "checked": 34,
+      "checked": 32,
       "working": 30
     },
     {
@@ -931,11 +929,11 @@
       "source": "Dimonovich / Все радиостанции",
       "status": "ok",
       "catalog_entries": 4543,
-      "checked": 399,
+      "checked": 404,
       "working": 300
     }
   ],
-  "radio_verified_stations": 359,
+  "radio_verified_stations": 360,
   "epg_mapping": {
     "applied": [
       [
@@ -966,14 +964,12 @@
       ]
     ]
   },
-  "downloaded_bytes": 251408330,
+  "downloaded_bytes": 282819143,
   "unavailable_channels": [
     "обновление 05 08 2023",
     "твое тв v8 с vpn",
     "bridge русский хит",
     "maidan",
-    "ru tv",
-    "жара",
     "курай тв",
     "музыка первого",
     "о 2",
@@ -986,16 +982,11 @@
     "соловьев live",
     "детский мир",
     "мама",
-    "мульт",
-    "мультиландия",
     "о",
     "радость моя",
-    "стс kids",
-    "супергерои",
     "тамыр",
     "тооку",
     "уникум",
-    "cartoon classics russia",
     "gulli girl 576p",
     "ru tv kids",
     "первый канал 1",
@@ -1135,7 +1126,6 @@
     "отс новосибирск",
     "нск 49 канал новосибирск",
     "ямал регион салехард",
-    "12 канал омск",
     "продвижение омск",
     "омск тв омск",
     "первый областной орел",
@@ -1256,13 +1246,10 @@
     "россия культуpa",
     "рбк нd",
     "360 нoвости",
-    "киносемья",
     "киномикс",
     "start air",
-    "amedia hit",
     "киноджем 1",
     "арсенал",
-    "мосфильм золотая коллекция",
     "дом кино премиум",
     "еврокино",
     "русский бестселлер",
@@ -1273,7 +1260,6 @@
     "bollywood",
     "кинопоказ",
     "дорама",
-    "киноман",
     "блокбастер",
     "день победы",
     "сапфир",
@@ -1285,7 +1271,6 @@
     "kli киносерия",
     "kli полицейский с рублевки",
     "глазами туриста",
-    "home",
     "в гостях у сказки",
     "рыжий",
     "капитан фантастика",
@@ -1295,7 +1280,6 @@
     "матч игра",
     "матч арена",
     "setanta sport",
-    "тв спорт",
     "живи",
     "живи активно",
     "техно 24",
@@ -1305,7 +1289,6 @@
     "планета",
     "доктор",
     "дикий",
-    "охота и рыбалка",
     "охотник и рыболов",
     "приключения",
     "в мире животных",
@@ -1315,18 +1298,18 @@
     "история",
     "кто есть кто",
     "совершенно секретно",
-    "бобер",
     "дача",
     "союз",
     "музсоюз",
     "психология 21",
     "успех",
-    "про жизнь",
+    "вместе рф",
     "o2tv",
     "360",
     "арктика 24 архангельск",
     "большая азия",
     "дума тв",
+    "нижний новгород 24",
     "россия 1 +3",
     "россия 1 гтрк адыгея",
     "россия 1 гтрк алания",
@@ -1392,9 +1375,7 @@
     "точка рф",
     "усадьба",
     "точка отрыва",
-    "наше новое кино",
     "родное кино",
-    "кинохит",
     "киносерия",
     "киносвидание",
     "кинокомедия",
@@ -1454,6 +1435,7 @@
     "красноярск",
     "новосибирск",
     "ставрополь",
+    "улан удэ",
     "абакан",
     "барнаул",
     "владивосток",
@@ -1479,7 +1461,7 @@
     "ресторан mariasol пирс санта моники",
     "орел",
     "германия1",
-    "германия 6",
+    "германия альтетинг",
     "германия 7",
     "греция akron",
     "греция 2",
@@ -1488,7 +1470,6 @@
     "сша хоутон сарасота",
     "сша хоутон чикаго",
     "великобритания",
-    "великобритания лу",
     "невель",
     "австрия",
     "болгария 7",
@@ -1508,333 +1489,304 @@
     "вашингтон капитолий",
     "польша 3",
     "британия sagressholidays",
+    "франция 6",
     "франция live",
     "франция 1",
     "турция",
+    "бразилия",
     "лягушки",
     "аквариум",
     "озеро",
     "птицы",
-    "espn 6",
-    "sports grid",
-    "салям",
-    "васькины забавы",
-    "сити эдем meditation music",
-    "сити эдем кинофантастика",
-    "киномульт_hd",
-    "365 дней",
-    "музыка 1",
-    "сад",
-    "горная долина",
-    "мистер бин",
-    "йохан грохан",
-    "еспресо",
-    "надія",
-    "кинозалы 2",
-    "сонце",
-    "ми україна",
-    "europa plus tv",
-    "мультфильмы vhs",
-    "тосно тв",
-    "о2тв",
-    "восток тв",
-    "ютс",
-    "дити",
-    "х tv",
-    "кинотека full_hd",
-    "сити эдем киноазия",
-    "кинононстоп",
-    "авто 24",
-    "песни о любви",
-    "сити эдем киномистика",
-    "дожди",
-    "коновал тв",
-    "фильмы для вас",
-    "флора",
-    "magnat",
-    "домашние животные",
-    "осторожномодерн2",
-    "музcoverрадио",
-    "kino 24",
-    "байкал универ тв",
-    "эквилибриум69",
     "ночь",
-    "фильмы сериалы трансляции",
-    "antenna японское кино",
-    "silk way",
-    "легендарный 24",
-    "овертайм",
-    "mma tv com",
-    "водопад",
-    "зоо",
-    "киноужас",
-    "viasat kino world",
-    "музыка 3",
-    "музыка 11",
-    "hollywood",
-    "мода 6",
-    "рада",
-    "сити эдем классическая музыка",
-    "кинозалы 8",
-    "кино кино кино",
-    "парк",
-    "мода 1",
-    "кинолента live",
-    "эко тв",
-    "матч страна",
-    "евпатория 24",
-    "кинозалы 1",
-    "тоха стрим",
-    "кинотека",
-    "сити эдем киноклассика",
-    "драйв",
-    "здоровое тв",
-    "ностальгия",
-    "лес",
-    "беларусь 5",
-    "просто украина",
-    "max livе",
-    "еспресо tv",
-    "сфера тв",
-    "мы из 90 х",
-    "кадр мир",
-    "капучино tv",
-    "игрун 1997",
-    "беларусь 3",
-    "мультфильмы",
-    "tv brics russian",
-    "ржд тв",
     "киносериалы",
-    "маша и медведь",
-    "русский иллюзион",
-    "наталі",
-    "караван тв",
-    "комедия",
-    "кассета",
-    "беларусь 1",
-    "прямий",
-    "myzen tv",
-    "беларусь 2",
-    "мужское кино",
-    "музыка 7",
-    "алания 24",
-    "тик ток",
-    "сити эдем тв христианский",
-    "antenna романтические комедии",
-    "кинозалы 6",
-    "шурентий live",
-    "огонь",
-    "сити эдем автогид",
-    "музыка 8",
-    "кинозалы 3",
-    "кинозалы 4",
-    "kinoбайт лучшие фильмы",
-    "фильмоскоп",
-    "мода 4",
-    "фильмы у максима",
-    "эко система",
-    "авто плюс",
-    "rtg tv",
-    "старт",
-    "хузур тв",
-    "киносат",
-    "утрк баластан kg",
-    "танцы 3",
-    "спас +7 владивосток",
-    "утрк музыка kg",
-    "ала тоо 24",
-    "егор егорыч",
-    "чип и дейл",
-    "ретро",
-    "belsat tv",
-    "viasat kino comedy",
-    "кинопремьера",
     "смотрим 100 к одному",
-    "киношкино",
-    "кинозалы 10",
-    "кинозалы 12",
-    "музыка 2 international",
-    "тсв",
-    "волжский плюс",
-    "сарафан",
-    "музыка 6",
-    "честный детектив",
-    "иллюзион+",
-    "мир ехо",
-    "апостроф tv",
-    "нтм",
-    "детское кино international",
-    "прима",
-    "fan",
-    "терраса",
-    "джунгли",
-    "нтрк ингушетия",
-    "суспільне культура",
-    "твк красноярск",
-    "кинозалы 5",
-    "паранормальный архив",
-    "сити эдем киноэкшен",
-    "союзмультфильм",
-    "сити эдем кинодрама",
-    "сити эдем медздрав",
-    "info посмотри",
-    "7 тв",
-    "музыка 2",
-    "лдпр тв",
-    "первый крымский",
-    "київ ua",
-    "сити эдем play христианский музыкальный",
-    "теледом тв",
-    "харьков z",
-    "leomax 24",
-    "ностальгия live",
-    "наша тема",
-    "viju tv1000 action",
-    "vhs кино",
-    "viva russia",
-    "таврия тв",
-    "tоny",
-    "сити эдем кинодок",
-    "назад в ссср",
-    "музыка 9",
-    "київ",
-    "кинозалы 11",
-    "бассейн",
-    "retrovision кинопанорама",
-    "alpha cinema",
-    "songtv russia",
-    "antenna азиатские ужасы",
-    "мультимузыка",
-    "евгений эра vhs",
-    "kineko",
-    "сити эдем кинодетектив",
-    "viasat kino action",
-    "ля минор тв",
-    "радио шансон",
-    "симферополь 24",
-    "тв черноморское",
-    "музыка 10",
-    "открытый мир",
-    "kinomix юрич 2",
-    "подводный мир",
-    "спортивный",
-    "зима",
-    "love nature",
-    "видеокассета",
-    "шоу бенни хилла",
-    "страна фм",
-    "миллет",
-    "утрк маданият kg",
-    "сити эдем теленовелла",
-    "3abn russia",
-    "кинозалы 7",
-    "свет вокруг",
-    "комедии 24 7",
-    "осетия иристон",
-    "евразия орск",
-    "kinomix юрич",
-    "24 канал",
-    "армія тб",
-    "тропики",
-    "камин",
-    "сити эдем сиртаки тв",
     "gameplay трейлеры",
-    "мода 2",
-    "bridge deluxe",
-    "про факт",
-    "мода 5",
-    "матч тв +4",
-    "пляж",
-    "ежик в тумане",
-    "сити эдем бирма play",
-    "аpricus live",
-    "первый псковский",
-    "осн",
-    "танцы 1",
-    "пейзаж",
-    "телерадиокомпания 555",
+    "отр +4",
+    "сфера тв",
+    "беларусь 3",
+    "просто украина",
+    "матч страна",
+    "домашние животные",
+    "ностальгия live",
+    "viva russia",
+    "союзмультфильм",
+    "танцы 3",
+    "легендарный 24",
+    "киномульт_hd",
+    "київ ua",
     "телекафе",
-    "миркино",
-    "ужас тв",
-    "кинозалы 9",
-    "фильмы_сериалы_24_7_live",
-    "360 подмосковье",
-    "mилаш",
-    "горы",
-    "кладовая фильмов",
-    "кадр наука",
-    "курай tv",
-    "танцы 2",
-    "сити эдем кинокомедия",
-    "mult",
-    "тоха киноман",
-    "star cinema",
-    "катастрофы",
-    "зоопарк",
-    "кинозалы 13",
+    "старт",
     "кинозалы 14",
-    "белрос",
-    "1hd music television",
-    "канал disney онлайн",
-    "мтв волгоград",
-    "любимое кино",
-    "сити эдем рецепты гурмана",
-    "спорт",
+    "киносат",
+    "vhs кино",
+    "евпатория 24",
+    "рада",
+    "кинозалы 3",
     "железная дорога",
-    "сити эдем киноарт",
-    "tv1000 русское кино",
-    "ua перший",
-    "река",
-    "пᛊየᛒьᵻӥ የጸሏ",
-    "ратник",
-    "travel+adventure",
-    "рыбалка",
-    "the explorers",
-    "север",
-    "у края бездны",
-    "мода 3",
-    "дикарка",
+    "viasat kino world",
+    "зима",
     "san4еz",
-    "музыка 4",
-    "время",
-    "хабар 24",
-    "кинотеатр без билетов",
+    "сити эдем теленовелла",
+    "сонце",
+    "свет вокруг",
+    "евгений эра vhs",
     "khl prime",
+    "ежик в тумане",
+    "ля минор тв",
+    "смотрим 100 ток шоу",
+    "ностальгия",
+    "маша и медведь",
+    "кинозалы 10",
+    "тв черноморское",
+    "спорт",
+    "myzen tv",
+    "мода 2",
+    "kinomix юрич",
+    "еспресо tv",
+    "шурентий live",
+    "горная долина",
+    "открытый мир",
+    "киноужас",
+    "надія",
+    "капучино tv",
+    "antenna аниме",
+    "songtv russia",
+    "кинозалы 6",
+    "antenna азиатские боевики",
+    "музыка 3",
+    "мода 3",
+    "kineko",
+    "аpricus live",
+    "мы из 90 х",
+    "кинозалы 11",
+    "max livе",
+    "лес",
+    "эко тв",
+    "сити эдем медздрав",
+    "кинотеатр без билетов",
+    "дикарка",
+    "нтм",
+    "твк красноярск",
+    "тоха стрим",
+    "дити",
+    "осторожномодерн2",
+    "кинозалы 7",
+    "джунгли",
+    "mилаш",
+    "тик ток",
+    "kinomix юрич 2",
+    "русский иллюзион",
+    "беларусь 2",
+    "сити эдем тв христианский",
+    "комната релакс",
+    "музыка 4",
+    "о2тв",
+    "река",
+    "star cinema",
+    "мода 4",
+    "alpha cinema",
+    "музыка 2",
+    "ми україна",
+    "беларусь 1",
+    "кассета",
+    "суспільне культура",
     "первый музыкальный",
-    "комната релакс"
+    "иллюзион+",
+    "kinoбайт лучшие фильмы",
+    "сити эдем рецепты гурмана",
+    "travel+adventure",
+    "егор егорыч",
+    "тропики",
+    "atr",
+    "музыка 10",
+    "курай tv",
+    "кинозалы 4",
+    "кинононстоп",
+    "кинозалы 5",
+    "мультимузыка",
+    "мода 5",
+    "прима",
+    "апостроф tv",
+    "кинолента live",
+    "наталі",
+    "kino 24",
+    "the explorers",
+    "сити эдем киноэкшен",
+    "фильмоскоп",
+    "кладовая фильмов",
+    "музыка 1",
+    "rtg tv",
+    "мтв волгоград",
+    "музыка 11",
+    "волжский плюс",
+    "leomax 24",
+    "tv1000 русское кино",
+    "байкал универ тв",
+    "мода 6",
+    "мода 1",
+    "терраса",
+    "сити эдем кинодетектив",
+    "пляж",
+    "ржд тв",
+    "bridge deluxe",
+    "васькины забавы",
+    "телерадиокомпания 555",
+    "мультфильмы vhs",
+    "комедия",
+    "симферополь 24",
+    "фильмы у максима",
+    "у края бездны",
+    "видеокассета",
+    "silk way",
+    "ретро",
+    "алания 24",
+    "сити эдем meditation music",
+    "кинозалы 13",
+    "эко система",
+    "пᛊየᛒьᵻӥ የጸሏ",
+    "горы",
+    "здоровое тв",
+    "кинотека full_hd",
+    "viasat kino action",
+    "музыка 6",
+    "шоу бенни хилла",
+    "сити эдем кинокомедия",
+    "драйв",
+    "1hd music television",
+    "antenna индийское кино",
+    "йохан грохан",
+    "детское кино international",
+    "tоny",
+    "info посмотри",
+    "еспресо",
+    "кадр мульт",
+    "кинозалы 9",
+    "фильмы для вас",
+    "сити эдем классическая музыка",
+    "беларусь 5",
+    "камин",
+    "фильмы_сериалы_24_7_live",
+    "честный детектив",
+    "сити эдем кинодрама",
+    "тсв",
+    "салям",
+    "365 дней",
+    "чип и дейл",
+    "пейзаж",
+    "флора",
+    "таврия тв",
+    "страна фм",
+    "24 канал",
+    "кинозалы 1",
+    "осетия иристон",
+    "огонь",
+    "fan",
+    "360 подмосковье",
+    "любимое кино",
+    "катастрофы",
+    "север",
+    "antenna выживание",
+    "комедии 24 7",
+    "мистер бин",
+    "караван тв",
+    "київ",
+    "retrovision кинопанорама",
+    "танцы 2",
+    "love nature",
+    "назад в ссср",
+    "время",
+    "antenna новогоднее кино",
+    "рыбалка",
+    "миркино",
+    "водопад",
+    "сити эдем автогид",
+    "овертайм",
+    "mult",
+    "радио шансон",
+    "viasat kino comedy",
+    "лдпр тв",
+    "спас +7 владивосток",
+    "музcoverрадио",
+    "эквилибриум69",
+    "magnat",
+    "мир ехо",
+    "паранормальный архив",
+    "харьков z",
+    "3abn russia",
+    "hollywood",
+    "наша тема",
+    "belsat tv",
+    "подводный мир",
+    "танцы 1",
+    "евразия орск",
+    "канал disney онлайн",
+    "europa plus tv",
+    "музыка 7",
+    "тоха киноман",
+    "зоопарк",
+    "сад",
+    "зоо",
+    "хузур тв",
+    "сарафан",
+    "ратник",
+    "mma tv com",
+    "осн",
+    "кинозалы 8",
+    "парк",
+    "миллет",
+    "армія тб",
+    "ютс",
+    "первый крымский",
+    "сити эдем кинодок",
+    "белрос",
+    "киношкино",
+    "фильмы сериалы трансляции",
+    "бассейн",
+    "х tv",
+    "музыка 8",
+    "ua перший",
+    "прямий",
+    "7 тв",
+    "сити эдем play христианский музыкальный",
+    "коновал тв",
+    "хабар 24",
+    "ужас тв",
+    "кинозалы 12",
+    "восток тв",
+    "дожди",
+    "мультфильмы",
+    "музыка 9",
+    "песни о любви",
+    "еще сваты",
+    "кинозалы 2",
+    "кино кино кино",
+    "игрун 1997",
+    "сити эдем бирма play",
+    "кинотека",
+    "про факт",
+    "матч тв +4"
   ],
   "replaced_channels": [
     "рбк"
   ],
   "removed_channels": [
-    "amedia hit",
-    "antenna азиатские ужасы",
-    "antenna романтические комедии",
-    "antenna японское кино",
-    "cartoon classics russia",
-    "espn 6",
-    "ru tv",
-    "sports grid",
-    "tv brics russian",
-    "великобритания лу",
-    "германия",
-    "германия 6",
-    "жара",
-    "кадр мир",
-    "кадр наука",
-    "кингисепп",
-    "киноман",
-    "музыка 2 international",
-    "мультиландия",
-    "невель",
-    "нтрк ингушетия",
-    "первый псковский",
-    "смотрим 100 к одному",
-    "спортивный",
-    "стс kids",
-    "супергерои",
-    "тв спорт",
-    "теледом тв"
+    "antenna азиатские боевики",
+    "antenna аниме",
+    "antenna выживание",
+    "antenna индийское кино",
+    "antenna новогоднее кино",
+    "atr",
+    "бразилия",
+    "вместе рф",
+    "германия альтетинг",
+    "еще сваты",
+    "кадр мульт",
+    "нижний новгород 24",
+    "отр +4",
+    "смотрим 100 ток шоу",
+    "улан удэ",
+    "франция 6"
   ],
-  "playlist_sha256": "97b2a7e2a061160a2ac3a421aee8007cc26ea8a9a2514379cf36e510913f95e6"
+  "playlist_sha256": "71a7c09ba90231adf2132adabd25c303562fbf1bba8ce59e9e6cb2c6394c5229"
 }
