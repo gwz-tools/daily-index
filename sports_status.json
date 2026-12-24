@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-23T05:35:04.064711+00:00",
+  "checked_at": "2026-12-24T05:39:03.793862+00:00",
   "original_sports": 38,
   "probed_unique_sports": 33,
   "verified_sports": 2,
   "excluded_sports": 36,
   "duplicates": 0,
   "reasons": {
-    "audio_not_russian": 2,
-    "decode_failed": 3,
+    "audio_not_russian": 1,
+    "decode_failed": 4,
     "dns_failed": 1,
     "encrypted_hls": 4,
     "http_403": 2,
