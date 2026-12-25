@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T05:39:03.793862+00:00",
+  "checked_at": "2026-12-25T05:27:54.984702+00:00",
   "original_sports": 38,
   "probed_unique_sports": 33,
   "verified_sports": 2,
@@ -12,9 +12,9 @@
     "encrypted_hls": 4,
     "http_403": 2,
     "http_404": 1,
-    "http_502": 2,
+    "http_502": 1,
     "missing_audio_video": 1,
-    "network_failed": 4,
+    "network_failed": 5,
     "no_working_variant": 5,
     "query_parameters": 11
   },
