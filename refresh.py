@@ -2444,10 +2444,10 @@ def main(argv=None):
                 )
 
             if e.source.startswith('[country] '):
-                target = foreign_match(e, foreign)
-                if not target:
+                country_match = foreign_match(e, foreign)
+                if not country_match:
                     raise Reject('outside_country_catalog')
-                e.group, canonical = target
+                e.group, canonical = country_match
                 e.language = 'und'
                 match = (e.group + '::' + identity(canonical), canonical)
             elif hockey(e.name):

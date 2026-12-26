@@ -603,6 +603,17 @@ class RunTests(unittest.TestCase):
         self.assertEqual(report['dynamic_channels'], 1)
         self.assertEqual(report['working_channels'], 2)
 
+    def test_country_candidate_survives_selection(self):
+        self.config['sources'][0]['name'] = '[country] de'
+        self.config['order_file'] = 'order.txt'
+        self.path.write_text(json.dumps(self.config))
+        data = b'#EXTM3U\n#EXTINF:-1,Das Erste (720p)\nhttps://example.org/a.m3u8\n'
+        with patch.object(r.Fetcher, 'get', return_value=(data, 'https://example.org/source.m3u')), \
+             patch.object(r, 'check_stream', side_effect=lambda url, fetcher, international: url if international else None):
+            self.assertEqual(r.main(['--config', str(self.path)]), 0)
+        rows = list(r.parse_m3u(Path(self.config['output']).read_text()))
+        self.assertEqual([(e.group,e.language) for e in rows], [('🇩🇪 Германия','und')])
+
     def test_dead_primary_replaced_and_token_never_probed(self):
         data = '#EXTM3U\n#EXTINF:-1,Первый\nhttps://example.org/0.m3u8\n#EXTINF:-1,Первый\nhttps://example.org/1.m3u8\n#EXTINF:-1,Первый\nhttps://example.org/2.m3u8?key=x\n'
         calls = []

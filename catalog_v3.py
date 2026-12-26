@@ -16,6 +16,12 @@ GENERAL = '📺 Общие'
 WINK = '📺 Общие каналы WINK 🇷🇺'
 RU = 'Rutube'
 PINS = [GENERAL, '🕒 Федеральные +1/+2/+3', RU, WINK, COMPLEX, '📷 Камеры']
+DISPLAY_FIRST = [
+    GENERAL, '🕒 Федеральные +1/+2/+3', RU, SPORT, '📷 Камеры',
+    '🏙️ Региональные', KIDS, FILM, '🎵 Музыкальные', '🎭 Развлекательные',
+    '🧠 Познавательные', '📰 Новостные', '👨 Мужские', '👩 Женские',
+    '🇧🇾 Беларусь', '🇺🇦 Украина', '🇰🇿 Казахстан', '📻 Радио', '🔞 Взрослые',
+]
 KHL = ['КХЛ', 'КХЛ Прайм']
 COUNTRIES = {"de":"Германия","pl":"Польша","uk":"Великобритания","tr":"Турция","il":"Израиль","ro":"Румыния","md":"Молдова","lv":"Латвия","lt":"Литва","ee":"Эстония","az":"Азербайджан","am":"Армения","it":"Италия"}
 
@@ -165,10 +171,12 @@ def project(raw, fixed, path='order.txt', verified=''):
                 return -1
             return ranks[g].get(identity(name),100000)
         by_group.get(g, []).sort(key=rank)
-    order = list(dict.fromkeys(PINS + list(groups) + list(by_group)))
+    order = list(dict.fromkeys(DISPLAY_FIRST + PINS + list(groups) + list(by_group)))
     out = head + ''.join(b for g in order for b in by_group.get(g, []))
     entries = list(parse_m3u(out))
     counts = collections.Counter(e.group for e in entries)
+    if list(counts) != [g for g in order if by_group.get(g)]:
+        raise ValueError('Unexpected public group order')
     if [(e.group,e.name) for e in entries if hockey(e.name)] != [(ICE,n) for n in KHL]:
         raise ValueError('Missing or duplicated hockey card')
     if not counts[RU] or not counts[SPORT] or not counts[KIDS] or item(by_group[KIDS][0]).name!='Мульт HD':

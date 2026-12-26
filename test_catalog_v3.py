@@ -36,4 +36,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(next(x.name for x in rows if x.group == FILM), 'Marvel')
         self.assertIn(RU,report['categories'])
         self.assertIn(SPORT,report['categories'])
+        from catalog_v3 import DISPLAY_FIRST
+        self.assertEqual(len(DISPLAY_FIRST), 19)
+        visible = list(dict.fromkeys(x.group for x in rows))
+        first = [g for g in DISPLAY_FIRST if g in visible]
+        self.assertEqual(visible[:len(first)], first)
+        self.assertGreater(visible.index(ICE), visible.index(FILM))
         self.assertNotIn('(VPN)',out)
