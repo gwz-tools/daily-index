@@ -1953,7 +1953,74 @@ def published_fixed_prefix(fixed_text):
             return (group_rank, sport_favorite_rank(name), promoted_rank,
                     favorite_rank, hockey_rank)
         result[first:first] = sorted(sports, key=pinned_sport_order)
-    return ''.join(result)
+    published, _ = prefer_rutube_streams(''.join(result), fixed_text)
+    # A promoted Rutube favorite may now coincide with a former direct sport
+    # record. Keep one thematic copy while preserving its original Rutube row.
+    seen_thematic = set()
+    deduplicated = []
+    for record in re.split(r'(?=^#EXTINF:)', published, flags=re.M):
+        first, _, route = record.partition('\n')
+        group = re.search(r'group-title="([^"]+)"', first)
+        if first.startswith('#EXTINF:') and group and group.group(1) in RUTUBE_PREFERRED_GROUPS:
+            key = (group.group(1), rutube_channel_key(first.split(',', 1)[-1]), route)
+            if key in seen_thematic:
+                continue
+            seen_thematic.add(key)
+        deduplicated.append(record)
+    return ''.join(deduplicated)
+
+
+RUTUBE_PREFERRED_GROUPS = frozenset({
+    '⚽ Спорт', '🎬 Кино', '🧸 Детские', '🎵 Музыкальные',
+    '🎭 Развлекательные', '🧠 Познавательные', '📰 Новостные',
+    '🏙️ Региональные', '👨 Мужские', '👩 Женские', '✨ 4K UHD',
+    '📻 Радио', '📻 Радио Record',
+})
+
+
+def rutube_channel_key(name):
+    """Match spelling and punctuation without merging quality or time shifts."""
+    name = str(name).casefold().replace('ё', 'е')
+    name = re.sub(r'\bkhl\b', 'кхл', name)
+    return ' '.join(re.findall(r'[\w+]+', name))
+
+
+def prefer_rutube_streams(dynamic_text, fixed_text):
+    """Use the user's pinned Rutube routes for exact thematic duplicates.
+
+    Keep the target title, category and EPG metadata. Playback options and URL
+    come together from the pinned record; never mix headers from two sources.
+    WINK, the Rutube folder and cameras are not changed. The verified direct
+    selections remain in state for subsequent refreshes, not playback failover.
+    """
+    preferred = {}
+    for record in re.split(r'(?=^#EXTINF:)', fixed_text, flags=re.M):
+        first, separator, route = record.partition('\n')
+        if not first.startswith('#EXTINF:') or not separator:
+            continue
+        group = re.search(r'group-title="([^"]+)"', first)
+        if not group or group.group(1) != '▶️ Rutube (VPN)':
+            continue
+        key = rutube_channel_key(first.split(',', 1)[-1])
+        urls = [row for row in route.splitlines()
+                if row.strip().startswith(('http://', 'https://'))]
+        if key and len(urls) == 1:
+            preferred.setdefault(key, route.rstrip() + '\n')
+
+    result = []
+    channels = []
+    for record in re.split(r'(?=^#EXTINF:)', dynamic_text, flags=re.M):
+        first, separator, route = record.partition('\n')
+        group = re.search(r'group-title="([^"]+)"', first)
+        name = first.split(',', 1)[-1].strip()
+        preferred_route = preferred.get(rutube_channel_key(name))
+        if (first.startswith('#EXTINF:') and separator and preferred_route
+                and group and group.group(1) in RUTUBE_PREFERRED_GROUPS):
+            result.append(first + '\n' + preferred_route)
+            channels.append(name)
+        else:
+            result.append(record)
+    return ''.join(result), channels
 
 
 def combine_fixed_and_dynamic(fixed_text, dynamic_text):
@@ -2740,6 +2807,13 @@ def main(argv=None):
 
         return 1
 
+    # Pinned Rutube routes are user-approved sources, not newly verified
+    # dynamic URLs. Report these separately and keep the verified selections
+    # in state so the existing source collection and alternatives survive.
+    dynamic_text, rutube_preferred = prefer_rutube_streams(dynamic_text, fixed_text)
+    report['rutube_preferred_channels'] = rutube_preferred
+    report['trusted_rutube_dynamic_channels'] = len(rutube_preferred)
+
     text = combine_fixed_and_dynamic(
         fixed_text,
         dynamic_text
@@ -2772,7 +2846,9 @@ def main(argv=None):
 
         fixed_channels=fixed_channels,
 
-        verified_dynamic_channels=dynamic_channels,
+        dynamic_channels=dynamic_channels,
+
+        verified_dynamic_channels=dynamic_channels - len(rutube_preferred),
 
         working_channels=total_channels,
 

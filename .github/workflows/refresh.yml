@@ -169,9 +169,20 @@ jobs:
           assert (
               dynamic_count
               == len(dynamic_entries)
-              == s['verified_dynamic_channels']
+              == s['dynamic_channels']
+              == s['verified_dynamic_channels'] + s['trusted_rutube_dynamic_channels']
               > 0
           ), 'dynamic channel count mismatch'
+
+          from refresh import prefer_rutube_streams, rutube_channel_key, RUTUBE_PREFERRED_GROUPS
+          expected_dynamic, preferred_channels = prefer_rutube_streams(dynamic_text, fixed)
+          assert expected_dynamic == dynamic_text, 'Rutube preference not applied exactly'
+          assert preferred_channels == s['rutube_preferred_channels']
+          assert len(preferred_channels) == s['trusted_rutube_dynamic_channels']
+          pinned_rutube_routes = {
+              (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
+              for e in parse_m3u(fixed) if e.group == '▶️ Rutube (VPN)'
+          }
 
           assert (
               hashlib.sha256(raw).hexdigest()
@@ -185,9 +196,15 @@ jobs:
           )
 
           for e in dynamic_entries:
+              assert e.language == 'Russian'
+              if (e.group in RUTUBE_PREFERRED_GROUPS and
+                  (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
+                  in pinned_rutube_routes):
+                  # Exact user-pinned routes retain their original options.
+                  # These are counted as trusted, not freshly verified URLs.
+                  continue
               url_policy(e.url)
               assert not e.unsafe_options
-              assert e.language == 'Russian'
 
           # Public titles and tvg-name are canonical: round-bracket quality
           # and service annotations are deliberately removed for EPG/logos.

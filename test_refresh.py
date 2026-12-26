@@ -539,6 +539,67 @@ class MediaTests(unittest.TestCase):
         self.assertIn('https://example.org/b.ts', calls)
 
 
+class RutubePreferenceTests(unittest.TestCase):
+    def test_exact_thematic_match_keeps_metadata_and_all_playback_options(self):
+        fixed = (
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Канал HD\n'
+            '#EXTVLCOPT:http-user-agent=Rutube/1\n'
+            '#EXTVLCOPT:http-referrer=https://example.org/rutube\n'
+            '#EXTHTTP:{"X-Test":"pinned"}\n'
+            'https://example.org/pinned?route=user-provided\n'
+        )
+        first = '#EXTINF:-1 tvg-id="Test.ru" tvg-name="Канал HD" group-title="🎬 Кино",Канал HD\n'
+        dynamic = '#EXTM3U\n' + first + '#EXTVLCOPT:http-user-agent=Direct/1\nhttps://example.org/direct\n'
+        out, preferred = r.prefer_rutube_streams(dynamic, fixed)
+        self.assertEqual(preferred, ['Канал HD'])
+        self.assertIn(first, out)
+        self.assertIn('#EXTHTTP:{"X-Test":"pinned"}\n', out)
+        self.assertIn('#EXTVLCOPT:http-referrer=https://example.org/rutube\n', out)
+        self.assertNotIn('Direct/1', out)
+        self.assertNotIn('https://example.org/direct', out)
+        self.assertEqual(r.prefer_rutube_streams(out, fixed), (out, preferred))
+
+    def test_wink_general_rutube_cameras_and_shifts_are_not_overridden(self):
+        fixed = '#EXTM3U\n#EXTINF:-1 group-title="▶️ Rutube (VPN)",Канал HD\nhttps://example.org/pinned\n'
+        for group in ['📺 Общие', '📺 Общие каналы WINK 🇷🇺', '▶️ Rutube (VPN)',
+                      '📷 Камеры', '🕒 Федеральные +1/+2/+3']:
+            with self.subTest(group=group):
+                original = f'#EXTM3U\n#EXTINF:-1 group-title="{group}",Канал HD\nhttps://example.org/original\n'
+                self.assertEqual(r.prefer_rutube_streams(original, fixed), (original, []))
+
+    def test_quality_prime_and_offsets_are_distinct(self):
+        fixed = '#EXTM3U\n#EXTINF:-1 group-title="▶️ Rutube (VPN)",КХЛ\nhttps://example.org/pinned\n'
+        for name in ['КХЛ HD', 'KHL Prime', 'КХЛ +2', 'КХЛ РЕЗЕРВ 1']:
+            with self.subTest(name=name):
+                original = f'#EXTM3U\n#EXTINF:-1 group-title="⚽ Спорт",{name}\nhttps://example.org/original\n'
+                self.assertEqual(r.prefer_rutube_streams(original, fixed), (original, []))
+        self.assertEqual(r.rutube_channel_key('KHL HD'), r.rutube_channel_key('КХЛ HD'))
+
+    def test_unrelated_pinned_groups_do_not_become_rutube_sources(self):
+        fixed = '#EXTM3U\n#EXTINF:-1 group-title="📷 КАМЕРЫ (ONLINE)",Канал HD\nhttps://example.org/camera\n'
+        original = '#EXTM3U\n#EXTINF:-1 group-title="🎬 Кино",Канал HD\nhttps://example.org/original\n'
+        self.assertEqual(r.prefer_rutube_streams(original, fixed), (original, []))
+
+    def test_pinned_sport_prefers_rutube_and_keeps_one_thematic_copy(self):
+        fixed = (
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Волейбол\n'
+            '#EXTVLCOPT:http-user-agent=Rutube/1\n'
+            'https://example.org/rutube\n'
+            '#EXTINF:-1 group-title="🏆 Спорткомплекс",Волейбол\n'
+            'https://example.org/direct\n'
+        )
+        entries = list(r.parse_m3u(r.published_fixed_prefix(fixed)))
+        sports = [e for e in entries if e.group == '⚽ Спорт']
+        rutube = [e for e in entries if e.group == '▶️ Rutube (VPN)']
+        self.assertEqual(len(sports), 1)
+        self.assertEqual(len(rutube), 1)
+        self.assertEqual(sports[0].url, 'https://example.org/rutube')
+        self.assertEqual(sports[0].user_agent, 'Rutube/1')
+        self.assertIn('https://example.org/direct', fixed)
+
+
 class RunTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -549,6 +610,31 @@ class RunTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_rutube_default_keeps_verified_direct_selection_in_state(self):
+        fixed = self.root / 'fixed.m3u'
+        fixed.write_text('#EXTM3U\n#EXTINF:-1 group-title="▶️ Rutube (VPN)",Канал HD\n'
+                         '#EXTVLCOPT:http-user-agent=Rutube/1\n'
+                         'https://example.org/pinned?route=user-provided\n')
+        order = self.root / 'order.txt'
+        order.write_text('[🎬 Кино]\nКанал HD\n')
+        self.config.update(fixed_prefix=str(fixed), order_file=str(order))
+        self.path.write_text(json.dumps(self.config))
+        data = '#EXTM3U\n#EXTINF:-1 tvg-language="Russian",Канал HD\nhttps://example.org/direct.m3u8\n'
+        with patch.object(r.Fetcher, 'get', return_value=(data.encode(), 'https://example.org/source.m3u')), \
+             patch.object(r, 'check_stream', side_effect=lambda url, fetcher: url):
+            self.assertEqual(r.main(['--config', str(self.path)]), 0)
+        entries = list(r.parse_m3u(Path(self.config['output']).read_text()))
+        cinema = [e for e in entries if e.group == '🎬 Кино']
+        self.assertEqual(len(cinema), 1)
+        self.assertEqual(cinema[0].url, 'https://example.org/pinned?route=user-provided')
+        state = json.loads(Path(self.config['state']).read_text())
+        self.assertEqual(state['channels'][r.norm('Канал HD')]['url'], 'https://example.org/direct.m3u8')
+        report = json.loads(Path(self.config['report']).read_text())
+        self.assertEqual(report['trusted_rutube_dynamic_channels'], 1)
+        self.assertEqual(report['verified_dynamic_channels'], 0)
+        self.assertEqual(report['dynamic_channels'], 1)
+        self.assertEqual(report['working_channels'], 2)
 
     def test_dead_primary_replaced_and_token_never_probed(self):
         data = '#EXTM3U\n#EXTINF:-1,Первый\nhttps://example.org/0.m3u8\n#EXTINF:-1,Первый\nhttps://example.org/1.m3u8\n#EXTINF:-1,Первый\nhttps://example.org/2.m3u8?key=x\n'
