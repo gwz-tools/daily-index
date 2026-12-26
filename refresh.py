@@ -54,7 +54,7 @@ OPAQUE = re.compile(
 
 FIXED_GROUPS = {
     '📺 Общие каналы WINK 🇷🇺',
-    '▶️ Rutube (VPN)',
+    '▶️ Rutube',
     '🏆 Спорткомплекс',
     '📷 КАМЕРЫ (ONLINE)',
 }
@@ -1861,10 +1861,10 @@ def published_fixed_prefix(fixed_text):
     # The original Rutube/WINK records and playback headers stay
     # intact; only exact channel names are promoted, never cameras or lookalikes.
     promotions = {
-        ('▶️ Rutube (VPN)', 'Волейбол'): '⚽ Спорт',
-        ('▶️ Rutube (VPN)', 'Матч ТВ HD'): '⚽ Спорт',
-        ('▶️ Rutube (VPN)', 'NHL Network [US]'): '⚽ Спорт',
-        ('▶️ Rutube (VPN)', 'Marvel'): '🎬 Кино',
+        ('▶️ Rutube', 'Волейбол'): '⚽ Спорт',
+        ('▶️ Rutube', 'Матч ТВ HD'): '⚽ Спорт',
+        ('▶️ Rutube', 'NHL Network [US]'): '⚽ Спорт',
+        ('▶️ Rutube', 'Marvel'): '🎬 Кино',
         ('📺 Общие каналы WINK 🇷🇺', 'Матч ТВ'): '⚽ Спорт',
     }
     promoted = set()
