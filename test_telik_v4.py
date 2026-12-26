@@ -5,6 +5,20 @@ from refresh import Entry,Reject
 
 
 class Catalog4(unittest.TestCase):
+    def test_dropbox_release_requires_complete_ordered_catalog(self):
+        groups = v.reference()
+        lines = ['#EXTM3U']
+        for g,rows in groups.items():
+            for k in sorted(rows,key=lambda x:v.priority(g,x))[:2]:
+                name = v.label(g,k,rows[k])
+                lines.extend([f'#EXTINF:-1 group-title="{g}",{name}',f'https://example.org/{len(lines)}'])
+        text = '\n'.join(lines)+'\n'
+        self.assertTrue(v.validate(text,groups))
+        self.assertFalse(v.validate('\n'.join(lines[:-4]),groups))
+        self.assertFalse(v.validate(text.replace('Rutube','Rutube (VPN)'),groups))
+        self.assertFalse(v.validate(text.replace('КХЛ Прайм','КХЛ РЕЗЕРВ 1'),groups))
+        self.assertFalse(v.validate(text+'#EXTINF:-1 group-title="Спорт",Матч ТВ\nhttps://example.org/extra\n',groups))
+
     def test_sports(self):
         groups=v.reference()
         self.assertEqual(len(groups),34)
