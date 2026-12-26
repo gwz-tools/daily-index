@@ -306,12 +306,19 @@ def decode(data):
 
 def norm(name):
     name = name.casefold().replace('ё', 'е')
+    # Latin/Cyrillic spelling is an alias; HD and Prime are not.
+    name = re.sub(r'\bkhl\b', 'кхл', name)
+    if 'кхл' in name:
+        name = re.sub(r'\bпрайм\b', 'prime', name)
 
-    name = re.sub(
-        r'\b(?:hd|sd|fhd|uhd|4k|1080p|720p|480p|360p)\b',
-        '',
-        name
-    )
+    # KHL, KHL HD and KHL Prime HD can carry different programming.
+    # Keep their quality tokens in the channel identity as well as Prime.
+    if not re.search(r'кхл|\bkhl\b', name, re.I):
+        name = re.sub(
+            r'\b(?:hd|sd|fhd|uhd|4k|1080p|720p|480p|360p)\b',
+            '',
+            name
+        )
 
     # Keep time shifts (+2 etc.) and regional variants distinct.
     return ' '.join(re.findall(r'[\w+]+', name))
@@ -325,6 +332,11 @@ def public_channel_name(name):
     ``tvg-name`` are cleaned.
     """
     value = re.sub(r'\s+', ' ', str(name or '')).strip()
+    if is_khl_channel(value):
+        value = re.sub(
+            r'\(\s*(hd|sd|fhd|uhd|4k|1080p|720p)\s*\)',
+            r' \1 ', value, flags=re.I
+        )
     offset_match = re.search(r'\(([+-]\d{1,2})\)\s*$', value)
     offset = offset_match.group(1) if offset_match else ''
     previous = None
@@ -527,6 +539,8 @@ class LanguageIndex:
                 entry,
                 self.metadata_by_name.get(norm(canonical))
             )
+            if is_khl_channel(entry.name):
+                return norm(entry.name), re.sub(r'\bkhl\b', 'КХЛ', entry.name, flags=re.I)
             return norm(canonical), canonical
 
         if entry.tvg_id.casefold() in self.ids:
@@ -536,9 +550,11 @@ class LanguageIndex:
             )
             name = (
                 entry.name
-                if re.search(r'\+\d', entry.name)
+                if re.search(r'\+\d', entry.name) or is_khl_channel(entry.name)
                 else self.ids[entry.tvg_id.casefold()]
             )
+            if is_khl_channel(name):
+                name = re.sub(r'\bkhl\b', 'КХЛ', name, flags=re.I)
 
             return norm(name), name
 
@@ -999,9 +1015,10 @@ def sorting_rules(path, aliases):
 
         elif line:
             key = norm(line)
-            key = norm(
-                aliases.get(key, key)
-            )
+            if not is_khl_channel(line):
+                key = norm(
+                    aliases.get(key, key)
+                )
 
             lookup.setdefault(
                 key,
@@ -1514,6 +1531,18 @@ def is_football_channel(name):
     ))
 
 
+def sport_favorite_rank(name):
+    """Lead Sport with the main KHL feed, then Prime; reserves follow catalog."""
+    name = clean(name)
+    if re.fullmatch(r'кхл|khl', name, re.I):
+        return 0
+    if is_khl_channel(name) and re.search(r'prime|прайм', name, re.I):
+        return 1
+    if re.fullmatch(r'(?:кхл|khl)(?:\s*(?:тв|tv|hd|fhd|sd))+', name, re.I):
+        return 2
+    return 3
+
+
 def sport_bucket(name):
     """Legacy utility for callers; ordering is now controlled by order.txt."""
     name = str(name or '').casefold()
@@ -1603,17 +1632,21 @@ def render(
             if group in groups
             else len(groups),
 
-            # Keep our catalog first, append supplemental-only channels within it.
-            1 if supplemental_source(entry) else 0,
+            sport_favorite_rank(entry.name) if group == sport_group else 2,
 
-            # Favor HD and Prime variants within the Hockey folder.
-            (0 if re.search(r'prime|прайм|\bhd\b', entry.name, re.I)
-             else 1) if group == hockey_group else 0,
+            # The user's explicit children's favorite precedes every source.
+            0 if group == first_existing_group(groups, 'Детские')
+            and clean(entry.name).casefold() == 'мульт hd' else 1,
 
             lookup.get(
                 norm(clean(public_channel_name(entry.name))),
                 ('', 100000)
             )[1],
+
+            # Only uncatalogued ties fall back to source preference and HD.
+            1 if supplemental_source(entry) else 0,
+            (0 if re.search(r'prime|прайм|\bhd\b', entry.name, re.I)
+             else 1) if group == hockey_group else 0,
 
             natural(entry.name)
         )
@@ -1794,15 +1827,9 @@ def published_fixed_prefix(fixed_text):
                 1
             )
         if rows and 'group-title="🏆 Спорткомплекс"' in rows[0]:
-            sport_name = rows[0].split(',', 1)[-1].strip()
-            target = (
-                '🏒 Хоккей' if is_khl_channel(sport_name)
-                else '⚽ Футбол' if is_football_channel(sport_name)
-                else '⚽ Спорт'
-            )
             rows[0] = rows[0].replace(
                 'group-title="🏆 Спорткомплекс"',
-                'group-title="' + target + '"',
+                'group-title="⚽ Спорт"',
                 1
             )
         if rows and 'group-title="📺 Общие каналы WINK 🇷🇺"' in rows[0]:
@@ -1891,7 +1918,7 @@ def published_fixed_prefix(fixed_text):
         result.append(promoted_record)
 
     # Keep thematic sport folders contiguous; the promoted favorites lead Sport.
-    sport_groups = ('⚽ Спорт', '🏒 Хоккей', '⚽ Футбол')
+    sport_groups = ('⚽ Спорт',)
     sports = [
         record for record in result[1:]
         if any('group-title="' + group + '"' in record.split('\n', 1)[0]
@@ -1923,9 +1950,77 @@ def published_fixed_prefix(fixed_text):
                 else 1
             ) if group_rank == 1 else 0
             promoted_rank = 0 if record in promoted_records else 1
-            return group_rank, promoted_rank, favorite_rank, hockey_rank
+            return (group_rank, sport_favorite_rank(name), promoted_rank,
+                    favorite_rank, hockey_rank)
         result[first:first] = sorted(sports, key=pinned_sport_order)
-    return ''.join(result)
+    published, _ = prefer_rutube_streams(''.join(result), fixed_text)
+    # A promoted Rutube favorite may now coincide with a former direct sport
+    # record. Keep one thematic copy while preserving its original Rutube row.
+    seen_thematic = set()
+    deduplicated = []
+    for record in re.split(r'(?=^#EXTINF:)', published, flags=re.M):
+        first, _, route = record.partition('\n')
+        group = re.search(r'group-title="([^"]+)"', first)
+        if first.startswith('#EXTINF:') and group and group.group(1) in RUTUBE_PREFERRED_GROUPS:
+            key = (group.group(1), rutube_channel_key(first.split(',', 1)[-1]), route)
+            if key in seen_thematic:
+                continue
+            seen_thematic.add(key)
+        deduplicated.append(record)
+    return ''.join(deduplicated)
+
+
+RUTUBE_PREFERRED_GROUPS = frozenset({
+    '⚽ Спорт', '🎬 Кино', '🧸 Детские', '🎵 Музыкальные',
+    '🎭 Развлекательные', '🧠 Познавательные', '📰 Новостные',
+    '🏙️ Региональные', '👨 Мужские', '👩 Женские', '✨ 4K UHD',
+    '📻 Радио', '📻 Радио Record',
+})
+
+
+def rutube_channel_key(name):
+    """Match spelling and punctuation without merging quality or time shifts."""
+    name = str(name).casefold().replace('ё', 'е')
+    name = re.sub(r'\bkhl\b', 'кхл', name)
+    return ' '.join(re.findall(r'[\w+]+', name))
+
+
+def prefer_rutube_streams(dynamic_text, fixed_text):
+    """Use the user's pinned Rutube routes for exact thematic duplicates.
+
+    Keep the target title, category and EPG metadata. Playback options and URL
+    come together from the pinned record; never mix headers from two sources.
+    WINK, the Rutube folder and cameras are not changed. The verified direct
+    selections remain in state for subsequent refreshes, not playback failover.
+    """
+    preferred = {}
+    for record in re.split(r'(?=^#EXTINF:)', fixed_text, flags=re.M):
+        first, separator, route = record.partition('\n')
+        if not first.startswith('#EXTINF:') or not separator:
+            continue
+        group = re.search(r'group-title="([^"]+)"', first)
+        if not group or group.group(1) != '▶️ Rutube (VPN)':
+            continue
+        key = rutube_channel_key(first.split(',', 1)[-1])
+        urls = [row for row in route.splitlines()
+                if row.strip().startswith(('http://', 'https://'))]
+        if key and len(urls) == 1:
+            preferred.setdefault(key, route.rstrip() + '\n')
+
+    result = []
+    channels = []
+    for record in re.split(r'(?=^#EXTINF:)', dynamic_text, flags=re.M):
+        first, separator, route = record.partition('\n')
+        group = re.search(r'group-title="([^"]+)"', first)
+        name = first.split(',', 1)[-1].strip()
+        preferred_route = preferred.get(rutube_channel_key(name))
+        if (first.startswith('#EXTINF:') and separator and preferred_route
+                and group and group.group(1) in RUTUBE_PREFERRED_GROUPS):
+            result.append(first + '\n' + preferred_route)
+            channels.append(name)
+        else:
+            result.append(record)
+    return ''.join(result), channels
 
 
 def combine_fixed_and_dynamic(fixed_text, dynamic_text):
@@ -2712,6 +2807,13 @@ def main(argv=None):
 
         return 1
 
+    # Pinned Rutube routes are user-approved sources, not newly verified
+    # dynamic URLs. Report these separately and keep the verified selections
+    # in state so the existing source collection and alternatives survive.
+    dynamic_text, rutube_preferred = prefer_rutube_streams(dynamic_text, fixed_text)
+    report['rutube_preferred_channels'] = rutube_preferred
+    report['trusted_rutube_dynamic_channels'] = len(rutube_preferred)
+
     text = combine_fixed_and_dynamic(
         fixed_text,
         dynamic_text
@@ -2744,7 +2846,9 @@ def main(argv=None):
 
         fixed_channels=fixed_channels,
 
-        verified_dynamic_channels=dynamic_channels,
+        dynamic_channels=dynamic_channels,
+
+        verified_dynamic_channels=dynamic_channels - len(rutube_preferred),
 
         working_channels=total_channels,
 
@@ -2835,3 +2939,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
