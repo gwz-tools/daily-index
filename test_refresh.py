@@ -26,10 +26,10 @@ class PolicyTests(unittest.TestCase):
             '#EXTINF:-1 group-title="📺 Общие каналы WINK 🇷🇺",Матч ТВ\n'
             '#EXTVLCOPT:http-user-agent=WINK/1\n'
             'https://example.org/match.m3u8\n'
-            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Волейбол\n'
+            '#EXTINF:-1 group-title="▶️ Rutube",Волейбол\n'
             '#EXTVLCOPT:http-user-agent=WINK/1\n'
             'https://example.org/volley.m3u8\n'
-            '#EXTINF:-1 group-title="▶️ Rutube (VPN)",Marvel\n'
+            '#EXTINF:-1 group-title="▶️ Rutube",Marvel\n'
             '#EXTVLCOPT:http-user-agent=Browser/1\n'
             'https://example.org/marvel.m3u8\n'
             '#EXTINF:-1 group-title="🏆 Спорткомплекс",КХЛ ТВ HD\n'
@@ -37,8 +37,8 @@ class PolicyTests(unittest.TestCase):
         )
         out = r.published_fixed_prefix(fixed)
         self.assertIn('group-title="📺 Общие",Матч ТВ', out)
-        self.assertIn('group-title="▶️ Rutube (VPN)",Волейбол', out)
-        self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', out)
+        self.assertIn('group-title="▶️ Rutube",Волейбол', out)
+        self.assertIn('group-title="▶️ Rutube",Marvel', out)
         self.assertIn('group-title="⚽ Спорт",Матч ТВ', out)
         self.assertIn('group-title="⚽ Спорт",Волейбол', out)
         self.assertNotIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
@@ -55,7 +55,7 @@ class PolicyTests(unittest.TestCase):
 
     def test_marvel_rutube_remains_in_fixed_prefix(self):
         fixed = Path('fixed_prefix.m3u').read_text(encoding='utf-8')
-        self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', fixed)
+        self.assertIn('group-title="▶️ Rutube",Marvel', fixed)
         self.assertNotIn('stream8.cinerama.uz', fixed)
 
     def test_redirect_to_signed_url_is_never_requested(self):
@@ -422,7 +422,7 @@ class PolicyTests(unittest.TestCase):
 
         groups = [
             '📺 Общие каналы WINK 🇷🇺',
-            '▶️ Rutube (VPN)',
+            '▶️ Rutube',
             '🏆 Спорткомплекс',
             '📷 КАМЕРЫ (ONLINE)',
         ]
