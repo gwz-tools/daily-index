@@ -15,7 +15,7 @@ COMPLEX = '🏆 Спорткомплекс'
 GENERAL = '📺 Общие'
 WINK = '📺 Общие каналы WINK 🇷🇺'
 RU = 'Rutube'
-PINS = [GENERAL, '🕒 Федеральные +1/+2/+3', RU, WINK, COMPLEX, '📷 Камеры']
+PINS = [GENERAL, '🕒 Федеральные +1/+2/+3', RU, WINK, '📷 Камеры']
 DISPLAY_FIRST = [
     GENERAL, '🕒 Федеральные +1/+2/+3', RU, SPORT, '📷 Камеры',
     '🏙️ Региональные', KIDS, FILM, '🎵 Музыкальные', '🎭 Развлекательные',
@@ -113,6 +113,7 @@ def project(raw, fixed, path='order.txt', verified=''):
             child.update({k:v for k,v in names.items() if k not in child})
     child.update({'карусель':'Карусель'})
     sport_routes = {e.url for e in parse_m3u(fixed) if e.group == COMPLEX}
+    sport_names = {}
     wink = {e.url for e in parse_m3u(fixed) if e.group == WINK}
     for pinned_row, records in ((True, pinned), (False, dynamic)):
         for block in records:
@@ -140,11 +141,20 @@ def project(raw, fixed, path='order.txt', verified=''):
                 pools[KIDS, title].setdefault(route, (0 if g == RU else 1, block))
                 if g == KIDS:
                     continue
-            if g in (SPORT, COMPLEX) and key in groups['⚽ Футбол']:
-                if g == COMPLEX:
-                    by_group[g].append(rename(block, g, name))
-                g = '⚽ Футбол'
-            if g in ('⚽ Футбол', SPORT) and any(item(b).url == e.url for b in by_group[g]):
+            if g in (SPORT, COMPLEX, ICE, '⚽ Футбол'):
+                if g == '⚽ Футбол' or key in groups['⚽ Футбол']:
+                    football = by_group['⚽ Футбол']
+                    if not any(item(b).url == e.url for b in football):
+                        football.append(rename(block, '⚽ Футбол', name))
+                    if g != COMPLEX:
+                        continue
+                if name.endswith(('(США)', '(Латинский)')):
+                    key = norm(name)
+                title = sport_names.setdefault(key, name)
+                priority = 0 if not pinned_row or route in trusted else (2 if g == COMPLEX else 1)
+                pool = pools[SPORT, title]
+                if route not in pool or priority < pool[route][0]:
+                    pool[route] = (priority, block)
                 continue
             by_group[g].append(rename(block, g, name))
     stats = {}
@@ -154,6 +164,7 @@ def project(raw, fixed, path='order.txt', verified=''):
         if g == ICE:
             stats[name] = dict(routes=len(routes), verified=sum(v[0]==0 for v in pool.values()),
                                pinned_only=priority>0)
+            g = SPORT
         lines = rename(first, g, name).splitlines()
         for (url, agent, ref), (rank, _) in others:
             # Comment only: legacy M3U readers ignore it. No extra EXTINF card.
@@ -165,8 +176,8 @@ def project(raw, fixed, path='order.txt', verified=''):
             continue
         def rank(block):
             name = item(block).name
-            if g == ICE:
-                return KHL.index(name) if name in KHL else 2
+            if g == SPORT and name in KHL:
+                return KHL.index(name) - 2
             if (g,name) in ((KIDS,'Мульт HD'),(FILM,'Marvel')):
                 return -1
             return ranks[g].get(identity(name),100000)
@@ -177,13 +188,13 @@ def project(raw, fixed, path='order.txt', verified=''):
     counts = collections.Counter(e.group for e in entries)
     if list(counts) != [g for g in order if by_group.get(g)]:
         raise ValueError('Unexpected public group order')
-    if [(e.group,e.name) for e in entries if hockey(e.name)] != [(ICE,n) for n in KHL]:
+    if [(e.group,e.name) for e in entries if hockey(e.name)] != [(SPORT,n) for n in KHL]:
         raise ValueError('Missing or duplicated hockey card')
     if not counts[RU] or not counts[SPORT] or not counts[KIDS] or item(by_group[KIDS][0]).name!='Мульт HD':
         raise ValueError('Missing required categories or favorite')
-    if any('vpn' in g.lower() or g in ('Спорт','Спорт 2') for g in counts):
+    if any('vpn' in g.lower() or g in ('Спорт','Спорт 2',ICE,COMPLEX) for g in counts):
         raise ValueError('Legacy group label')
-    return out, dict(categories=dict(counts), missing=[g for g in groups if g not in counts and not g.startswith('▶️ Rutube')],
+    return out, dict(categories=dict(counts), missing=[g for g in groups if g not in counts and g != ICE and not g.startswith('▶️ Rutube')],
                      hockey=stats, channels=len(entries), sha256=hashlib.sha256(out.encode()).hexdigest())
 
 

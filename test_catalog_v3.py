@@ -29,8 +29,8 @@ class CatalogTests(unittest.TestCase):
         raw = published_fixed_prefix(fixed) + '#EXTINF:-1 group-title="Спорт",KHL HD\nhttps://example.org/a\n'
         out, report = project(raw, fixed)
         rows = list(parse_m3u(out))
-        self.assertEqual([(x.group,x.name) for x in rows if hockey(x.name)], [(ICE,k) for k in KHL])
-        self.assertEqual(next(x for x in rows if x.group == ICE).url, 'https://example.org/a')
+        self.assertEqual([(x.group,x.name) for x in rows if hockey(x.name)], [(SPORT,k) for k in KHL])
+        self.assertEqual(next(x for x in rows if x.group == SPORT).url, 'https://example.org/a')
         self.assertIn('#GWZ-ALT:',out)
         self.assertEqual(next(x.name for x in rows if x.group == KIDS), 'Мульт HD')
         self.assertEqual(next(x.name for x in rows if x.group == FILM), 'Marvel')
@@ -41,5 +41,7 @@ class CatalogTests(unittest.TestCase):
         visible = list(dict.fromkeys(x.group for x in rows))
         first = [g for g in DISPLAY_FIRST if g in visible]
         self.assertEqual(visible[:len(first)], first)
-        self.assertGreater(visible.index(ICE), visible.index(FILM))
+        self.assertNotIn(ICE, visible)
+        self.assertNotIn('🏆 Спорткомплекс', visible)
+        self.assertEqual([x.name for x in rows if x.group == SPORT][:2], KHL)
         self.assertNotIn('(VPN)',out)
