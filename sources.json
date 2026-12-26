@@ -650,7 +650,8 @@
     "https://dmi3y-tv.github.io/IPTV/"
   ],
   "language_reference": "https://iptv-org.github.io/iptv/languages/rus.m3u",
-  "workers": 4,
+  "catalog_version": 4,
+  "workers": 8,
   "timeout": 8,
   "candidate_limits": {
     "primary": 6,
@@ -696,8 +697,8 @@
   "report": "strict_status.json",
   "state": "strict_state.json",
   "order_file": "order.txt",
-  "max_download_mib": 1024,
-  "max_run_seconds": 2100,
+  "max_download_mib": 4096,
+  "max_run_seconds": 5400,
   "dropbox": {
     "path": "/IPTV-GWZ/playlist-full.txt",
     "expected_file_id": "id:KiRq1Z54PGAAAAAAAAAAIg"

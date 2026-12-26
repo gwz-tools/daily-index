@@ -181,9 +181,20 @@ def verified_data(config):
         )
 
     text = data.decode('utf-8')
+    if status.get('catalog_version') == 4:
+        from telik_v4 import validate, reference
+        if not status.get('complete') or not validate(text,reference()):
+            raise PublishError('Incomplete v4 playlist')
+        for path in ('network.json','coverage.json'):
+            audit = json.loads(Path(path).read_text())
+            if audit.get('status')!='ok' or audit.get('playlist_sha256')!=status['playlist_sha256']:
+                raise PublishError('Missing matching v4 audit')
+        return data
 
     fixed_path = config.get('fixed_prefix')
 
+    from catalog_v3 import catalog, valid_language
+    groups = catalog(config.get('order_file','order.txt')) if Path(config.get('order_file','order.txt')).exists() else {}
     if fixed_path:
         # Source fixed_prefix.m3u stays unchanged. Publication may safely
         # relabel sports and time-shifted channels and omit exact URL repeats.
@@ -191,6 +202,16 @@ def verified_data(config):
         original_fixed = Path(fixed_path).read_text(
             encoding='utf-8-sig'
         ).strip() + '\n'
+        from catalog_v3 import project
+        if 'catalog_v3' in status:
+            staged = Path('verified-input.m3u').read_bytes()
+            if hashlib.sha256(staged).hexdigest() != status.get('input_sha256'):
+                raise PublishError('Invalid staging digest')
+            text = staged.decode()
+            expected, stats = project(text, original_fixed, verified=Path('sports_verified.m3u').read_text())
+            if expected.encode() != data or stats != status['catalog_v3'] or stats['channels'] != status['working_channels']:
+                raise PublishError('Invalid v3 projection')
+            status['working_channels'] = status['input_channels']
         fixed = published_fixed_prefix(original_fixed)
 
         if not text.startswith(fixed):
@@ -247,7 +268,7 @@ def verified_data(config):
             )
 
         for entry in dynamic_entries:
-            if entry.language != 'Russian':
+            if not valid_language(entry, groups):
                 raise PublishError('Invalid entry in verified playlist')
             if (entry.group in RUTUBE_PREFERRED_GROUPS
                     and (rutube_channel_key(entry.name), entry.url,
@@ -260,7 +281,7 @@ def verified_data(config):
             # False. Other custom options are rejected.
             if (
                 entry.unsafe_options
-                or entry.language != 'Russian'
+                or not valid_language(entry, groups)
             ):
                 raise PublishError(
                     'Invalid entry in verified playlist'
@@ -288,7 +309,7 @@ def verified_data(config):
 
         if (
             entry.unsafe_options
-            or entry.language != 'Russian'
+            or not valid_language(entry, groups)
         ):
             raise PublishError(
                 'Invalid entry in verified playlist'

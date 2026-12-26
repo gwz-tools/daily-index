@@ -18,6 +18,8 @@ import socket
 import subprocess
 import tempfile
 import threading
+from contextvars import ContextVar
+probe_query = ContextVar('probe_query',default=False)
 import time
 from urllib.parse import urlsplit, urljoin, unquote
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
@@ -101,7 +103,7 @@ def url_policy(url: str, strict: bool = True) -> None:
     if p.username or p.password or p.fragment:
         raise Reject('credentials_or_fragment')
 
-    if strict and (p.query or '?' in decoded):
+    if strict and not probe_query.get() and (p.query or '?' in decoded):
         raise Reject('query_parameters')
 
     if strict and (SECRET.search(p.path) or OPAQUE.search(p.path)):
@@ -244,7 +246,9 @@ class Fetcher:
                 e.close()
                 raise Reject('http_' + str(e.code))
 
-            except OSError:
+            except OSError as exc:
+                if isinstance(getattr(exc,'reason',exc),TimeoutError):
+                    raise Reject('download_timeout')
                 raise Reject('network_failed')
 
             with response:
@@ -427,6 +431,10 @@ def parse_m3u(
                 reference_fallback=bool(reference_fallback)
             )
 
+        elif current and line.upper().startswith('#EXTGRP:'):
+            if current.group in ('', 'Разное'):
+                current.group = line.split(':', 1)[1].strip() or current.group
+
         elif current and line.startswith('#EXTVLCOPT:'):
             current.restricted = True
             option = line[len('#EXTVLCOPT:'):]
@@ -467,6 +475,15 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key in ('href', 'src') and value:
                 self.urls.append(value)
+
+
+def parse_source_records(text, *args):
+    # Invalid headers invalidate one record, never the rest of the source.
+    for block in re.split(r'(?=^#EXTINF:)', text, flags=re.M):
+        try:
+            yield from parse_m3u(block, *args)
+        except (Reject, ValueError):
+            continue
 
 
 def discover(text, base):
@@ -705,7 +722,7 @@ def hls_plan(text, base):
     )
 
 
-def probe_bytes(data, directory, allow_mislabeled_english=False):
+def probe_bytes(data, directory, allow_mislabeled_english=False, international=False):
     media = Path(directory) / 'sample.bin'
     media.write_bytes(data)
 
@@ -800,7 +817,7 @@ def probe_bytes(data, directory, allow_mislabeled_english=False):
 
         # NTV's Shef HLS marks both Russian audio and video as 'eng'.
         # Permit only this known false tag after the decode check above.
-        if langs and not langs & RUSSIAN and not (
+        if not international and langs and not langs & RUSSIAN and not (
             allow_mislabeled_english and langs == {'eng'}
         ):
             raise Reject('audio_not_russian')
@@ -861,7 +878,7 @@ def check_stream(
     depth=0,
     user_agent='',
     referrer='',
-    camera=False
+    camera=False, international=False
 ):
     # Stream8 currently serves a static, silent Cinerama promotion.
     # Reject it from dynamic sources as well as the curated prefix.
@@ -909,6 +926,7 @@ def check_stream(
         )
 
         if variants:
+            failures = []
             for variant in variants:
                 try:
                     return check_stream(
@@ -917,11 +935,14 @@ def check_stream(
                         depth + 1,
                         user_agent,
                         referrer,
-                        camera=camera
+                        camera=camera, international=international
                     )
-                except Reject:
-                    pass
+                except Reject as exc:
+                    failures.append(str(exc))
 
+            for failure in ('http_401','http_403','http_451','download_timeout'):
+                if failure in failures:
+                    raise Reject(failure)
             raise Reject('no_working_variant')
 
         sample_parts = []
@@ -973,6 +994,7 @@ def check_stream(
             probe_bytes(
                 data,
                 temp,
+                international=international,
                 allow_mislabeled_english=(
                     urlsplit(final).hostname or ''
                 ).casefold() == 'cdn-dvr.ntv.ru'
@@ -1590,15 +1612,17 @@ def render(
     football_group = first_existing_group(groups, 'Футбол')
 
     for key, entry in entries.items():
-        if entry.source.startswith('[radio]'):
+        if entry.source.startswith('[country] ') or entry.group == '🧸 Детские':
+            group = entry.group
+        elif entry.source.startswith('[radio]'):
             group = '📻 Радио Record' if entry.group == '📻 Радио Record' else (first_existing_group(groups, 'Радио') or '📻 Радио')
 
         elif is_camera_entry(entry):
             group = first_existing_group(groups, 'Камеры') or '📷 Камеры'
 
-        elif hockey_group and is_khl_channel(entry.name):
+        elif (hockey_group or sport_group) and is_khl_channel(entry.name):
             # Keep all KHL variants and backups out of the main Sport list.
-            group = hockey_group
+            group = hockey_group or sport_group
 
         elif football_group and (
             is_football_channel(entry.name)
@@ -1672,6 +1696,7 @@ def render(
             else ''
         )
 
+        language_tag = 'und' if entry.source.startswith('[country] ') else 'Russian'
         shown = public_channel_name(entry.name)
         radio_attr = 'radio="true" ' if entry.source.startswith('[radio]') else ''
 
@@ -1681,7 +1706,7 @@ def render(
             f'tvg-id="{clean(entry.tvg_id)}" '
             f'tvg-name="{clean(shown)}" '
             f'{logo_attr}'
-            f'tvg-language="Russian" '
+            f'tvg-language="{language_tag}" '
             f'group-title="{group}",'
             f'{clean(shown)}'
         )
@@ -2187,6 +2212,11 @@ def main(argv=None):
                 source
             )
 
+    from catalog_v3 import catalog, foreign_index, foreign_match, identity, KIDS, hockey
+    reference_groups = catalog(cfg['order_file']) if cfg.get('order_file') and Path(cfg['order_file']).is_file() else {}
+    foreign = foreign_index(reference_groups)
+    kids = reference_groups.get(KIDS, {})
+
     def read_source(item):
         url = item['url']
         name = item.get(
@@ -2211,7 +2241,7 @@ def main(argv=None):
 
             entries = (
                 list(
-                    parse_m3u(
+                    parse_source_records(
                         content,
                         final,
                         name,
@@ -2247,7 +2277,12 @@ def main(argv=None):
                 else []
             )
 
-            entries = filter_source_groups(entries, item)
+            if item.get('include_groups') or item.get('include_tvg_ids'):
+                # Defer editorial allowlists until after reference/EPG matching.
+                for entry in entries:
+                    entry._scope = item
+            else:
+                entries = filter_source_groups(entries, item)
 
             return entries, {
                 'name': name,
@@ -2408,12 +2443,30 @@ def main(argv=None):
                 Entry(**data)
             )
 
+    if cfg.get('catalog_version') == 4 and not args.collect_only:
+        from telik_v4 import build
+        return build(cfg, report, reference, current_entries, state_entries, read_source, fetcher)
+
     primary_candidates = defaultdict(dict)
     reference_candidates = defaultdict(dict)
     archive_candidates = defaultdict(dict)
 
+    from coverage_v3 import Coverage, reason
+    coverage = Coverage(reference_groups, cfg['russian_aliases'], reference)
+    mapped = defaultdict(set)
+
     def add_candidate(target, e):
+        ref = coverage.match(e)
+        if ref:
+            coverage.events[ref]['found'] += 1
         try:
+            scope = getattr(e, '_scope', None)
+            if scope:
+                del e._scope
+                if not filter_source_groups([e],scope):
+                    if not ref or not filter_source_groups([e], {'exclude_url_hosts':scope.get('exclude_url_hosts',[])}):
+                        raise Reject('outside_source_scope')
+                    e.trusted_russian = False
             url_policy(e.url)
 
             if e.unsafe_options:
@@ -2421,7 +2474,23 @@ def main(argv=None):
                     'unsupported_custom_options'
                 )
 
-            match = language.identify(e)
+            if e.source.startswith('[country] '):
+                country_match = foreign_match(e, foreign)
+                if not country_match:
+                    raise Reject('outside_country_catalog')
+                e.group, canonical = country_match
+                e.language = 'und'
+                match = (e.group + '::' + identity(canonical), canonical)
+            elif hockey(e.name):
+                match = (norm(e.name), e.name)
+            elif ref and not re.search(r'18\+|adult|xxx|взросл', e.group, re.I):
+                group, title = coverage.targets.get(ref, ('',coverage.names[ref]))
+                if group:
+                    e.group = group
+                match = (ref, title)
+                language.enrich(e,language.metadata_by_name.get(norm(title)))
+            else:
+                match = language.identify(e)
 
             if not match:
                 raise Reject(
@@ -2429,6 +2498,8 @@ def main(argv=None):
                 )
 
             key, canonical = match
+            if ref:
+                mapped[key].add(ref)
             e.name = canonical
 
             candidate_key = (
@@ -2444,6 +2515,8 @@ def main(argv=None):
             return key
 
         except Reject as exc:
+            if ref:
+                coverage.events[ref][reason(str(exc)) if str(exc) != 'outside_source_scope' else 'filtered_out'] += 1
             rejected[str(exc)] += 1
             return None
 
@@ -2542,7 +2615,8 @@ def main(argv=None):
         cache_key = (
             entry.url,
             entry.user_agent,
-            entry.referrer
+            entry.referrer,
+            entry.source.startswith('[country] ')
         )
 
         with checked_lock:
@@ -2569,6 +2643,8 @@ def main(argv=None):
                                 user_agent=entry.user_agent,
                                 referrer=entry.referrer
                             )
+                        if entry.source.startswith('[country] '):
+                            kwargs['international'] = True
                         if is_camera_entry(entry):
                             kwargs['camera'] = True
                         result = check_stream(
@@ -2617,7 +2693,7 @@ def main(argv=None):
                     e.url
                 )
             )
-            return rows[:max(0, int(limit))]
+            return rows if key in mapped else rows[:max(0, int(limit))]
 
         limits = cfg.get('candidate_limits', {})
         tiers = (
@@ -2684,12 +2760,17 @@ def main(argv=None):
             candidates.items()
         ):
             rejected.update(errors)
+            for ref in mapped.get(key, ()):
+                for error, count in errors.items():
+                    coverage.events[ref][reason(error)] += count
 
             if entry:
                 selected[key] = entry
             else:
                 missing.append(key)
 
+    if reference_groups and cfg.get('order_file') == 'order.txt':
+        write_atomic('catalog-events.json', json.dumps(coverage.events,ensure_ascii=False))
     try:
         budget.account()
     except Reject:
@@ -2938,5 +3019,7 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
+    import sys
+    sys.modules.setdefault('refresh',sys.modules[__name__])
     raise SystemExit(main())
 
