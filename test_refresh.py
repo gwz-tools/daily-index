@@ -41,7 +41,7 @@ class PolicyTests(unittest.TestCase):
         self.assertIn('group-title="▶️ Rutube (VPN)",Marvel', out)
         self.assertIn('group-title="⚽ Спорт",Матч ТВ', out)
         self.assertIn('group-title="⚽ Спорт",Волейбол', out)
-        self.assertNotIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
+        self.assertIn('group-title="⚽ Спорт",КХЛ ТВ HD', out)
         self.assertIn('group-title="🎬 Кино",Marvel', out)
         self.assertEqual(out.count('https://example.org/marvel.m3u8'), 2)
         self.assertEqual(out.count('#EXTVLCOPT:http-user-agent=Browser/1'), 2)
@@ -51,7 +51,7 @@ class PolicyTests(unittest.TestCase):
             for line in out.splitlines()
             if line.startswith('#EXTINF:') and 'group-title="⚽ Спорт"' in line
         ]
-        self.assertEqual(sports[:2], ['Волейбол', 'Матч ТВ'])
+        self.assertEqual(sports[:3], ['КХЛ ТВ HD', 'Волейбол', 'Матч ТВ'])
 
     def test_marvel_rutube_remains_in_fixed_prefix(self):
         fixed = Path('fixed_prefix.m3u').read_text(encoding='utf-8')
@@ -180,9 +180,15 @@ class PolicyTests(unittest.TestCase):
             'order.txt',
             {}
         )
-        self.assertEqual(len(groups), 21)
-        self.assertLess(groups.index('🏒 Хоккей'), groups.index('⚽ Футбол'))
-        self.assertLess(groups.index('⚽ Футбол'), groups.index('⚽ Спорт'))
+        self.assertEqual(len(groups), 46)
+        self.assertNotIn('⚽ Футбол', groups)
+        self.assertNotIn('🏆 Спорткомплекс', groups)
+        self.assertNotIn('🏒 Хоккей', groups)
+        self.assertEqual(lines[lines.index('[🧸 Детские]') + 1], 'Мульт HD')
+        self.assertEqual(lookup[r.norm('КХЛ')][0], '⚽ Спорт')
+        self.assertEqual(lookup[r.norm('Marvel')][0], '🎬 Кино')
+        self.assertLess(lookup[r.norm('Кинопремьера')][1],
+                        lookup[r.norm('Мосфильм. Золотая коллекция')][1])
         # The curated catalog grows when new sources or channel aliases are
         # added. Validate a sensible minimum and uniqueness per category,
         # rather than freezing the historic spreadsheet's exact row count.
@@ -202,7 +208,7 @@ class PolicyTests(unittest.TestCase):
             seen.add(identity)
         self.assertGreaterEqual(len(lookup), 2087)
         self.assertEqual(groups[0], '📺 Общие')
-        self.assertIn('🏒 Хоккей', groups)
+        self.assertNotIn('🏒 Хоккей', groups)
         self.assertEqual(lookup[r.norm('Setanta Sports 1 HD')][0], '⚽ Спорт')
         self.assertEqual(lookup[r.norm('Удар')][0], '⚽ Спорт')
         self.assertEqual(groups[-1], '🔞 Взрослые')
@@ -225,7 +231,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(r.filter_source_groups([promo, child], {}), [promo, child])
         self.assertEqual(r.source_group_target('Детям', ['🧸 Детские']), '🧸 Детские')
 
-    def test_supplemental_kids_follow_existing_channels_in_same_category(self):
+    def test_catalog_rank_precedes_supplemental_source_preference(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'order.txt'
             path.write_text('[🧸 Детские]\nA New\nZ Existing\n[📰 Новостные]\n', encoding='utf-8')
@@ -235,18 +241,18 @@ class PolicyTests(unittest.TestCase):
                 r.norm('B Other'): r.Entry('B Other', 'https://example.org/other', group='Детям', source='[loganet] kids'),
             }
             rows = list(r.parse_m3u(r.render(entries, order_file=str(path))))
-            self.assertEqual([e.name for e in rows], ['Z Existing', 'A New', 'B Other'])
+            self.assertEqual([e.name for e in rows], ['A New', 'Z Existing', 'B Other'])
             self.assertTrue(all(e.group == '🧸 Детские' for e in rows))
             self.assertTrue(r.supplemental_source(entries[r.norm('A New')]))
             self.assertFalse(r.supplemental_source(entries[r.norm('Z Existing')]))
 
-    def test_separate_hockey_and_explicit_sport_order(self):
+    def test_khl_and_prime_lead_unified_sport_before_catalog(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'order.txt'
             path.write_text(
-                '[🏒 Хоккей]\nКХЛ ТВ HD\nКХЛ\n'
                 '[⚽ Спорт]\nМатч! Футбол 1\n'
                 'Setanta Sports 1\nViasat Sport\nВолейбол\n'
+                'КХЛ Prime HD\nКХЛ\n'
                 '[📰 Новостные]\n',
                 encoding='utf-8'
             )
@@ -254,19 +260,80 @@ class PolicyTests(unittest.TestCase):
                 'football': r.Entry('Матч! Футбол 1', 'https://example.org/f.m3u8'),
                 'volleyball': r.Entry('Волейбол', 'https://example.org/v.m3u8'),
                 'hockey': r.Entry('КХЛ', 'https://example.org/h.m3u8'),
+                'prime': r.Entry('КХЛ Prime HD', 'https://example.org/p.m3u8'),
                 'setanta': r.Entry('Setanta Sports 1', 'https://example.org/s.m3u8'),
                 'viasat': r.Entry('Viasat Sport', 'https://example.org/vi.m3u8'),
                 'other': r.Entry('Eurosport 1', 'https://example.org/e.m3u8', group='⚽ Спорт'),
             }
             rows = list(r.parse_m3u(r.render(entries, order_file=str(path))))
             self.assertEqual(rows[0].name, 'КХЛ')
-            self.assertEqual(rows[0].group, '🏒 Хоккей')
+            self.assertEqual(rows[0].group, '⚽ Спорт')
+            self.assertEqual(rows[1].name, 'КХЛ Prime HD')
             self.assertEqual(
-                [e.name for e in rows[1:]],
+                [e.name for e in rows[2:]],
                 ['Матч! Футбол 1', 'Setanta Sports 1',
                  'Viasat Sport', 'Волейбол', 'Eurosport 1']
             )
-            self.assertTrue(all(e.group == '⚽ Спорт' for e in rows[1:]))
+            self.assertTrue(all(e.group == '⚽ Спорт' for e in rows))
+
+    def test_mult_hd_leads_children_even_from_supplemental_source(self):
+        entries = {
+            'mult': r.Entry('Мульт HD', 'https://example.org/mult',
+                            group='Детям', source='[loganet] kids'),
+            'carousel': r.Entry('Карусель HD', 'https://example.org/carousel',
+                                group='🧸 Детские', source='primary'),
+        }
+        rows = list(r.parse_m3u(r.render(entries, order_file='order.txt')))
+        self.assertEqual([e.name for e in rows if e.group == '🧸 Детские'],
+                         ['Мульт HD', 'Карусель HD'])
+
+    def test_pinned_football_and_khl_share_sport(self):
+        fixed = (
+            '#EXTM3U\n'
+            '#EXTINF:-1 group-title="🏆 Спорткомплекс",Футбол\n'
+            '#EXTVLCOPT:http-user-agent=Player/1\n'
+            'https://example.org/football\n'
+            '#EXTINF:-1 group-title="🏆 Спорткомплекс",КХЛ\n'
+            'https://example.org/khl\n'
+        )
+        out = r.published_fixed_prefix(fixed)
+        self.assertIn('group-title="⚽ Спорт",Футбол', out)
+        self.assertNotIn('group-title="🏒 Хоккей"', out)
+        self.assertIn('group-title="⚽ Спорт",КХЛ', out)
+        self.assertNotIn('group-title="⚽ Футбол"', out)
+        self.assertNotIn('group-title="🏆 Спорткомплекс"', out)
+        self.assertEqual(out.count('#EXTINF:'), 2)
+        self.assertIn('#EXTVLCOPT:http-user-agent=Player/1\n'
+                      'https://example.org/football\n', out)
+
+    def test_khl_hd_prime_have_separate_identities_even_with_shared_epg_id(self):
+        names = ['КХЛ', 'КХЛ HD', 'КХЛ Prime', 'КХЛ Prime HD']
+        reference = r.Entry('КХЛ', 'https://example.org/ref',
+                            tvg_id='KHL.ru', language='Russian')
+        index = r.LanguageIndex(runtime.ALIASES, [reference])
+        entries = {}
+        for i, name in enumerate(names):
+            entry = r.Entry(name, f'https://example.org/khl-{i}',
+                            tvg_id='KHL.ru', language='Russian')
+            identity, canonical = index.identify(entry)
+            entry.name = canonical
+            entries[identity] = entry
+        self.assertEqual(len(entries), 4)
+        rows = list(r.parse_m3u(r.render(entries, order_file='order.txt')))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual({e.name for e in rows}, set(names))
+        self.assertEqual(len({r.norm(e.name) for e in rows}), 4)
+        self.assertTrue(all(e.group == '⚽ Спорт' for e in rows))
+        self.assertEqual(r.sport_favorite_rank(rows[0].name), 0)
+        self.assertEqual(r.norm('КХЛ (HD)'), r.norm('КХЛ HD'))
+        self.assertEqual(r.public_channel_name('КХЛ (HD)'), 'КХЛ HD')
+        for russian, latin in zip(names, ['KHL', 'KHL HD', 'KHL Prime', 'KHL Prime HD']):
+            self.assertEqual(r.norm(russian), r.norm(latin))
+            alias = r.Entry(latin, 'https://example.org/alias',
+                            tvg_id='KHL.ru', language='Russian')
+            identity, canonical = index.identify(alias)
+            self.assertEqual(identity, r.norm(russian))
+            self.assertEqual(canonical, russian)
 
     def test_preferred_source_priorities(self):
         self.assertEqual(
@@ -311,7 +378,7 @@ class PolicyTests(unittest.TestCase):
             'http://8.8.4.4/cam\n'
         )
         published = r.combine_fixed_and_dynamic(fixed, '#EXTM3U\n')
-        self.assertIn('group-title="🏒 Хоккей",КХЛ ТВ HD', published)
+        self.assertIn('group-title="⚽ Спорт",КХЛ ТВ HD', published)
         self.assertNotIn('group-title="🏆 Спорткомплекс"', published)
         self.assertIn('http://8.8.8.8/khl', published)
         self.assertIn('group-title="📷 Камеры"', published)
@@ -619,3 +686,4 @@ class RunTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

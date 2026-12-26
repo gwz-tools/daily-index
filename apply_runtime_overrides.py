@@ -25,6 +25,12 @@ ALIASES = {
     "кхл": "KHL",
     "кхл (khl)": "KHL",
 
+    # HD variants must be accepted without aliasing them to the base channel.
+    "khl hd": "КХЛ HD",
+    "кхл hd": "КХЛ HD",
+    "khl prime hd": "КХЛ Prime HD",
+    "кхл prime hd": "КХЛ Prime HD",
+
     "khl prime": "KHL PRIME",
     "кхл prime": "KHL PRIME",
     "кхл прайм": "KHL PRIME",
@@ -141,3 +147,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

@@ -120,7 +120,8 @@ jobs:
           )
           assert 'group-title="🏆 Спорткомплекс"' in fixed
           assert 'group-title="⚽ Спорт"' in published_fixed
-          assert 'group-title="🏒 Хоккей"' in published_fixed
+          assert 'group-title="🏒 Хоккей"' not in published_fixed
+          assert 'group-title="⚽ Футбол"' not in published_fixed
           assert 'group-title="🏆 Спорткомплекс"' not in published_fixed
           assert re.search(r',(?:КХЛ|KHL)(?:\s|$|\()', fixed, re.IGNORECASE | re.MULTILINE), (
               'protected Sports Complex has no KHL channel'
@@ -136,19 +137,15 @@ jobs:
           assert any(e.group == '⚽ Спорт' for e in dynamic_entries), (
               'verified sport missing from unified Sport group'
           )
-          from refresh import is_khl_channel, norm, sorting_rules
+          from refresh import norm, sorting_rules, sport_favorite_rank
           groups, sport_lookup = sorting_rules('order.txt', c.get('russian_aliases', {}))
-          assert '🏒 Хоккей' in groups
-          hockey_entries = [e for e in dynamic_entries if e.group == '🏒 Хоккей']
-          assert all(is_khl_channel(e.name) for e in hockey_entries)
-          assert not any(
-              is_khl_channel(e.name) for e in dynamic_entries
-              if e.group == '⚽ Спорт'
-          ), 'KHL feeds leaked into the main Sport category'
+          for removed_group in ('🏒 Хоккей', '⚽ Футбол', '🏆 Спорткомплекс'):
+              assert removed_group not in groups
+              assert not any(e.group == removed_group for e in dynamic_entries)
           # Validate the chosen order, including Setanta and Viasat, rather
           # than the obsolete KHL->volleyball->football grouping.
           sport_positions = [
-              sport_lookup.get(norm(e.name), ('', 100000))[1]
+              (sport_favorite_rank(e.name), sport_lookup.get(norm(e.name), ('', 100000))[1])
               for e in dynamic_entries if e.group == '⚽ Спорт'
           ]
           if sport_positions != sorted(sport_positions):
@@ -294,3 +291,4 @@ jobs:
         run: |
           echo 'No new verified index published. See the run-report artifact; existing output retains its previous check date.'
           exit 1
+

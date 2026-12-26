@@ -306,12 +306,19 @@ def decode(data):
 
 def norm(name):
     name = name.casefold().replace('ё', 'е')
+    # Latin/Cyrillic spelling is an alias; HD and Prime are not.
+    name = re.sub(r'\bkhl\b', 'кхл', name)
+    if 'кхл' in name:
+        name = re.sub(r'\bпрайм\b', 'prime', name)
 
-    name = re.sub(
-        r'\b(?:hd|sd|fhd|uhd|4k|1080p|720p|480p|360p)\b',
-        '',
-        name
-    )
+    # KHL, KHL HD and KHL Prime HD can carry different programming.
+    # Keep their quality tokens in the channel identity as well as Prime.
+    if not re.search(r'кхл|\bkhl\b', name, re.I):
+        name = re.sub(
+            r'\b(?:hd|sd|fhd|uhd|4k|1080p|720p|480p|360p)\b',
+            '',
+            name
+        )
 
     # Keep time shifts (+2 etc.) and regional variants distinct.
     return ' '.join(re.findall(r'[\w+]+', name))
@@ -325,6 +332,11 @@ def public_channel_name(name):
     ``tvg-name`` are cleaned.
     """
     value = re.sub(r'\s+', ' ', str(name or '')).strip()
+    if is_khl_channel(value):
+        value = re.sub(
+            r'\(\s*(hd|sd|fhd|uhd|4k|1080p|720p)\s*\)',
+            r' \1 ', value, flags=re.I
+        )
     offset_match = re.search(r'\(([+-]\d{1,2})\)\s*$', value)
     offset = offset_match.group(1) if offset_match else ''
     previous = None
@@ -527,6 +539,8 @@ class LanguageIndex:
                 entry,
                 self.metadata_by_name.get(norm(canonical))
             )
+            if is_khl_channel(entry.name):
+                return norm(entry.name), re.sub(r'\bkhl\b', 'КХЛ', entry.name, flags=re.I)
             return norm(canonical), canonical
 
         if entry.tvg_id.casefold() in self.ids:
@@ -536,9 +550,11 @@ class LanguageIndex:
             )
             name = (
                 entry.name
-                if re.search(r'\+\d', entry.name)
+                if re.search(r'\+\d', entry.name) or is_khl_channel(entry.name)
                 else self.ids[entry.tvg_id.casefold()]
             )
+            if is_khl_channel(name):
+                name = re.sub(r'\bkhl\b', 'КХЛ', name, flags=re.I)
 
             return norm(name), name
 
@@ -999,9 +1015,10 @@ def sorting_rules(path, aliases):
 
         elif line:
             key = norm(line)
-            key = norm(
-                aliases.get(key, key)
-            )
+            if not is_khl_channel(line):
+                key = norm(
+                    aliases.get(key, key)
+                )
 
             lookup.setdefault(
                 key,
@@ -1514,6 +1531,18 @@ def is_football_channel(name):
     ))
 
 
+def sport_favorite_rank(name):
+    """Lead Sport with the main KHL feed, then Prime; reserves follow catalog."""
+    name = clean(name)
+    if re.fullmatch(r'кхл|khl', name, re.I):
+        return 0
+    if is_khl_channel(name) and re.search(r'prime|прайм', name, re.I):
+        return 1
+    if re.fullmatch(r'(?:кхл|khl)(?:\s*(?:тв|tv|hd|fhd|sd))+', name, re.I):
+        return 2
+    return 3
+
+
 def sport_bucket(name):
     """Legacy utility for callers; ordering is now controlled by order.txt."""
     name = str(name or '').casefold()
@@ -1603,17 +1632,21 @@ def render(
             if group in groups
             else len(groups),
 
-            # Keep our catalog first, append supplemental-only channels within it.
-            1 if supplemental_source(entry) else 0,
+            sport_favorite_rank(entry.name) if group == sport_group else 2,
 
-            # Favor HD and Prime variants within the Hockey folder.
-            (0 if re.search(r'prime|прайм|\bhd\b', entry.name, re.I)
-             else 1) if group == hockey_group else 0,
+            # The user's explicit children's favorite precedes every source.
+            0 if group == first_existing_group(groups, 'Детские')
+            and clean(entry.name).casefold() == 'мульт hd' else 1,
 
             lookup.get(
                 norm(clean(public_channel_name(entry.name))),
                 ('', 100000)
             )[1],
+
+            # Only uncatalogued ties fall back to source preference and HD.
+            1 if supplemental_source(entry) else 0,
+            (0 if re.search(r'prime|прайм|\bhd\b', entry.name, re.I)
+             else 1) if group == hockey_group else 0,
 
             natural(entry.name)
         )
@@ -1794,15 +1827,9 @@ def published_fixed_prefix(fixed_text):
                 1
             )
         if rows and 'group-title="🏆 Спорткомплекс"' in rows[0]:
-            sport_name = rows[0].split(',', 1)[-1].strip()
-            target = (
-                '🏒 Хоккей' if is_khl_channel(sport_name)
-                else '⚽ Футбол' if is_football_channel(sport_name)
-                else '⚽ Спорт'
-            )
             rows[0] = rows[0].replace(
                 'group-title="🏆 Спорткомплекс"',
-                'group-title="' + target + '"',
+                'group-title="⚽ Спорт"',
                 1
             )
         if rows and 'group-title="📺 Общие каналы WINK 🇷🇺"' in rows[0]:
@@ -1891,7 +1918,7 @@ def published_fixed_prefix(fixed_text):
         result.append(promoted_record)
 
     # Keep thematic sport folders contiguous; the promoted favorites lead Sport.
-    sport_groups = ('⚽ Спорт', '🏒 Хоккей', '⚽ Футбол')
+    sport_groups = ('⚽ Спорт',)
     sports = [
         record for record in result[1:]
         if any('group-title="' + group + '"' in record.split('\n', 1)[0]
@@ -1923,7 +1950,8 @@ def published_fixed_prefix(fixed_text):
                 else 1
             ) if group_rank == 1 else 0
             promoted_rank = 0 if record in promoted_records else 1
-            return group_rank, promoted_rank, favorite_rank, hockey_rank
+            return (group_rank, sport_favorite_rank(name), promoted_rank,
+                    favorite_rank, hockey_rank)
         result[first:first] = sorted(sports, key=pinned_sport_order)
     return ''.join(result)
 
@@ -2835,3 +2863,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     raise SystemExit(main())
+
