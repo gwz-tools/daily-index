@@ -427,6 +427,10 @@ def parse_m3u(
                 reference_fallback=bool(reference_fallback)
             )
 
+        elif current and line.upper().startswith('#EXTGRP:'):
+            if current.group in ('', 'Разное'):
+                current.group = line.split(':', 1)[1].strip() or current.group
+
         elif current and line.startswith('#EXTVLCOPT:'):
             current.restricted = True
             option = line[len('#EXTVLCOPT:'):]
@@ -467,6 +471,15 @@ class Links(HTMLParser):
         for key, value in attrs:
             if key in ('href', 'src') and value:
                 self.urls.append(value)
+
+
+def parse_source_records(text, *args):
+    # Invalid headers invalidate one record, never the rest of the source.
+    for block in re.split(r'(?=^#EXTINF:)', text, flags=re.M):
+        try:
+            yield from parse_m3u(block, *args)
+        except (Reject, ValueError):
+            continue
 
 
 def discover(text, base):
@@ -705,7 +718,7 @@ def hls_plan(text, base):
     )
 
 
-def probe_bytes(data, directory, allow_mislabeled_english=False):
+def probe_bytes(data, directory, allow_mislabeled_english=False, international=False):
     media = Path(directory) / 'sample.bin'
     media.write_bytes(data)
 
@@ -800,7 +813,7 @@ def probe_bytes(data, directory, allow_mislabeled_english=False):
 
         # NTV's Shef HLS marks both Russian audio and video as 'eng'.
         # Permit only this known false tag after the decode check above.
-        if langs and not langs & RUSSIAN and not (
+        if not international and langs and not langs & RUSSIAN and not (
             allow_mislabeled_english and langs == {'eng'}
         ):
             raise Reject('audio_not_russian')
@@ -861,7 +874,7 @@ def check_stream(
     depth=0,
     user_agent='',
     referrer='',
-    camera=False
+    camera=False, international=False
 ):
     # Stream8 currently serves a static, silent Cinerama promotion.
     # Reject it from dynamic sources as well as the curated prefix.
@@ -917,7 +930,7 @@ def check_stream(
                         depth + 1,
                         user_agent,
                         referrer,
-                        camera=camera
+                        camera=camera, international=international
                     )
                 except Reject:
                     pass
@@ -973,6 +986,7 @@ def check_stream(
             probe_bytes(
                 data,
                 temp,
+                international=international,
                 allow_mislabeled_english=(
                     urlsplit(final).hostname or ''
                 ).casefold() == 'cdn-dvr.ntv.ru'
@@ -1590,7 +1604,9 @@ def render(
     football_group = first_existing_group(groups, 'Футбол')
 
     for key, entry in entries.items():
-        if entry.source.startswith('[radio]'):
+        if entry.source.startswith('[country] ') or entry.group == '🧸 Детские':
+            group = entry.group
+        elif entry.source.startswith('[radio]'):
             group = '📻 Радио Record' if entry.group == '📻 Радио Record' else (first_existing_group(groups, 'Радио') or '📻 Радио')
 
         elif is_camera_entry(entry):
@@ -1672,6 +1688,7 @@ def render(
             else ''
         )
 
+        language_tag = 'und' if entry.source.startswith('[country] ') else 'Russian'
         shown = public_channel_name(entry.name)
         radio_attr = 'radio="true" ' if entry.source.startswith('[radio]') else ''
 
@@ -1681,7 +1698,7 @@ def render(
             f'tvg-id="{clean(entry.tvg_id)}" '
             f'tvg-name="{clean(shown)}" '
             f'{logo_attr}'
-            f'tvg-language="Russian" '
+            f'tvg-language="{language_tag}" '
             f'group-title="{group}",'
             f'{clean(shown)}'
         )
@@ -2187,6 +2204,11 @@ def main(argv=None):
                 source
             )
 
+    from catalog_v3 import catalog, foreign_index, foreign_match, identity, KIDS, hockey
+    reference_groups = catalog(cfg['order_file']) if cfg.get('order_file') and Path(cfg['order_file']).is_file() else {}
+    foreign = foreign_index(reference_groups)
+    kids = reference_groups.get(KIDS, {})
+
     def read_source(item):
         url = item['url']
         name = item.get(
@@ -2211,7 +2233,7 @@ def main(argv=None):
 
             entries = (
                 list(
-                    parse_m3u(
+                    parse_source_records(
                         content,
                         final,
                         name,
@@ -2421,7 +2443,20 @@ def main(argv=None):
                     'unsupported_custom_options'
                 )
 
-            match = language.identify(e)
+            if e.source.startswith('[country] '):
+                target = foreign_match(e, foreign)
+                if not target:
+                    raise Reject('outside_country_catalog')
+                e.group, canonical = target
+                e.language = 'und'
+                match = (e.group + '::' + identity(canonical), canonical)
+            elif hockey(e.name):
+                match = (norm(e.name), e.name)
+            elif identity(e.name) in kids and not re.search(r'18\+|adult|xxx|взросл', e.group, re.I):
+                e.group = KIDS
+                match = (identity(e.name), kids[identity(e.name)])
+            else:
+                match = language.identify(e)
 
             if not match:
                 raise Reject(
@@ -2542,7 +2577,8 @@ def main(argv=None):
         cache_key = (
             entry.url,
             entry.user_agent,
-            entry.referrer
+            entry.referrer,
+            entry.source.startswith('[country] ')
         )
 
         with checked_lock:
@@ -2569,6 +2605,8 @@ def main(argv=None):
                                 user_agent=entry.user_agent,
                                 referrer=entry.referrer
                             )
+                        if entry.source.startswith('[country] '):
+                            kwargs['international'] = True
                         if is_camera_entry(entry):
                             kwargs['camera'] = True
                         result = check_stream(

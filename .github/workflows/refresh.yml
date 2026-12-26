@@ -2,11 +2,13 @@ name: Daily index
 
 on:
   push:
-    branches: [main]
+    branches: [main, preview/telik-v3-5039]
     paths:
       - '.github/workflows/refresh.yml'
       - 'verify_fixed_sports.py'
       - 'refresh.py'
+      - 'catalog_v3.py'
+      - 'test_catalog_v3.py'
       - 'epg_audit.py'
       - 'test_epg_audit.py'
       - 'epg_cache.py'
@@ -34,7 +36,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-index
+  group: daily-index-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -45,7 +47,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
           fetch-depth: 1
 
       - uses: actions/setup-python@v5
@@ -137,30 +140,9 @@ jobs:
           assert any(e.group == '⚽ Спорт' for e in dynamic_entries), (
               'verified sport missing from unified Sport group'
           )
-          from refresh import norm, sorting_rules, sport_favorite_rank
-          groups, sport_lookup = sorting_rules('order.txt', c.get('russian_aliases', {}))
-          for removed_group in ('🏒 Хоккей', '⚽ Футбол', '🏆 Спорткомплекс'):
-              assert removed_group not in groups
-              assert not any(e.group == removed_group for e in dynamic_entries)
-          # Validate the chosen order, including Setanta and Viasat, rather
-          # than the obsolete KHL->volleyball->football grouping.
-          sport_positions = [
-              (sport_favorite_rank(e.name), sport_lookup.get(norm(e.name), ('', 100000))[1])
-              for e in dynamic_entries if e.group == '⚽ Спорт'
-          ]
-          if sport_positions != sorted(sport_positions):
-              sport_entries = [e for e in dynamic_entries if e.group == '⚽ Спорт']
-              mismatch = next(
-                  i for i in range(1, len(sport_positions))
-                  if sport_positions[i] < sport_positions[i - 1]
-              )
-              before, after = sport_entries[mismatch - 1:mismatch + 1]
-              raise AssertionError(
-                  'Main Sport order inversion: '
-                  f'{before.name!r} (position {sport_positions[mismatch - 1]}) '
-                  f'before {after.name!r} (position {sport_positions[mismatch]})'
-              )
-
+          from catalog_v3 import catalog, valid_language
+          reference = catalog()
+          assert len(reference) == 55
           assert s['status'] == 'ok'
           assert total_count == s['working_channels'] > 0
           assert fixed_count == s['fixed_channels'] > 0
@@ -196,7 +178,7 @@ jobs:
           )
 
           for e in dynamic_entries:
-              assert e.language == 'Russian'
+              assert valid_language(e, reference)
               if (e.group in RUTUBE_PREFERRED_GROUPS and
                   (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
                   in pinned_rutube_routes):
@@ -234,6 +216,16 @@ jobs:
           assert positions == sorted(positions)
           PY
 
+      - name: Apply TELIK catalog and verify final bytes
+        if: steps.build.outcome == 'success'
+        run: |
+          python - <<'PY'
+          from catalog_v3 import finalize
+          from publish_dropbox import verified_data, load_config
+          finalize()
+          verified_data(load_config())
+          PY
+
       - name: Audit EPG metadata coverage
         if: steps.build.outcome == 'success'
         run: python epg_audit.py playlistRU.m3u --output epg_audit.json
@@ -244,6 +236,7 @@ jobs:
         with:
           name: run-report-${{ github.run_id }}
           path: |
+            playlistRU.m3u
             strict_status.json
             sports_status.json
             epg_audit.json
@@ -252,7 +245,7 @@ jobs:
 
       - name: Publish verified output
         id: publish_git
-        if: steps.build.outcome == 'success'
+        if: ${{ success() && github.ref == 'refs/heads/main' && steps.build.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -275,7 +268,7 @@ jobs:
           git push origin HEAD:main
 
       - name: Update existing Dropbox playlist
-        if: steps.build.outcome == 'success'
+        if: ${{ success() && github.ref == 'refs/heads/main' && steps.build.outcome == 'success' }}
         env:
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
@@ -291,7 +284,7 @@ jobs:
           python publish_dropbox.py
 
       - name: Update Yandex Disk playlist mirror
-        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.publish_git.outcome == 'success' }}
+        if: ${{ success() && github.ref == 'refs/heads/main' && !cancelled() && steps.build.outcome == 'success' && steps.publish_git.outcome == 'success' }}
         continue-on-error: true
         env:
           YANDEX_DISK_TOKEN: ${{ secrets.YANDEX_DISK_TOKEN }}

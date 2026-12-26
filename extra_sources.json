@@ -80,6 +80,84 @@
       "url": "https://drive.google.com/uc?export=download&id=1CsFRs9CoqHN7u2aP150vD60i9Kw7a1PL",
       "priority": 40,
       "trusted_russian": true
+    },
+    {
+      "name": "[country] de",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/de.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] pl",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/pl.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] uk",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/uk.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] tr",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/tr.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] il",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/il.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] ro",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ro.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] md",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/md.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] lv",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/lv.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] lt",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/lt.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] ee",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ee.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] az",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/az.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] am",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/am.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
+    },
+    {
+      "name": "[country] it",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u",
+      "priority": 85,
+      "max_source_bytes": 1048576
     }
   ],
   "radio_sources": [

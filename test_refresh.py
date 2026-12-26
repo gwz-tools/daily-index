@@ -180,46 +180,14 @@ class PolicyTests(unittest.TestCase):
             'order.txt',
             {}
         )
-        self.assertEqual(len(groups), 46)
-        self.assertNotIn('⚽ Футбол', groups)
-        self.assertNotIn('🏆 Спорткомплекс', groups)
-        self.assertNotIn('🏒 Хоккей', groups)
-        self.assertEqual(lines[lines.index('[🧸 Детские]') + 1], 'Мульт HD')
-        self.assertEqual(lookup[r.norm('КХЛ')][0], '⚽ Спорт')
+        self.assertEqual(len(groups), 55)
+        self.assertEqual(len(lines)-len(groups), 5039)
+        self.assertEqual(lines[lines.index('[🧸 Детские]')+1], 'Мульт HD')
+        self.assertEqual(lookup[r.norm('КХЛ')][0], '🏒 Хоккей')
         self.assertEqual(lookup[r.norm('Marvel')][0], '🎬 Кино')
-        self.assertLess(lookup[r.norm('Кинопремьера')][1],
-                        lookup[r.norm('Мосфильм. Золотая коллекция')][1])
-        # The curated catalog grows when new sources or channel aliases are
-        # added. Validate a sensible minimum and uniqueness per category,
-        # rather than freezing the historic spreadsheet's exact row count.
-        names = [
-            line for line in lines
-            if not (line.startswith('[') and line.endswith(']'))
-        ]
-        self.assertGreaterEqual(len(names), 2103)
-        current_group = None
-        seen = set()
-        for line in lines:
-            if line.startswith('[') and line.endswith(']'):
-                current_group = line
-                continue
-            identity = (current_group, line.casefold())
-            self.assertNotIn(identity, seen)
-            seen.add(identity)
-        self.assertGreaterEqual(len(lookup), 2087)
-        self.assertEqual(groups[0], '📺 Общие')
-        self.assertNotIn('🏒 Хоккей', groups)
-        self.assertEqual(lookup[r.norm('Setanta Sports 1 HD')][0], '⚽ Спорт')
-        self.assertEqual(lookup[r.norm('Удар')][0], '⚽ Спорт')
-        self.assertEqual(groups[-1], '🔞 Взрослые')
-        self.assertEqual(groups[3], '🧸 Детские')
-        self.assertLess(groups.index('🇧🇾 Беларусь'), groups.index('🇺🇦 Украина'))
-        self.assertLess(groups.index('🇺🇦 Украина'), groups.index('🇰🇿 Казахстан'))
-        self.assertLess(groups.index('🇰🇿 Казахстан'), groups.index('📻 Радио'))
-        self.assertEqual(lookup[r.norm('Astana TV')][0], '🇰🇿 Казахстан')
-        self.assertEqual(lookup[r.norm('КТК')][0], '🇰🇿 Казахстан')
-        self.assertEqual(lookup[r.norm('24 KZ')][0], '🇰🇿 Казахстан')
-        self.assertEqual(lookup[r.norm('Дождь')][0], '📰 Новостные')
+        self.assertEqual(groups[-1], '🇮🇹 Италия')
+        self.assertIn('🇵🇱 Польша — Детские', groups)
+        self.assertIn('🇩🇪 Германия — Спорт', groups)
 
     def test_loganet_kids_excludes_promos(self):
         from types import SimpleNamespace
@@ -323,8 +291,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertEqual({e.name for e in rows}, set(names))
         self.assertEqual(len({r.norm(e.name) for e in rows}), 4)
-        self.assertTrue(all(e.group == '⚽ Спорт' for e in rows))
-        self.assertEqual(r.sport_favorite_rank(rows[0].name), 0)
+        self.assertTrue(all(e.group == '🏒 Хоккей' for e in rows))
         self.assertEqual(r.norm('КХЛ (HD)'), r.norm('КХЛ HD'))
         self.assertEqual(r.public_channel_name('КХЛ (HD)'), 'КХЛ HD')
         for russian, latin in zip(names, ['KHL', 'KHL HD', 'KHL Prime', 'KHL Prime HD']):

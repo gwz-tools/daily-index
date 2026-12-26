@@ -1,0 +1,39 @@
+import unittest
+from pathlib import Path
+from catalog_v3 import (catalog, foreign_index, foreign_match, hockey, project,
+                        KIDS, ICE, SPORT, RU, KHL, FILM)
+from refresh import Entry, parse_m3u, parse_source_records, published_fixed_prefix
+
+
+class CatalogTests(unittest.TestCase):
+    def test_records(self):
+        rows = list(parse_source_records('#EXTM3U\n#EXTINF:-1,One\n#EXTGRP:Kids\nhttps://example.org/a\n'
+                                         '#EXTINF:-1 group-title="Sports",Two\n#EXTGRP:Other\nhttps://example.org/b\n'))
+        self.assertEqual([x.group for x in rows], ['Kids', 'Sports'])
+
+    def test_routes(self):
+        for name in ['КХЛ ТВ HD', 'KHL', 'КХЛ (KHL)15', 'КХЛ РЕЗЕРВ 4']:
+            self.assertEqual(hockey(name), KHL[0])
+        self.assertEqual(hockey('KHL Prime HD'), KHL[1])
+        self.assertIsNone(hockey('NHL Network'))
+
+    def test_country(self):
+        idx = foreign_index(catalog())
+        e = Entry('Das Erste (720p)', 'https://example.org/a', source='[country] de')
+        self.assertEqual(foreign_match(e,idx)[0], '🇩🇪 Германия')
+        e.source = '[country] it'
+        self.assertIsNone(foreign_match(e,idx))
+
+    def test_projection(self):
+        fixed = Path('fixed_prefix.m3u').read_text('utf-8-sig').strip()+'\n'
+        raw = published_fixed_prefix(fixed) + '#EXTINF:-1 group-title="Спорт",KHL HD\nhttps://example.org/a\n'
+        out, report = project(raw, fixed)
+        rows = list(parse_m3u(out))
+        self.assertEqual([(x.group,x.name) for x in rows if hockey(x.name)], [(ICE,k) for k in KHL])
+        self.assertEqual(next(x for x in rows if x.group == ICE).url, 'https://example.org/a')
+        self.assertIn('#GWZ-ALT:',out)
+        self.assertEqual(next(x.name for x in rows if x.group == KIDS), 'Мульт HD')
+        self.assertEqual(next(x.name for x in rows if x.group == FILM), 'Marvel')
+        self.assertIn(RU,report['categories'])
+        self.assertIn(SPORT,report['categories'])
+        self.assertNotIn('(VPN)',out)
