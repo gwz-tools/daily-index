@@ -181,6 +181,15 @@ def verified_data(config):
         )
 
     text = data.decode('utf-8')
+    if status.get('catalog_version') == 4:
+        from telik_v4 import validate, reference
+        if not status.get('complete') or not validate(text,reference()):
+            raise PublishError('Incomplete v4 playlist')
+        for path in ('network.json','coverage.json'):
+            audit = json.loads(Path(path).read_text())
+            if audit.get('status')!='ok' or audit.get('playlist_sha256')!=status['playlist_sha256']:
+                raise PublishError('Missing matching v4 audit')
+        return data
 
     fixed_path = config.get('fixed_prefix')
 

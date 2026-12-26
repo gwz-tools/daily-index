@@ -154,7 +154,7 @@ def project(raw, fixed, path='order.txt', verified=''):
                 if g == KIDS:
                     continue
             if g in (SPORT, COMPLEX, ICE, '⚽ Футбол'):
-                if g == '⚽ Футбол' or key in groups['⚽ Футбол']:
+                if g == '⚽ Футбол' or key in groups.get('⚽ Футбол',{}):
                     football = by_group['⚽ Футбол']
                     if not any(item(b).url == e.url for b in football):
                         football.append(rename(block, '⚽ Футбол', name))

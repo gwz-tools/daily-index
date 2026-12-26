@@ -8,6 +8,8 @@ on:
       - 'verify_fixed_sports.py'
       - 'refresh.py'
       - 'catalog_v3.py'
+      - 'telik_v4.py'
+      - 'test_telik_v4.py'
       - 'coverage_v3.py'
       - 'test_catalog_v3.py'
       - 'epg_audit.py'
@@ -37,7 +39,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-index-${{ github.ref }}
+  group: daily-index-v4-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -67,169 +69,12 @@ jobs:
       - name: Apply runtime priorities and aliases
         run: python apply_runtime_overrides.py
 
-      - name: Verify fixed sports streams
-        run: |
-          python verify_fixed_sports.py
-          # The four hand-maintained fixed groups are immutable.  Verification
-          # supplies additional live candidates to the dynamic Sport section;
-          # it must never replace or remove the protected Sports Complex.
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          path = Path('extra_sources.json')
-          cfg = json.loads(path.read_text('utf-8'))
-          cfg['sports_verified_file'] = 'sports_verified.m3u'
-          path.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          PY
-
-      - name: Refresh
+      - name: Verify all matched v4 routes
         id: build
-        continue-on-error: true
         run: python refresh.py
 
-      - name: Validate result
-        if: steps.build.outcome == 'success'
-        run: |
-          python - <<'PY'
-          import hashlib
-          import json
-          import re
-          from pathlib import Path
-
-          from refresh import parse_m3u, url_policy
-
-          c = json.loads(Path('sources.json').read_text('utf-8'))
-          s = json.loads(Path(c['report']).read_text('utf-8'))
-
-          raw = Path(c['output']).read_bytes()
-          text = raw.decode('utf-8')
-
-          # All four fixed groups, including Sports Complex, are immutable.
-          # Count EXTINF records directly: fixed groups may use legacy syntax.
-          fixed = Path('fixed_prefix.m3u').read_text(
-              encoding='utf-8-sig'
-          ).strip() + '\n'
-          sport_report = json.loads(Path('sports_status.json').read_text('utf-8'))
-          sports = Path('sports_verified.m3u').read_text('utf-8-sig')
-          verified_sports = list(parse_m3u(sports))
-          assert sport_report['status'] == 'ok'
-          assert sport_report['verified_sports'] > 0
-          assert len(verified_sports) == sport_report['verified_sports']
-          # Only the public group label changes. The protected source keeps
-          # all pinned names, URLs and options exactly as before.
-          from refresh import published_fixed_prefix
-          published_fixed = published_fixed_prefix(fixed)
-          assert text.startswith(published_fixed), (
-              'protected fixed entries changed or moved during publication'
-          )
-          assert 'group-title="🏆 Спорткомплекс"' in fixed
-          assert 'group-title="⚽ Спорт"' in published_fixed
-          assert 'group-title="🏒 Хоккей"' not in published_fixed
-          assert 'group-title="⚽ Футбол"' not in published_fixed
-          assert 'group-title="🏆 Спорткомплекс"' not in published_fixed
-          assert re.search(r',(?:КХЛ|KHL)(?:\s|$|\()', fixed, re.IGNORECASE | re.MULTILINE), (
-              'protected Sports Complex has no KHL channel'
-          )
-
-          fixed_count = published_fixed.count('#EXTINF:')
-          total_count = text.count('#EXTINF:')
-
-          dynamic_text = text[len(published_fixed):]
-          dynamic_entries = list(parse_m3u(dynamic_text))
-          dynamic_count = dynamic_text.count('#EXTINF:')
-
-          assert any(e.group == '⚽ Спорт' for e in dynamic_entries), (
-              'verified sport missing from unified Sport group'
-          )
-          from catalog_v3 import catalog, valid_language
-          reference = catalog()
-          assert len(reference) == 55
-          assert s['status'] == 'ok'
-          assert total_count == s['working_channels'] > 0
-          assert fixed_count == s['fixed_channels'] > 0
-
-          # Every generated dynamic EXTINF must be parseable.
-          assert (
-              dynamic_count
-              == len(dynamic_entries)
-              == s['dynamic_channels']
-              == s['verified_dynamic_channels'] + s['trusted_rutube_dynamic_channels']
-              > 0
-          ), 'dynamic channel count mismatch'
-
-          from refresh import prefer_rutube_streams, rutube_channel_key, RUTUBE_PREFERRED_GROUPS
-          expected_dynamic, preferred_channels = prefer_rutube_streams(dynamic_text, fixed)
-          assert expected_dynamic == dynamic_text, 'Rutube preference not applied exactly'
-          assert preferred_channels == s['rutube_preferred_channels']
-          assert len(preferred_channels) == s['trusted_rutube_dynamic_channels']
-          pinned_rutube_routes = {
-              (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
-              for e in parse_m3u(fixed) if e.group == '▶️ Rutube (VPN)'
-          }
-
-          assert (
-              hashlib.sha256(raw).hexdigest()
-              == s['playlist_sha256']
-          )
-
-          # Dynamic output must stay strict and deduplicated.
-          assert (
-              len({e.url for e in dynamic_entries})
-              == len(dynamic_entries)
-          )
-
-          for e in dynamic_entries:
-              assert valid_language(e, reference)
-              if (e.group in RUTUBE_PREFERRED_GROUPS and
-                  (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
-                  in pinned_rutube_routes):
-                  # Exact user-pinned routes retain their original options.
-                  # These are counted as trusted, not freshly verified URLs.
-                  continue
-              url_policy(e.url)
-              assert not e.unsafe_options
-
-          # Public titles and tvg-name are canonical: round-bracket quality
-          # and service annotations are deliberately removed for EPG/logos.
-          for line in dynamic_text.splitlines():
-              if not line.startswith('#EXTINF:'):
-                  continue
-              shown = line.split(',', 1)[1]
-              tvg_name = re.search(r'tvg-name="([^"]*)"', line)
-              assert tvg_name, 'dynamic entry has no tvg-name'
-              assert '(' not in shown and ')' not in shown
-              assert '(' not in tvg_name.group(1) and ')' not in tvg_name.group(1)
-
-          # Required fixed groups must remain in this exact order.
-          required = [
-              '📺 Общие каналы WINK 🇷🇺',
-              '▶️ Rutube (VPN)',
-              '🏆 Спорткомплекс',
-              '📷 КАМЕРЫ (ONLINE)',
-          ]
-
-          positions = [
-              fixed.find(f'group-title="{name}"')
-              for name in required
-          ]
-
-          assert all(p >= 0 for p in positions)
-          assert positions == sorted(positions)
-          PY
-
-      - name: Apply TELIK catalog and verify final bytes
-        if: steps.build.outcome == 'success'
-        run: |
-          python - <<'PY'
-          from catalog_v3 import finalize
-          from publish_dropbox import verified_data, load_config
-          finalize()
-          verified_data(load_config())
-          PY
-
-      - name: Check every public card and alternate before publication
-        if: steps.build.outcome == 'success'
-        run: python coverage_v3.py
+      - name: Verify final playlist and both reports
+        run: python -c "from publish_dropbox import verified_data, load_config; verified_data(load_config())"
 
       - name: Audit EPG metadata coverage
         if: steps.build.outcome == 'success'
@@ -241,9 +86,8 @@ jobs:
         with:
           name: run-report-${{ github.run_id }}
           path: |
-            playlistRU.m3u
+            preview-v4.m3u
             strict_status.json
-            sports_status.json
             coverage.json
             network.json
             epg_audit.json
@@ -257,7 +101,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git add playlistRU.m3u strict_state.json strict_status.json sports_status.json
+          git add playlistRU.m3u strict_status.json
 
           if git diff --cached --quiet; then
             exit 0

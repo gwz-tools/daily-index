@@ -16,7 +16,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(idx.match(Entry('Unknown','',tvg_id='special')))
         for k,r in zip(list(idx.names)[:3],['http_403','network_failed','query_parameters']):
             idx.events[k][reason(r)] += 1
-        self.assertEqual(idx.report([])['counts'],dict(geo_or_auth=1,dead_stream=1,filtered_out=1,not_found=4355))
+        self.assertEqual(idx.report([])['counts'],dict(geo_or_auth=1,dead_stream=1,filtered_out=1,not_found=len(idx.names)-3))
 
     def test_records(self):
         rows = list(parse_source_records('#EXTM3U\n#EXTINF:-1,One\n#EXTGRP:Kids\nhttps://example.org/a\n'

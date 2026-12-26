@@ -180,14 +180,14 @@ class PolicyTests(unittest.TestCase):
             'order.txt',
             {}
         )
-        self.assertEqual(len(groups), 55)
-        self.assertEqual(len(lines)-len(groups), 5039)
-        self.assertEqual(lines[lines.index('[🧸 Детские]')+1], 'Мульт HD')
-        self.assertEqual(lookup[r.norm('КХЛ')][0], '🏒 Хоккей')
-        self.assertEqual(lookup[r.norm('Marvel')][0], '🎬 Кино')
+        self.assertEqual(len(groups), 34)
+        self.assertEqual(len(lines)-len(groups), 5034)
+        self.assertEqual(lines[lines.index('[🧸 Детские]')+1], 'В гостях у сказки')
+        self.assertEqual(lookup[r.norm('КХЛ')][0], '⚽ Спорт')
+        self.assertIn('Marvel',lines[lines.index('[🎬 Кино]'):lines.index('[🎵 Музыкальные]')])
         self.assertEqual(groups[-1], '🇮🇹 Италия')
-        self.assertIn('🇵🇱 Польша — Детские', groups)
-        self.assertIn('🇩🇪 Германия — Спорт', groups)
+        self.assertIn('🇵🇱 Польша', groups)
+        self.assertIn('🇩🇪 Германия', groups)
 
     def test_loganet_kids_excludes_promos(self):
         from types import SimpleNamespace
@@ -291,7 +291,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertEqual({e.name for e in rows}, set(names))
         self.assertEqual(len({r.norm(e.name) for e in rows}), 4)
-        self.assertTrue(all(e.group == '🏒 Хоккей' for e in rows))
+        self.assertTrue(all(e.group == '⚽ Спорт' for e in rows))
         self.assertEqual(r.norm('КХЛ (HD)'), r.norm('КХЛ HD'))
         self.assertEqual(r.public_channel_name('КХЛ (HD)'), 'КХЛ HD')
         for russian, latin in zip(names, ['KHL', 'KHL HD', 'KHL Prime', 'KHL Prime HD']):

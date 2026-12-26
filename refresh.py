@@ -18,6 +18,8 @@ import socket
 import subprocess
 import tempfile
 import threading
+from contextvars import ContextVar
+probe_query = ContextVar('probe_query',default=False)
 import time
 from urllib.parse import urlsplit, urljoin, unquote
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
@@ -101,7 +103,7 @@ def url_policy(url: str, strict: bool = True) -> None:
     if p.username or p.password or p.fragment:
         raise Reject('credentials_or_fragment')
 
-    if strict and (p.query or '?' in decoded):
+    if strict and not probe_query.get() and (p.query or '?' in decoded):
         raise Reject('query_parameters')
 
     if strict and (SECRET.search(p.path) or OPAQUE.search(p.path)):
@@ -244,7 +246,9 @@ class Fetcher:
                 e.close()
                 raise Reject('http_' + str(e.code))
 
-            except OSError:
+            except OSError as exc:
+                if isinstance(getattr(exc,'reason',exc),TimeoutError):
+                    raise Reject('download_timeout')
                 raise Reject('network_failed')
 
             with response:
@@ -922,6 +926,7 @@ def check_stream(
         )
 
         if variants:
+            failures = []
             for variant in variants:
                 try:
                     return check_stream(
@@ -932,9 +937,12 @@ def check_stream(
                         referrer,
                         camera=camera, international=international
                     )
-                except Reject:
-                    pass
+                except Reject as exc:
+                    failures.append(str(exc))
 
+            for failure in ('http_401','http_403','http_451','download_timeout'):
+                if failure in failures:
+                    raise Reject(failure)
             raise Reject('no_working_variant')
 
         sample_parts = []
@@ -1612,9 +1620,9 @@ def render(
         elif is_camera_entry(entry):
             group = first_existing_group(groups, 'Камеры') or '📷 Камеры'
 
-        elif hockey_group and is_khl_channel(entry.name):
+        elif (hockey_group or sport_group) and is_khl_channel(entry.name):
             # Keep all KHL variants and backups out of the main Sport list.
-            group = hockey_group
+            group = hockey_group or sport_group
 
         elif football_group and (
             is_football_channel(entry.name)
@@ -2435,6 +2443,10 @@ def main(argv=None):
                 Entry(**data)
             )
 
+    if cfg.get('catalog_version') == 4 and not args.collect_only:
+        from telik_v4 import build
+        return build(cfg, report, reference, current_entries, state_entries, read_source, fetcher)
+
     primary_candidates = defaultdict(dict)
     reference_candidates = defaultdict(dict)
     archive_candidates = defaultdict(dict)
@@ -3007,5 +3019,7 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
+    import sys
+    sys.modules.setdefault('refresh',sys.modules[__name__])
     raise SystemExit(main())
 
