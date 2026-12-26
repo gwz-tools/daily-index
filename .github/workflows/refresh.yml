@@ -206,7 +206,7 @@ jobs:
           # Required fixed groups must remain in this exact order.
           required = [
               '📺 Общие каналы WINK 🇷🇺',
-              '▶️ Rutube (VPN)',
+              '▶️ Rutube',
               '🏆 Спорткомплекс',
               '📷 КАМЕРЫ (ONLINE)',
           ]
