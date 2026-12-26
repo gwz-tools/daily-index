@@ -10,7 +10,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from refresh import parse_m3u, published_fixed_prefix, url_policy
+from refresh import (
+    parse_m3u, published_fixed_prefix, url_policy,
+    prefer_rutube_streams, rutube_channel_key, RUTUBE_PREFERRED_GROUPS,
+)
 
 
 class PublishError(Exception):
@@ -201,17 +204,39 @@ def verified_data(config):
         dynamic_text = text[len(fixed):]
         dynamic_count = dynamic_text.count('#EXTINF:')
         dynamic_entries = list(parse_m3u(dynamic_text))
+        trusted_count = status.get('trusted_rutube_dynamic_channels', 0)
+        verified_count = status.get('verified_dynamic_channels', 0)
+
+        if (type(trusted_count) is not int or type(verified_count) is not int
+                or trusted_count < 0 or verified_count < 0):
+            raise PublishError('Invalid dynamic channel counts')
 
         if (
             total_count != status.get('working_channels')
             or fixed_count != status.get('fixed_channels')
-            or dynamic_count != status.get('verified_dynamic_channels')
+            or dynamic_count != verified_count + trusted_count
+            or dynamic_count != status.get('dynamic_channels', verified_count + trusted_count)
             or dynamic_count != len(dynamic_entries)
             or dynamic_count <= 0
         ):
             raise PublishError(
                 'Invalid playlist structure'
             )
+
+        # The same exact pinned-route check is used by workflow validation.
+        # This permits the approved Rutube records, not arbitrary query URLs
+        # or options merely labelled as Rutube in the generated playlist.
+        expected_dynamic, preferred_channels = prefer_rutube_streams(
+            dynamic_text, original_fixed
+        )
+        if (expected_dynamic != dynamic_text
+                or preferred_channels != status.get('rutube_preferred_channels', [])
+                or len(preferred_channels) != trusted_count):
+            raise PublishError('Invalid preferred Rutube routes or counts')
+        pinned_rutube_routes = {
+            (rutube_channel_key(e.name), e.url, e.user_agent, e.referrer)
+            for e in parse_m3u(original_fixed) if e.group == '▶️ Rutube (VPN)'
+        }
 
         if (
             len({entry.url for entry in dynamic_entries})
@@ -222,6 +247,12 @@ def verified_data(config):
             )
 
         for entry in dynamic_entries:
+            if entry.language != 'Russian':
+                raise PublishError('Invalid entry in verified playlist')
+            if (entry.group in RUTUBE_PREFERRED_GROUPS
+                    and (rutube_channel_key(entry.name), entry.url,
+                         entry.user_agent, entry.referrer) in pinned_rutube_routes):
+                continue
             url_policy(entry.url)
 
             # Safe User-Agent / Referer EXTVLCOPT records are allowed.
@@ -374,3 +405,4 @@ if __name__ == '__main__':
             else 'Invalid or missing local build data'
         )
         raise SystemExit(1)
+
