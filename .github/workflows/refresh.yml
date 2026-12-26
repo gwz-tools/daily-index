@@ -8,6 +8,7 @@ on:
       - 'verify_fixed_sports.py'
       - 'refresh.py'
       - 'catalog_v3.py'
+      - 'coverage_v3.py'
       - 'test_catalog_v3.py'
       - 'epg_audit.py'
       - 'test_epg_audit.py'
@@ -42,7 +43,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 210
 
     steps:
       - uses: actions/checkout@v4
@@ -226,6 +227,10 @@ jobs:
           verified_data(load_config())
           PY
 
+      - name: Check every public card and alternate before publication
+        if: steps.build.outcome == 'success'
+        run: python coverage_v3.py
+
       - name: Audit EPG metadata coverage
         if: steps.build.outcome == 'success'
         run: python epg_audit.py playlistRU.m3u --output epg_audit.json
@@ -239,6 +244,8 @@ jobs:
             playlistRU.m3u
             strict_status.json
             sports_status.json
+            coverage.json
+            network.json
             epg_audit.json
           if-no-files-found: ignore
           retention-days: 14

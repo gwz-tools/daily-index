@@ -98,6 +98,8 @@ def rename(block, group, name):
 
 def project(raw, fixed, path='order.txt', verified=''):
     groups = catalog(path)
+    from coverage_v3 import Coverage
+    index = Coverage(groups,{})
     prefix = published_fixed_prefix(fixed)
     if not raw.startswith(prefix):
         raise ValueError('Unexpected fixed prefix')
@@ -136,6 +138,16 @@ def project(raw, fixed, path='order.txt', verified=''):
                 g = WINK
             elif re.fullmatch(r'(?:⚽\s*)?спорт(?:\s+2)?', g, re.I):
                 g = COMPLEX if pinned_row and e.url in sport_routes else SPORT
+            if g in (RU,WINK,GENERAL) and key in index.targets:
+                target,title = index.targets[key]
+                if target in (SPORT,FILM):
+                    pools[target, 'Marvel' if key == 'marvel' else title].setdefault(route,(0 if route in trusted else 1,block))
+                    if target == SPORT:
+                        sport_names.setdefault(key,title)
+            if g == FILM:
+                title = 'Marvel' if key == 'marvel' else groups[FILM].get(key,name)
+                pools[FILM,title].setdefault(route,(0,block))
+                continue
             if g in (KIDS, RU, WINK, GENERAL, '🕒 Федеральные +1/+2/+3') and (key in child or g == KIDS):
                 title = {'мульт':'Мульт HD','смайлик тв':'Смайлик ТВ'}.get(key, child.get(key,name))
                 pools[KIDS, title].setdefault(route, (0 if g == RU else 1, block))

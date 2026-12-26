@@ -2269,7 +2269,12 @@ def main(argv=None):
                 else []
             )
 
-            entries = filter_source_groups(entries, item)
+            if item.get('include_groups') or item.get('include_tvg_ids'):
+                # Defer editorial allowlists until after reference/EPG matching.
+                for entry in entries:
+                    entry._scope = item
+            else:
+                entries = filter_source_groups(entries, item)
 
             return entries, {
                 'name': name,
@@ -2434,8 +2439,22 @@ def main(argv=None):
     reference_candidates = defaultdict(dict)
     archive_candidates = defaultdict(dict)
 
+    from coverage_v3 import Coverage, reason
+    coverage = Coverage(reference_groups, cfg['russian_aliases'], reference)
+    mapped = defaultdict(set)
+
     def add_candidate(target, e):
+        ref = coverage.match(e)
+        if ref:
+            coverage.events[ref]['found'] += 1
         try:
+            scope = getattr(e, '_scope', None)
+            if scope:
+                del e._scope
+                if not filter_source_groups([e],scope):
+                    if not ref or not filter_source_groups([e], {'exclude_url_hosts':scope.get('exclude_url_hosts',[])}):
+                        raise Reject('outside_source_scope')
+                    e.trusted_russian = False
             url_policy(e.url)
 
             if e.unsafe_options:
@@ -2452,9 +2471,12 @@ def main(argv=None):
                 match = (e.group + '::' + identity(canonical), canonical)
             elif hockey(e.name):
                 match = (norm(e.name), e.name)
-            elif identity(e.name) in kids and not re.search(r'18\+|adult|xxx|взросл', e.group, re.I):
-                e.group = KIDS
-                match = (identity(e.name), kids[identity(e.name)])
+            elif ref and not re.search(r'18\+|adult|xxx|взросл', e.group, re.I):
+                group, title = coverage.targets.get(ref, ('',coverage.names[ref]))
+                if group:
+                    e.group = group
+                match = (ref, title)
+                language.enrich(e,language.metadata_by_name.get(norm(title)))
             else:
                 match = language.identify(e)
 
@@ -2464,6 +2486,8 @@ def main(argv=None):
                 )
 
             key, canonical = match
+            if ref:
+                mapped[key].add(ref)
             e.name = canonical
 
             candidate_key = (
@@ -2479,6 +2503,8 @@ def main(argv=None):
             return key
 
         except Reject as exc:
+            if ref:
+                coverage.events[ref][reason(str(exc)) if str(exc) != 'outside_source_scope' else 'filtered_out'] += 1
             rejected[str(exc)] += 1
             return None
 
@@ -2655,7 +2681,7 @@ def main(argv=None):
                     e.url
                 )
             )
-            return rows[:max(0, int(limit))]
+            return rows if key in mapped else rows[:max(0, int(limit))]
 
         limits = cfg.get('candidate_limits', {})
         tiers = (
@@ -2722,12 +2748,17 @@ def main(argv=None):
             candidates.items()
         ):
             rejected.update(errors)
+            for ref in mapped.get(key, ()):
+                for error, count in errors.items():
+                    coverage.events[ref][reason(error)] += count
 
             if entry:
                 selected[key] = entry
             else:
                 missing.append(key)
 
+    if reference_groups and cfg.get('order_file') == 'order.txt':
+        write_atomic('catalog-events.json', json.dumps(coverage.events,ensure_ascii=False))
     try:
         budget.account()
     except Reject:

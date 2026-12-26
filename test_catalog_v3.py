@@ -6,6 +6,18 @@ from refresh import Entry, parse_m3u, parse_source_records, published_fixed_pref
 
 
 class CatalogTests(unittest.TestCase):
+    def test_reference_audit(self):
+        from coverage_v3 import Coverage,reason
+        idx = Coverage(catalog(),{'Cartoons':'Мульт HD'},[Entry('Мульт HD','',tvg_id='special')])
+        self.assertEqual(idx.match(Entry('Cartoons','')), 'мульт')
+        self.assertEqual(idx.match(Entry('Unknown','',tvg_id='SPECIAL')), 'мульт')
+        self.assertIsNone(idx.match(Entry('Unknown +2','',tvg_id='special')))
+        idx.learn('special','Супергерои')
+        self.assertIsNone(idx.match(Entry('Unknown','',tvg_id='special')))
+        for k,r in zip(list(idx.names)[:3],['http_403','network_failed','query_parameters']):
+            idx.events[k][reason(r)] += 1
+        self.assertEqual(idx.report([])['counts'],dict(geo_or_auth=1,dead_stream=1,filtered_out=1,not_found=4355))
+
     def test_records(self):
         rows = list(parse_source_records('#EXTM3U\n#EXTINF:-1,One\n#EXTGRP:Kids\nhttps://example.org/a\n'
                                          '#EXTINF:-1 group-title="Sports",Two\n#EXTGRP:Other\nhttps://example.org/b\n'))
