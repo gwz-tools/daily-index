@@ -9,6 +9,8 @@ on:
       - 'refresh.py'
       - 'catalog_v3.py'
       - 'telik_v4.py'
+      - 'route_cache.py'
+      - 'test_route_cache.py'
       - 'test_telik_v4.py'
       - 'coverage_v3.py'
       - 'test_catalog_v3.py'
@@ -69,9 +71,26 @@ jobs:
       - name: Apply runtime priorities and aliases
         run: python apply_runtime_overrides.py
 
+      - name: Restore fingerprint-only route history
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .routes-v1.json
+          key: routes-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            routes-v1-${{ github.ref_name }}-
+
       - name: Verify all matched v4 routes
         id: build
         run: python refresh.py
+
+      - name: Save complete network scan even if release checks failed
+        if: ${{ !cancelled() && steps.build.outcome != 'skipped' && hashFiles('.routes-v1.json') != '' }}
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .routes-v1.json
+          key: routes-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify final playlist and both reports
         run: python -c "from publish_dropbox import verified_data, load_config; verified_data(load_config())"

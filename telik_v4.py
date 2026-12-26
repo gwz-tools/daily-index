@@ -1,6 +1,8 @@
 """TELIK v4. One index of candidates; emit in reference order only."""
 from collections import defaultdict, Counter
-from concurrent.futures import ThreadPoolExecutor
+import os
+import time
+import route_cache
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qsl
@@ -22,6 +24,8 @@ def key(name):
     name = re.sub(r'\s*\[(?:Geo-blocked|Not 24/7|Offline)\]', '', name, flags=re.I)
     k = re.sub(r'\b(?:hd|sd|fhd|uhd|4k|1080p|720p|480p|360p)\b','',name.casefold().replace('ё','е'))
     k = ' '.join(re.findall(r'[\w+]+',k))
+    if re.fullmatch(r'(?:кхл|khl) *(?:prime|прайм)(?: тв| tv)?(?: резерв)?\s*\d*',k):
+        return 'кхл прайм'
     if re.fullmatch(r'(?:кхл|khl)(?: (?:тв|tv|khl|резерв|prime|прайм))*\s*\d*',k):
         return 'кхл прайм' if re.search('prime|прайм',k) else 'кхл'
     return {'смайл тв':'смайлик тв','стс кидс':'стс kids','jim jam':'jimjam',
@@ -57,6 +61,7 @@ class Index:
         self.by_latin = defaultdict(set)
         self.events = defaultdict(Counter)
         self.pools = defaultdict(dict)
+        self.pins = defaultdict(dict)
         for g,rows in groups.items():
             for k,names in rows.items():
                 self.by_name[k].add((g,k))
@@ -100,7 +105,7 @@ class Index:
         adult = bool(re.search(r'18\+|adult|xxx|взросл',e.group,re.I))
         for g,ident in choices:
             t = (g,ident)
-            if ((g==RU and 'rutube' not in e.group.lower() and 'rutube' not in e.source.lower())
+            if ((g==RU and not (getattr(e,'_fixed',False) and e.source=='Rutube'))
                 or (g==RADIO) != (e.source.startswith('[radio]') or 'радио' in e.group.lower())
                 or (g==CAM) != r.is_camera_entry(e)
                 or (g==ADULT) != adult
@@ -142,11 +147,16 @@ def probe(route,fetcher):
             r.check_stream(url,fetcher,user_agent=ua,referrer=ref,camera=cam,international=international)
         return 'ok' if can_export(url) and can_export(ref) else 'filtered_out'
     except r.Reject as exc:
-        return 'timeout' if 'timeout' in str(exc) else reason(str(exc))
+        code = str(exc)
+        if code in ('opaque_path','credential_like_path','subscription_path','credentials_or_fragment'):
+            return 'filtered_out'
+        if code in ('network_failed','http_429','http_status') or code.startswith('http_5'):
+            return 'network_error'
+        return 'timeout' if 'timeout' in code else reason(code)
     except TimeoutError:
         return 'timeout'
     except (OSError,ValueError):
-        return 'dead_stream'
+        return 'network_error'
     finally:
         r.probe_query.reset(token)
 
@@ -163,7 +173,81 @@ def priority(g,k):
     return {(SPORT,'кхл'):-2,(SPORT,'кхл прайм'):-1,(KIDS,'мульт'):-1,(FILM,'marvel'):-1}.get((g,k),0)
 
 
-def emit(g,name,live,pool):
+def add_fixed(idx, groups, fixed):
+    origins = {}
+    for e in r.parse_source_records(fixed):
+        if e.unsafe_options:
+            continue
+        host = urlsplit(e.url).hostname or ''
+        if host == 'stream8.cinerama.uz':
+            continue
+        rutube = ('Rutube' in e.group and re.fullmatch(
+            r'https://bl\.rutube\.ru/livestream/[0-9a-f]{32}/index\.m3u8(?:\?s=[\w-]+&e=\d+&scheme=https)?',e.url))
+        if rutube:
+            expiry = dict(parse_qsl(urlsplit(e.url).query)).get('e')
+            if expiry and int(expiry) <= time.time():
+                continue
+            origin = RU
+        elif 'WINK' in e.group:
+            origin = 'WINK'
+        elif r.is_camera_entry(e):
+            origin = CAM
+        else:
+            e.source = 'fixed'
+            idx.match(e)
+            continue
+        origins[e.url,e.user_agent,e.referrer] = origin
+        e.source = origin
+        e._fixed = True
+        if origin != RU:
+            idx.match(e)
+    general, federal = list(groups)[:2]
+    for e in r.parse_m3u(r.published_fixed_prefix(fixed)):
+        origin = origins.get((e.url,e.user_agent,e.referrer))
+        if not origin or e.unsafe_options:
+            continue
+        g = RU if 'rutube' in e.group.lower() else e.group
+        k = key(e.name)
+        if k.startswith('кхл'):
+            continue
+        if origin == RU:
+            if g not in (RU,FILM,SPORT):
+                continue
+        elif origin == CAM:
+            if g != CAM:
+                continue
+        elif g not in (general,federal,SPORT):
+            continue
+        if g in (SPORT,FILM) and k not in groups[g]:
+            continue
+        try:
+            r.url_policy(e.url,False)
+            r.safe_header_value(e.user_agent)
+            r.safe_referrer(e.referrer)
+        except (ValueError,r.Reject):
+            continue
+        e.source = origin
+        groups[g].setdefault(k,[e.name])
+        route = (e.url,e.user_agent,e.referrer,g==CAM,False,False)
+        idx.pins[g,k][route] = (e,'fixed_prefix')
+
+
+def add_italy(groups):
+    # Supplemental rows only, after the original Sky Cinema Due entry.
+    rows = groups['🇮🇹 Италия']
+    for name in ('Rai 1','Rai 2','Rai 3','Rai News 24','Rai Storia','Rai Sport',
+                 'Rai Scuola','Rai Gulp','Rai Yoyo','Rai Movie','Rai Premium',
+                 'Sky TG24','Sportitalia','TV2000','Tele Lombardia','Canale Italia'):
+        title = 'IT | '+name
+        rows.setdefault(key(title),[title])
+
+
+def rank(pool,route):
+    e = pool[route][0]
+    return (e.source not in ('WINK','Rutube'),e.priority,not route[0].startswith('https:'))
+
+
+def emit(g,name,live,pool,observed=None,fresh=None):
     e = pool[live[0]][0]
     attrs = {'group-title':g,'tvg-id':e.tvg_id,'tvg-name':name}
     if g==RADIO:
@@ -172,8 +256,13 @@ def emit(g,name,live,pool):
         attrs['tvg-logo']=e.tvg_logo
     head = ' '.join(f'{a}="{r.clean(v)}"' for a,v in attrs.items())
     lines = [f'#EXTINF:-1 {head},{r.clean(name)}']
-    for url,ua,ref,*_ in live[1:]:
-        lines.append('#GWZ-ALT:'+json.dumps(dict(url=url,user_agent=ua,referrer=ref,verified=True),ensure_ascii=False))
+    for route in live[1:]:
+        url,ua,ref,*_ = route
+        confirmed = (fresh is None or route in fresh) and (observed is None or observed.get(route,[None])[0]=='ok')
+        alt = dict(url=url,user_agent=ua,referrer=ref,verified=confirmed)
+        if observed and route in observed:
+            alt['checked_at'] = observed[route][1]
+        lines.append('#GWZ-ALT:'+json.dumps(alt,ensure_ascii=False))
     if e.user_agent:
         lines.append('#EXTVLCOPT:http-user-agent='+r.safe_header_value(e.user_agent))
     if e.referrer:
@@ -181,7 +270,7 @@ def emit(g,name,live,pool):
     return lines+[e.url]
 
 
-def compose(groups,idx,results,baseline):
+def compose(groups,idx,results,baseline,observed=None,fresh=None):
     lines = ['#EXTM3U']
     details,stats,checks = [],{},[]
     for g,rows in groups.items():
@@ -192,28 +281,41 @@ def compose(groups,idx,results,baseline):
             t = (g,k)
             name = label(g,k,rows[k])
             pool = idx.pools[t]
+            pins = idx.pins[t]
             events = idx.events[t].copy()
             live = []
             for route,(e,method) in pool.items():
                 state = results[route]
                 events[state] += 1
                 checks.append(dict(group=g,name=name,source=e.source if '://' not in e.source else 'playlist',
-                                   result=state,verified=state=='ok',method=method))
+                                   result=state,verified=state=='ok' and (fresh is None or route in fresh),
+                                   cached=fresh is not None and route not in fresh,
+                                   checked_at=observed[route][1] if observed else None,method=method))
                 if state=='ok':
                     live.append(route)
-            live.sort(key=lambda x:(pool[x][0].source not in ('WINK','Rutube'),
-                                     pool[x][0].priority,not x[0].startswith('https:')))
-            status = next((s for s in ('ok','geo_or_auth','timeout','dead_stream','ambiguous_match','filtered_out') if events[s]),'not_found')
+            live.sort(key=lambda x:(fresh is not None and x not in fresh,rank(pool,x)))
+            verified = bool(live and (fresh is None or live[0] in fresh))
+            if not verified:
+                live = []
+            if pins:
+                live = list(dict.fromkeys([*pins,*live]))
+                pool = {**pool,**pins}
+                verified = results.get(live[0])=='ok' and (fresh is None or live[0] in fresh)
+            status = next((s for s in ('ok','geo_or_auth','timeout','network_error','dead_stream','ambiguous_match','filtered_out') if events[s]),'not_found')
+            if pins and not verified:
+                status = 'pinned_unverified'
+            elif status=='ok' and not verified:
+                status = 'cached_only'
             counts[status] += 1
             if live:
                 present.add(k)
                 e,method = pool[live[0]]
                 sources[e.source if '://' not in e.source else 'playlist'] += 1
                 methods[method] += 1
-                lines.extend(emit(g,name,live,pool))
+                lines.extend(emit(g,name,live,pool,observed,fresh))
             details.append(dict(group=g,channel=name,reference_names=rows[k],status=status,
-                                verified=bool(live),routes=len(live),events=dict(events)))
-        stats[g]=dict(reference=sum(map(len,rows.values())),unique=len(rows),verified=len(present),
+                                verified=verified,pinned=bool(pins),routes=len(live),events=dict(events)))
+        stats[g]=dict(reference=sum(map(len,rows.values())),unique=len(rows),verified=counts['ok'],published_cards=len(present),
                       previous=len(old),added=len(present-old),lost=len(old-present),
                       counts=dict(counts),methods=dict(methods),sources=dict(sources))
     return '\n'.join(lines)+'\n',details,stats,checks
@@ -240,11 +342,11 @@ def save(path,data):
 def build(cfg,report,metadata,entries,history,read_source,fetcher):
     groups = reference()
     assert len(groups)==34 and sum(len(v) for rows in groups.values() for v in rows.values())==5034
+    original = {g:dict(rows) for g,rows in groups.items()}
+    add_italy(groups)
     idx = Index(groups,cfg['russian_aliases'],metadata)
     fixed = Path(cfg['fixed_prefix']).read_text('utf-8-sig')
-    for e in r.parse_source_records(fixed):
-        e.source = 'WINK' if 'WINK' in e.group else 'Rutube' if 'rutube' in e.group.lower() else 'fixed'
-        idx.match(e)
+    add_fixed(idx,groups,fixed)
     for e in entries+history:
         idx.match(e)
     for url in dict.fromkeys(s['url'] for s in cfg.get('radio_sources',[])):
@@ -257,28 +359,52 @@ def build(cfg,report,metadata,entries,history,read_source,fetcher):
         old[g].add(key(e.name))
     routes = list(dict.fromkeys(route for p in idx.pools.values() for route in p))
     print('Reference cards with candidates:',len(idx.pools),'routes:',len(routes),flush=True)
-    results = {}
-    with ThreadPoolExecutor(max_workers=cfg['workers']) as executor:
-        for route,state in zip(routes,executor.map(lambda x:probe(x,fetcher),routes)):
-            results[route]=state
-            if len(results)%500==0:
-                print(len(results),dict(Counter(results.values())),flush=True)
-    text,details,stats,checks = compose(groups,idx,results,old)
+    started = time.monotonic()
+    pools = [sorted(p,key=lambda x:rank(p,x)) for p in idx.pools.values()]
+    critical = [p for (g,k),p in idx.pools.items() if
+                (g,k) in ((SPORT,'кхл'),(SPORT,'кхл прайм'),(KIDS,'мульт'),(FILM,'marvel'))
+                or scope(g)=='it']
+    observed,fresh,payload = route_cache.verify(pools,lambda x:probe(x,fetcher),cfg['workers'],critical=critical)
+    results = {x:v[0] for x,v in observed.items()}
+    text,details,stats,checks = compose(groups,idx,results,old,observed,fresh)
+    for g,rows in original.items():
+        stats[g]['reference'] = sum(map(len,rows.values()))
+        stats[g]['supplemental'] = len(groups[g])-len(rows)
     from epg_m3u import apply_mappings,load_mappings
     text,_ = apply_mappings(text,load_mappings('epg_mapping_live.json'))
     countries = {s['name'].split()[-1]:s['status'] for s in report['sources'] if s['name'].startswith('[country] ')}
     complete = not fetcher.budget.exhausted and len(results)==len(routes) and all(countries.get(c)=='ok' for c in COUNTRIES)
-    ready = complete and validate(text,groups)
+    if complete:
+        save('.routes-v1.json',payload)
+    blockers = [g for g,v in stats.items() if not v['published_cards']]
+    for d in details:
+        if (d['group'],d['channel']) in ((SPORT,KHL[0]),(SPORT,KHL[1]),(KIDS,'Мульт HD'),(FILM,'Marvel')):
+            print(d['channel'],d['status'],d['events'],flush=True)
+            if not d['routes'] or (d['channel'] in KHL and not d['verified']):
+                blockers.append(d['channel'])
+    if not validate(text,groups):
+        blockers.append('playlist_validation')
+    if not complete:
+        blockers.append('network_incomplete')
+    ready = not blockers
+    print('Release blockers:',blockers,flush=True)
     digest = hashlib.sha256(text.encode()).hexdigest()
     summary = dict(checked_at=datetime.now(timezone.utc).isoformat(),playlist_sha256=digest,
                    status='ok' if ready else 'incomplete',complete=complete,catalog_version=4,
                    countries=countries,working_channels=sum(v['verified'] for v in stats.values()),
-                   routes=len(routes),outcomes=dict(Counter(results.values())),categories=stats)
+                   blockers=blockers,probe_seconds=round(time.monotonic()-started,1),
+                   network_scope='github_runner' if os.getenv('GITHUB_ACTIONS') else 'local',
+                   pinned_unverified=sum(d['status']=='pinned_unverified' for d in details),
+                   full_scan=len(fresh)==len(routes),fresh=len(fresh),cached=len(routes)-len(fresh),
+                   published_cards=sum(v['published_cards'] for v in stats.values()),
+                   routes=len(routes),outcomes=dict(Counter(results[x] for x in fresh)),categories=stats)
     save('coverage.json',dict(**summary,channels=details))
     save('network.json',dict(**summary,checks=checks))
     save(cfg['report'],summary)
+    print('Network:',summary['network_scope'],'fresh:',len(fresh),'cached:',summary['cached'],
+          'seconds:',summary['probe_seconds'],'pinned unverified:',summary['pinned_unverified'],flush=True)
     r.write_atomic('preview-v4.m3u',text)
-    print(summary['status'],summary['outcomes'],{g:s['verified'] for g,s in stats.items()})
+    print(summary['status'],summary['outcomes'],{g:s['published_cards'] for g,s in stats.items()})
     if not ready:
         return 1
     r.write_atomic(cfg['output'],text)
