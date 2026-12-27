@@ -1,0 +1,33 @@
+name: TELIK Cinema
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cinema/**', '.github/workflows/cinema.yml']
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: telik-cinema
+  cancel-in-progress: false
+jobs:
+  cinema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .cinema-cache
+          key: vod-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vod-v1-
+      - run: python3 -m unittest cinema.tests
+      - run: python3 -m cinema.build
+      - run: python3 -m cinema.publish
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
