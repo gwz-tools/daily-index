@@ -1,11 +1,9 @@
 name: TELIK Cinema
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['cinema/**', '.github/workflows/cinema.yml']
+  # Friday at 03:17 Moscow time (UTC+3).
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 0 * * 5'
 permissions:
   contents: read
 concurrency:
