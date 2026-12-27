@@ -17,18 +17,28 @@ class Catalog4(unittest.TestCase):
         i = next(i for i,line in enumerate(lines) if line.endswith(',КХЛ Прайм'))
         single = '\n'.join(lines[:i]+lines[i+2:])+'\n'
         self.assertTrue(v.validate(single,groups))
-        self.assertFalse(v.validate(single,groups,prime_verified=True))
-        self.assertFalse(v.validate(single.replace(',КХЛ\n',',Другой\n'),groups))
-        self.assertFalse(v.validate(text,groups,prime_verified=False))
+        self.assertFalse(v.validate(single,groups,verified_hockey=v.KHL))
+        self.assertFalse(v.validate(text,groups,verified_hockey=v.KHL[:1]))
         self.assertFalse(v.validate(single+'\n'.join(lines[i:i+2])+'\n',groups))
         prime = dict(group=v.SPORT,channel='КХЛ Прайм',verified=False,routes=0,status='timeout',events={})
-        blockers,warnings = v.release_checks(single,groups,{},[prime],True)
-        self.assertEqual(blockers,[])
-        self.assertEqual(len(warnings),1)
-        self.assertIn('network_incomplete',v.release_checks(single,groups,{},[prime],False)[0])
-        self.assertTrue(v.release_checks(single,groups,{},[],True)[0])
-        self.assertTrue(v.release_checks(text,groups,{},[dict(prime,routes=1)],True)[0])
-        self.assertEqual(v.release_checks(text,groups,{},[dict(prime,routes=1,verified=True,status='ok')],True),([],[]))
+        other = [f'#EXTINF:-1 group-title="{v.SPORT}",Матч ТВ','https://example.org/match']
+        for available in ([],v.KHL[:1],v.KHL[1:],v.KHL):
+            reports = [dict(prime,channel=name,verified=name in available,
+                            routes=int(name in available),status='ok' if name in available else 'timeout')
+                       for name in v.KHL]
+            sports = [s for n,name in enumerate(v.KHL) if name in available
+                      for s in lines[i-2+2*n:i+2*n]]
+            candidate = '\n'.join(lines[:i-2]+sports+other+lines[i+2:])+'\n'
+            blockers,warnings = v.release_checks(candidate,groups,{},reports,True)
+            self.assertEqual(blockers,[])
+            self.assertEqual(len(warnings),2-len(available))
+            self.assertTrue(v.validate(candidate,groups))
+            if sports:
+                misplaced = '\n'.join(lines[:i-2]+other+sports+lines[i+2:])+'\n'
+                self.assertFalse(v.validate(misplaced,groups))
+        self.assertIn('network_incomplete',v.release_checks(text,groups,{},reports,False)[0])
+        self.assertTrue(v.release_checks(single,groups,{},[prime],True)[0])
+        self.assertTrue(v.release_checks(text,groups,{},[reports[0],dict(prime,routes=1)],True)[0])
         self.assertFalse(v.validate('\n'.join(lines[:-4]),groups))
         self.assertFalse(v.validate(text.replace('Rutube','Rutube (VPN)'),groups))
         self.assertFalse(v.validate(text.replace('КХЛ Прайм','КХЛ РЕЗЕРВ 1'),groups))

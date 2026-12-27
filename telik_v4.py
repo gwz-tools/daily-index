@@ -321,7 +321,7 @@ def compose(groups,idx,results,baseline,observed=None,fresh=None):
     return '\n'.join(lines)+'\n',details,stats,checks
 
 
-def validate(text,groups,*,prime_verified=None):
+def validate(text,groups,*,verified_hockey=None):
     entries = list(r.parse_m3u(text))
     counts = Counter(e.group for e in entries)
     if len(counts)!=34 or [e.group for e in entries] != [g for g in groups for _ in range(counts[g])]:
@@ -329,9 +329,8 @@ def validate(text,groups,*,prime_verified=None):
     if len(set((e.group,key(e.name)) for e in entries))!=len(entries):
         return False
     hockey = [e.name for e in entries if key(e.name) in ('кхл','кхл прайм')]
-    if prime_verified is None:
-        prime_verified = KHL[1] in hockey
-    expected = KHL if prime_verified else KHL[:1]
+    available = hockey if verified_hockey is None else verified_hockey
+    expected = [name for name in KHL if name in available]
     if hockey != expected:
         return False
     if [e.name for e in entries if e.group==SPORT][:len(expected)] != expected:
@@ -342,20 +341,23 @@ def validate(text,groups,*,prime_verified=None):
 def release_checks(text,groups,stats,details,complete):
     blockers = [g for g,v in stats.items() if not v['published_cards']]
     warnings = []
-    prime = None
+    hockey = {}
     for d in details:
         if (d['group'],d['channel']) in ((SPORT,KHL[0]),(SPORT,KHL[1]),(KIDS,'Мульт HD'),(FILM,'Marvel')):
             print(d['channel'],d['status'],d['events'],flush=True)
-            if d['channel']==KHL[1]:
-                prime = d['verified']
-                if not prime and not d['routes']:
-                    warnings.append('КХЛ Прайм: нет подтверждённого потока, карточка пропущена')
+            if d['channel'] in KHL:
+                name = d['channel']
+                if name in hockey:
+                    blockers.append('duplicate_hockey_report')
+                hockey[name] = d['verified']
+                if not d['verified'] and not d['routes']:
+                    warnings.append(name + ': нет подтверждённого потока, карточка пропущена')
                     continue
             if not d['routes'] or (d['channel'] in KHL and not d['verified']):
                 blockers.append(d['channel'])
-    if prime is None:
-        blockers.append('missing_prime_report')
-    if not validate(text,groups,prime_verified=prime):
+    if set(hockey) != set(KHL):
+        blockers.append('missing_hockey_report')
+    if not validate(text,groups,verified_hockey={name for name in hockey if hockey[name]}):
         blockers.append('playlist_validation')
     if not complete:
         blockers.append('network_incomplete')
