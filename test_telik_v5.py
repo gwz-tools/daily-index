@@ -75,6 +75,91 @@ class Ref5(unittest.TestCase):
         self.assertFalse(v.validate(text.replace(record, '', 1),self.groups,self.frozen))
         self.assertFalse(v.validate(text + '#EXTINF:-1 group-title="⚽ Спорт",КХЛ ТВ HD\nhttps://example.org/bad\n',self.groups,self.frozen))
 
+    def test_only_italy_may_be_empty(self):
+        text, details, stats, _ = self.fixture()
+        italy = v.OPTIONAL_EMPTY[0]
+        missing = [b for b in v.blocks(text)[1:] if v.record_group(b)==italy]
+        self.assertEqual(len(missing), 1)
+        for block in missing:
+            text = text.replace(block, '', 1)
+        stats[italy]['published_cards'] = 0
+        self.assertTrue(v.validate(text, self.groups, self.frozen))
+        self.assertEqual(v.release_checks(text,self.groups,self.frozen,stats,details,
+            complete=True,full_scan=True,own_epg='verified'),[])
+        other=next(g for g in self.groups if g not in v.FROZEN and g not in (v.SPORT,v.KIDS,v.FILM,italy))
+        for block in v.blocks(text)[1:]:
+            if v.record_group(block)==other:
+                text=text.replace(block,'',1)
+        self.assertFalse(v.validate(text,self.groups,self.frozen))
+
+    def test_critical_favorites_never_optional(self):
+        text, details, stats, _ = self.fixture()
+        details=[d for d in details if not (d['group']==v.FILM and d['channel']=='Marvel')]
+        self.assertIn('no_verified_favorite:Marvel',v.release_checks(text,self.groups,self.frozen,stats,details,
+            complete=True,full_scan=True,own_epg='verified'))
+
+    def test_hockey_aliases_and_conflicting_metadata(self):
+        for name in ('RU | KHLPrimeHD','КХЛ Prime FHD [RU]','КХЛ Прайм (720p)'):
+            self.assertEqual(v.family(name),(v.HKEY[1],True))
+        self.assertEqual(v.family('KHL TV HD [Geo-blocked]'),(v.HKEY[0],True))
+        self.assertFalse(v.family('КХЛ РЕЗЕРВ 4')[1])
+        idx=v.Index(self.groups,{},[])
+        e=next(parse_m3u('#EXTINF:-1 tvg-name="KHL Prime",КХЛ\nhttps://example.org/conflict\n'))
+        self.assertEqual(e.tvg_name,'KHL Prime')
+        idx.match(e)
+        self.assertFalse(any(idx.pools.values()))
+        self.assertEqual(idx.events[v.SPORT,v.HKEY[0]]['ambiguous_match'],1)
+        idx.match(Entry('unmatched display label','https://example.org/movie',tvg_name='Marvel'))
+        self.assertTrue(idx.pools[v.FILM,'marvel'])
+
+    def test_preflight_retry_transient_not_auth_and_report(self):
+        idx=v.Index(self.groups,{},[])
+        for g,k in v.CRITICAL:
+            idx.match(Entry(v.display(g,k,self.groups[g][k]),'https://example.org/'+str(len(idx.pools))))
+        idx.match(Entry('КХЛ РЕЗЕРВ 1','https://example.org/reserve'))
+        route=next(iter(idx.pools[v.SPORT,v.HKEY[1]]))
+        trace={}
+        with patch.object(v.r,'check_stream',side_effect=[Reject('download_timeout'),None]) as check:
+            self.assertEqual(v.probe(route,None,attempts=2,trace=trace),'ok')
+            self.assertEqual(trace[route]['probe_reasons'],['download_timeout','ok'])
+            self.assertEqual(check.call_count,2)
+        with patch.object(v.r,'check_stream',side_effect=Reject('http_403')) as check:
+            self.assertEqual(v.probe(route,None,attempts=2,trace=trace),'geo_or_auth')
+            self.assertEqual(check.call_count,1)
+        def check(url,*args,**kwargs):
+            if url==route[0]:
+                raise Reject('http_403')
+        with patch.object(v.r,'check_stream',side_effect=check):
+            pre=v.preflight(self.groups,idx,None,2)
+        self.assertEqual(pre['status'],'blocked')
+        self.assertIn('no_verified_hockey:КХЛ Prime',pre['blockers'])
+        self.assertFalse(pre['full_scan'])
+        self.assertEqual(set(pre['losses']),set(v.LOSS))
+        self.assertEqual(next(row for row in pre['channels'] if row['channel']=='КХЛ Prime')['status'],'geo_or_auth')
+
+    def test_preview_epg_is_artifact_only(self):
+        from datetime import datetime, timezone
+        from epg_merge import targets
+        import os, gzip
+        text,_,_,_=self.fixture()
+        data=gzip.compress(b'<tv/>')
+        old=Path.cwd()
+        try:
+            with TemporaryDirectory() as d:
+                os.chdir(d)
+                with patch('epg_merge.merge',return_value=(data,dict(covered_keys=1,programmes=1))) as merge:
+                    result=v.build_preview_epg(text)
+                self.assertEqual(result['status'],'generated')
+                self.assertEqual(Path('preview-v5-epg.xml.gz').read_bytes(),data)
+                self.assertEqual(result['sha256'],hashlib.sha256(data).hexdigest())
+                self.assertEqual(merge.call_args.args[0],targets(text))
+                self.assertIn('https://iptvx.one/epg/epg.xml.gz',[url for _,url in merge.call_args.kwargs['sources']])
+                with patch('epg_merge.merge',side_effect=ValueError('network')):
+                    self.assertEqual(v.build_preview_epg(text)['status'],'unavailable')
+                self.assertFalse(Path('preview-v5-epg.xml.gz').exists())
+        finally:
+            os.chdir(old)
+
     def test_numbered_feed_never_primary_and_alt_flags(self):
         text, _, _, _ = self.fixture()
         rows = [e for e in parse_m3u(text) if e.group==v.SPORT]

@@ -386,6 +386,7 @@ class Entry:
     fallback_only: bool = False
     reference_fallback: bool = False
     catchup: dict = field(default_factory=dict)
+    tvg_name: str = ''
 
 
 def parse_m3u(
@@ -427,6 +428,7 @@ def parse_m3u(
                 url='',
                 group=attrs.get('group-title', 'Разное'),
                 tvg_id=attrs.get('tvg-id', ''),
+                tvg_name=attrs.get('tvg-name', ''),
                 tvg_logo=attrs.get('tvg-logo', ''),
                 language=attrs.get(
                     'tvg-language',

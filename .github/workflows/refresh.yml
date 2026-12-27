@@ -75,7 +75,7 @@ jobs:
       - name: Apply runtime priorities and aliases
         run: python apply_runtime_overrides.py
 
-      - name: Verify every matched REF v5 route (fresh scan)
+      - name: Verify mandatory streams, then every matched REF v5 route (fresh scan)
         id: build
         env:
           GWZ_EPG_URL: ${{ secrets.GWZ_EPG_URL }}
@@ -95,6 +95,8 @@ jobs:
           name: run-report-${{ github.run_id }}
           path: |
             preview-v5.m3u
+            preflight.json
+            preview-v5-epg.xml.gz
             strict_status.json
             coverage.json
             network.json
