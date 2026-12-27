@@ -1,9 +1,6 @@
 name: TELIK Cinema
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['cinema/publish.py']
   schedule:
     # Friday 03:17 Moscow
     - cron: '17 0 * * 5'
