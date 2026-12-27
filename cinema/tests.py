@@ -20,3 +20,17 @@ class Tests(unittest.TestCase):
     def test_episodes(self):
         rows = merge(['#EXTINF:-1 group-title="Шоу",1\nhttps://x/a.mp4\n#EXTINF:-1 group-title="Шоу",2\nhttps://x/b.mp4'])
         self.assertEqual(len(rows),2)
+
+
+class PublisherTest(unittest.TestCase):
+    def test_account_guard(self):
+        from .publish import check_target
+        with self.assertRaises(RuntimeError):
+            check_target('all.m3u', {'.tag':'file','id':'wrong','path_lower':'/iptv-gwz/cinema/all.m3u'})
+
+    def test_missing_secret(self):
+        from unittest.mock import patch
+        from .publish import access
+        with patch.dict('os.environ',{'CINEMA_DROPBOX':''}):
+            with self.assertRaises(RuntimeError):
+                access()
