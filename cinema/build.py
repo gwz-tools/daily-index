@@ -134,6 +134,63 @@ def describe(batch):
         return
 
 
+CATALOGS = {
+    'dearbulut': 'https://dearbulut.github.io/iptv/api/v1/vod.json',
+    'legalfree': 'https://theitguyglobal.github.io/legalFreeIPTVplaylist/catalog.json',
+}
+
+
+def catalog_metadata(rows):
+    by_url = {unquote(s['url']): (r,s) for r in rows for s in r['sources']}
+    for provider, url in CATALOGS.items():
+        path = CACHE / (provider+'.json')
+        try:
+            data = read(url, 24000000, timeout=40)
+            obj = json.loads(data)
+            if not obj.get('items' if provider=='legalfree' else 'movies'):
+                raise ValueError()
+            path.write_bytes(data)
+        except Exception as exc:
+            print(provider,type(exc).__name__)
+            if not path.exists():
+                continue
+            obj = json.loads(path.read_bytes())
+        if provider == 'dearbulut':
+            items = list(obj['movies'])
+            for series in obj.get('series',[]):
+                for ep in series.get('episodes',[]):
+                    items.append({**series,**ep,'series_id':series['id']})
+        else:
+            items = [i for i in obj['items'] if i.get('kind')=='movie']
+        for info in items:
+            key = unquote(info.get('url') or '')
+            if key not in by_url:
+                if provider!='legalfree' or not info.get('id'):
+                    continue
+                title = ' '.join((info.get('title') or '').split())
+                link = info['url']
+                if not title or len(link.splitlines())!=1 or not link.startswith('https://'):
+                    continue
+                sample = next(parse('#EXTINF:-1,'+title+'\n'+link,url),None)
+                if not sample:
+                    continue
+                sample.update(id=digest((provider+info['id']).encode())[:24],
+                              group=info.get('group') or 'Movies',
+                              year=str(info.get('year') or ''),
+                              duration=str(info.get('duration') or -1))
+                rows.append(sample)
+                by_url[key] = (sample,sample['sources'][0])
+            row,stream = by_url[key]
+            meta = {k:info[k] for k in ('id','number','series_id','episode','license','legal','languages','language') if info.get(k)!=None}
+            meta['page'] = info.get('page') or info.get('source_url')
+            stream.setdefault('metadata',{})[provider] = meta
+            picture = info.get('poster') or info.get('logo') or ''
+            if not row['poster'] and picture.startswith('https://'):
+                row['poster'] = picture
+            if info.get('description'):
+                row['description'] = ' '.join(info['description'].split())[:1500]
+
+
 def enrich(rows):
     path = CACHE/'descriptions.json'
     known = json.loads(path.read_text()) if path.exists() else {}
@@ -150,7 +207,7 @@ def enrich(rows):
     path.write_text(json.dumps(known,ensure_ascii=False))
     for k in ids.keys() & known.keys():
         for row in ids[k]:
-            row['description'] = known[k]
+            row['description'] = row['description'] or known[k]
 
 
 def render(rows):
@@ -175,9 +232,10 @@ def main():
     rows = merge(feeds)
     if len(rows)<8000 or sum(r['sources'][0]['feed']==SOURCES[0] for r in rows)<1000:
         raise ValueError('Incomplete refresh; retaining previous publication')
+    catalog_metadata(rows)
     enrich(rows)
     with cf.ThreadPoolExecutor(10) as pool:
-        for src in SOURCES:
+        for src in SOURCES + [CATALOGS['legalfree']]:
             candidates = [r['sources'][0] for r in rows if r['sources'][0]['feed']==src]
             list(pool.map(probe,random.sample(candidates,min(12,len(candidates)))))
     for r in rows:
