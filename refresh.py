@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, Future
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from datetime import datetime, timezone
 import hashlib
 from html import unescape
@@ -20,6 +20,8 @@ import tempfile
 import threading
 from contextvars import ContextVar
 probe_query = ContextVar('probe_query',default=False)
+# Exact user-pinned public Rutube livestream content ID; never a general opaque-path exemption.
+pinned_rutube_id = ContextVar('pinned_rutube_id', default=None)
 import time
 from urllib.parse import urlsplit, urljoin, unquote
 from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
@@ -106,7 +108,12 @@ def url_policy(url: str, strict: bool = True) -> None:
     if strict and not probe_query.get() and (p.query or '?' in decoded):
         raise Reject('query_parameters')
 
-    if strict and (SECRET.search(p.path) or OPAQUE.search(p.path)):
+    pinned_id = pinned_rutube_id.get()
+    pinned_public_path = bool(pinned_id and p.hostname == 'bl.rutube.ru'
+        and p.path.startswith('/livestream/' + pinned_id + '/')
+        and not SECRET.search(p.path) and '..' not in p.path.split('/'))
+    opaque_path = p.path.replace(pinned_id, '', 1) if pinned_public_path else p.path
+    if strict and (SECRET.search(p.path) or OPAQUE.search(opaque_path)):
         raise Reject('credential_like_path')
 
     if strict and re.search(
@@ -118,6 +125,8 @@ def url_policy(url: str, strict: bool = True) -> None:
 
     if strict:
         for part in p.path.split('/'):
+            if pinned_public_path and part == pinned_id:
+                continue
             if (
                 len(part) >= 32
                 and re.fullmatch(r'[A-Za-z0-9_-]+', part)
@@ -376,6 +385,7 @@ class Entry:
     trusted_russian: bool = False
     fallback_only: bool = False
     reference_fallback: bool = False
+    catchup: dict = field(default_factory=dict)
 
 
 def parse_m3u(
@@ -425,10 +435,11 @@ def parse_m3u(
                 source=source,
                 user_agent=default_user_agent,
                 referrer=default_referrer,
-                priority=int(priority or 10),
+                priority=int(priority if priority not in (None, '') else 10),
                 trusted_russian=bool(trusted_russian),
                 fallback_only=bool(fallback_only),
-                reference_fallback=bool(reference_fallback)
+                reference_fallback=bool(reference_fallback),
+                catchup={k: v for k, v in attrs.items() if k == "timeshift" or k == "catchup" or k.startswith("catchup-")}
             )
 
         elif current and line.upper().startswith('#EXTGRP:'):
@@ -2442,6 +2453,10 @@ def main(argv=None):
             state_entries.append(
                 Entry(**data)
             )
+
+    if cfg.get('catalog_version') == 5 and not args.collect_only:
+        from telik_v5 import build
+        return build(cfg, report, reference, current_entries, state_entries, read_source, fetcher)
 
     if cfg.get('catalog_version') == 4 and not args.collect_only:
         from telik_v4 import build

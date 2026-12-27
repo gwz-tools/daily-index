@@ -40,7 +40,8 @@ def reference():
     groups = {}
     for line in Path('order.txt').read_text().splitlines():
         if line.startswith('[') and line.endswith(']'):
-            group = groups.setdefault(line[1:-1],{})
+            group_name = line[1:-1]
+            group = groups.setdefault(RU if group_name == '▶️ Rutube' else group_name,{})
         elif line.strip():
             group.setdefault(key(line),[]).append(line)
     return groups

@@ -1,0 +1,200 @@
+import collections
+import hashlib
+import json
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+import telik_v5 as v
+import route_cache
+from refresh import Entry, Reject, parse_m3u
+
+
+class Ref5(unittest.TestCase):
+    def setUp(self):
+        self.groups = v.reference()
+        self.header, self.frozen = v.load_frozen()
+
+    def fixture(self, *, prime=True, extra=True):
+        idx = v.Index(self.groups, {}, [])
+        for g, rows in self.groups.items():
+            if g in v.FROZEN:
+                continue
+            keys = sorted(rows, key=lambda k: v.priority(g, k))
+            selected = keys[:2] if g == v.SPORT else keys[:1]
+            for k in selected:
+                if g == v.SPORT and k == v.HKEY[1] and not prime:
+                    continue
+                route = 'https://example.org/' + str(len(idx.pools) + 1)
+                name = v.display(g,k,rows[k])
+                # The country-qualified fixture uses the exact reference name.
+                idx.match(Entry(name, route, group='Радио' if g == v.RADIO else '18+' if g == v.ADULT else g,
+                                source='[radio] catalog' if g == v.RADIO else 'fixture'))
+                t = (g, k)
+                # Synthetic fixture directly ensures one legitimate entry for
+                # every group, independent of cross-category name ambiguity.
+                if not idx.pools.get(t):
+                    idx.pools[t][(route, '', '', g == v.RADIO)] = v.Candidate(Entry(name, route, group=g), 'fixture')
+        if extra:
+            idx.match(Entry('КХЛ (KHL)15', 'https://example.org/numbered'))
+            idx.match(Entry('KHL TV HD', 'https://example.org/khl-alt', user_agent='FixtureUA'))
+        outcomes = {rt: 'ok' for p in idx.pools.values() for rt in p}
+        obs = {rt: [status, 1000000] for rt, status in outcomes.items()}
+        return v.compose(self.groups, idx, outcomes, obs, self.frozen,
+                         header=self.header, baseline={})
+
+    def test_reference_v5(self):
+        self.assertEqual(len(self.groups), 34)
+        self.assertEqual(sum(len(x) for g in self.groups.values() for x in g.values()), 5034)
+        self.assertEqual(sum(map(len,self.groups.values())), 4682)
+        self.assertEqual(list(self.groups)[:5], ['📺 Общие','🕒 Федеральные +1/+2/+3','▶️ Rutube','⚽ Спорт','📷 Камеры'])
+        self.assertEqual(self.groups[v.KIDS]['мульт'][0], 'Мульт HD')
+        self.assertEqual(list(self.groups['🇮🇹 Италия'].values()), [['IT | Sky Cinema Due HD']])
+        self.assertEqual({g:len(vv) for g,vv in self.frozen.items()},
+            {'📺 Общие':437,'🕒 Федеральные +1/+2/+3':178,'▶️ Rutube':224,'📷 Камеры':127})
+        self.assertEqual(hashlib.sha256(v.FROZEN_PATH.read_bytes()).hexdigest(),
+                         'e28c26c54c88341ba39160ce96a11dc7b380e43340d8d456a84ef5ce99827265')
+
+    def test_release_requires_all_categories_both_hockey_and_full_fresh_scan(self):
+        text, details, stats, _ = self.fixture()
+        self.assertTrue(v.validate(text, self.groups, self.frozen))
+        self.assertEqual(v.release_checks(text, self.groups, self.frozen, stats, details,
+                                        complete=True, full_scan=True, own_epg='verified'), [])
+        for kwargs, blocker in [({'full_scan':False}, 'network_incomplete'),
+                                 ({'complete':False}, 'network_incomplete'),
+                                 ({'own_epg':'not_configured'}, 'own_epg_unavailable')]:
+            params = dict(complete=True,full_scan=True,own_epg='verified')
+            params.update(kwargs)
+            self.assertIn(blocker, v.release_checks(text,self.groups,self.frozen,stats,details,**params))
+        no_prime, no_details, no_stats, _ = self.fixture(prime=False)
+        self.assertFalse(v.validate(no_prime,self.groups,self.frozen))
+        self.assertIn('no_verified_hockey:КХЛ Prime',v.release_checks(no_prime,self.groups,self.frozen,no_stats,no_details,
+            complete=True,full_scan=True,own_epg='verified'))
+        self.assertFalse(v.validate(text.replace('group-title="▶️ Rutube"', 'group-title="▶️ Rutube (VPN)"', 1), self.groups,self.frozen))
+        record = self.frozen['📺 Общие'][0]
+        self.assertFalse(v.validate(text.replace(record, '', 1),self.groups,self.frozen))
+        self.assertFalse(v.validate(text + '#EXTINF:-1 group-title="⚽ Спорт",КХЛ ТВ HD\nhttps://example.org/bad\n',self.groups,self.frozen))
+
+    def test_numbered_feed_never_primary_and_alt_flags(self):
+        text, _, _, _ = self.fixture()
+        rows = [e for e in parse_m3u(text) if e.group==v.SPORT]
+        self.assertEqual([e.name for e in rows], list(v.KHL))
+        alts = [json.loads(l[len('#GWZ-ALT:'):]) for l in text.splitlines() if l.startswith('#GWZ-ALT:')]
+        reserve = next(a for a in alts if a.get('candidate_url','').endswith('/numbered'))
+        self.assertFalse(reserve['verified'])
+        self.assertFalse(reserve['fallback_allowed'])
+        self.assertNotIn('url', reserve) # older TELIK parser must ignore the candidate
+        known = next(a for a in alts if a.get('url','').endswith('/khl-alt'))
+        self.assertTrue(known['verified'])
+        self.assertEqual(known['user_agent'],'FixtureUA')
+
+    def test_numbered_requires_unique_epg_identity(self):
+        idx = v.Index(self.groups, {}, [Entry('KHL Prime HD','https://example.org/meta',tvg_id='prime.id')])
+        idx.match(Entry('КХЛ (KHL)15','https://example.org/one',tvg_id='prime.id'))
+        self.assertTrue(next(iter(idx.pools[v.SPORT,v.HKEY[1]].values())).identity_confirmed)
+        self.assertFalse(idx.pools.get((v.SPORT,v.HKEY[0])))
+        idx.match(Entry('КХЛ РЕЗЕРВ 1','https://example.org/two'))
+        self.assertFalse(next(iter(idx.pools[v.SPORT,v.HKEY[0]].values())).identity_confirmed)
+
+    def test_overlap_between_services_blocks_primary(self):
+        idx = v.Index(self.groups, {}, [])
+        for name in v.KHL:
+            idx.match(Entry(name,'https://example.org/same'))
+        outcomes={rt:'ok' for p in idx.pools.values() for rt in p}
+        text,details,_,_=v.compose(self.groups,idx,outcomes,{rt:['ok',10] for rt in outcomes},self.frozen,header=self.header,baseline={})
+        self.assertFalse(any(e.group==v.SPORT and v.family(e.name) for e in parse_m3u(text)))
+        self.assertEqual([d['status'] for d in details if d['group']==v.SPORT and d['channel'] in v.KHL],['ambiguous_match','ambiguous_match'])
+
+    def test_ordinary_queries_and_international_audio_no_credentials(self):
+        with patch.object(v.r,'check_stream') as check:
+            route=('https://example.org/feed?quality=hd','ua','',False)
+            self.assertEqual(v.probe(route,None),'ok')
+            self.assertTrue(check.call_args.kwargs['international'])
+            check.reset_mock()
+            self.assertEqual(v.probe(('https://example.org/feed?token=abc','ua','',False),None),'geo_or_auth')
+            check.assert_not_called()
+            self.assertEqual(v.probe(('https://example.org/feed?unknown=abc','ua','',False),None),'filtered_out')
+
+    def test_wink_and_catchup_preserved(self):
+        raw='#EXTINF:-1 tvg-id="KHL.id" catchup="append" catchup-days="3" catchup-source="?utc={utc}",КХЛ\nhttps://wink.example.org/live\n'
+        e=next(parse_m3u(raw,source='WINK'))
+        idx=v.Index(self.groups,{},[])
+        idx.match(e)
+        rt,c=next(iter(idx.pools[v.SPORT,v.HKEY[0]].items()))
+        self.assertEqual(c.entry.user_agent,v.WINK_UA)
+        self.assertEqual(c.entry.catchup['catchup-source'],'?utc={utc}')
+        emitted=v.emit(v.SPORT,'КХЛ',rt,[],{rt:c},{rt:'ok'},{rt:['ok',10]})
+        self.assertIn('catchup-days="3"',emitted)
+        self.assertIn('#EXTVLCOPT:http-user-agent='+v.WINK_UA,emitted)
+
+    def test_full_scan_ignores_saved_week_cache(self):
+        a,b=[('https://example.org/'+s,'ua','',False) for s in 'ab']
+        with TemporaryDirectory() as d:
+            path=Path(d)/'state'
+            _,_,history=route_cache.verify([[a,b]],lambda _: 'ok',2,path,1000)
+            path.write_text(json.dumps(history))
+            _,fresh,_=route_cache.verify([[a,b]],lambda _: 'ok',2,path,1001,force_full=True)
+            self.assertEqual(fresh,{a,b})
+
+    def test_exact_pinned_rutube_locator_only(self):
+        token='a'*32
+        url='https://bl.rutube.ru/livestream/'+token+'/index.m3u8?s=sample&e=4102444800&scheme=https'
+        with patch.object(v,'approved_rutube',return_value={url}), patch.object(v.r,'check_stream') as check:
+            self.assertEqual(v.probe((url,'','',False),None),'ok')
+            check.reset_mock()
+            self.assertNotEqual(v.probe((url.replace('/index.m3u8','/other.m3u8'),'','',False),None),'ok')
+            check.assert_not_called()
+        self.assertIsNone(v.r.pinned_rutube_id.get())
+
+    def test_epg_header_matches_generated_ids(self):
+        from datetime import datetime, timedelta, timezone
+        from types import SimpleNamespace
+        text, _, _, _ = self.fixture()
+        text=v.fill_dynamic_ids(text)
+        from epg_merge import targets
+        target=next(iter(targets(text)))
+        date=(datetime.now(timezone.utc)+timedelta(days=1)).strftime('%Y%m%d%H%M%S +0000')
+        data=f'<tv><programme channel="{target}" stop="{date}"/></tv>'.encode()
+        with patch('epg_merge.direct_link', return_value='https://www.dropbox.com/s/example?dl=1'):
+            head,status,cov=v.epg_header(self.header,SimpleNamespace(get=lambda *_,**__: (data,'')),text)
+        self.assertEqual(status,'verified')
+        self.assertEqual(cov['matched_active_ids'],1)
+        self.assertIn('https://www.dropbox.com/s/example?dl=1,',head)
+        self.assertNotEqual(head,self.header)
+        for g,records in self.frozen.items():
+            self.assertTrue(all(b in text for b in records))
+
+    def test_dropbox_gate_rejects_cache_and_wrong_audit(self):
+        from datetime import datetime, timezone
+        from publish_dropbox import verified_data, PublishError
+        import os
+        text,details,stats,checks=self.fixture()
+        summary=dict(checked_at=datetime.now(timezone.utc).isoformat(),
+            playlist_sha256=hashlib.sha256(text.encode()).hexdigest(), status='ok',catalog_version=5,
+            complete=True,full_scan=True,cached=0,routes=len({c['fingerprint'] for c in checks}),
+            network_scope='github_runner', scan_started_at=1000000,
+            own_epg='verified',own_epg_coverage={'matched_active_ids':1},
+            frozen_sha256=json.loads(v.MANIFEST_PATH.read_text())['sha256'],
+            published_cards=sum(s['published_cards'] for s in stats.values()),
+            reference_rows=5034,reference_cards=4682,blockers=[],categories=stats,
+            working_channels=sum(s['verified'] for s in stats.values()),
+            frozen_cards=sum(s['frozen_cards'] for s in stats.values()))
+        summary['fresh']=summary['routes']
+        previous=Path.cwd()
+        with TemporaryDirectory() as d:
+            try:
+                os.chdir(d)
+                Path('p.m3u').write_text(text)
+                def save(s):
+                    Path('report.json').write_text(json.dumps(s))
+                    Path('coverage.json').write_text(json.dumps(dict(**s,channels=details)))
+                    Path('network.json').write_text(json.dumps(dict(**s,checks=checks)))
+                cfg={'report':'report.json','output':'p.m3u','catalog_version':5,'order_file':str(v.ROOT/'order.txt')}
+                save(summary)
+                self.assertEqual(verified_data(cfg),text.encode())
+                save(dict(summary,cached=1))
+                with self.assertRaises(PublishError): verified_data(cfg)
+                save(summary)
+                Path('network.json').write_text(json.dumps(dict(summary,working_channels=0,checks=checks)))
+                with self.assertRaises(PublishError): verified_data(cfg)
+            finally: os.chdir(previous)

@@ -181,6 +181,45 @@ def verified_data(config):
         )
 
     text = data.decode('utf-8')
+    if config.get('catalog_version') == 5 and status.get('catalog_version') != 5:
+        raise PublishError('REF v5 requires a fresh v5 build')
+    if status.get('catalog_version') == 5:
+        from telik_v5 import validate, reference, load_frozen, release_checks, LOSS, MANIFEST_PATH
+        groups = reference(config.get('order_file', 'order.txt'))
+        _, frozen = load_frozen()
+        if (not status.get('complete') or not status.get('full_scan')
+                or status.get('cached') != 0 or status.get('fresh') != status.get('routes')
+                or status.get('network_scope') != 'github_runner'
+                or type(status.get('scan_started_at')) is not int
+                or status.get('own_epg') != 'verified'
+                or status.get('own_epg_coverage', {}).get('matched_active_ids', 0) <= 0
+                or status.get('frozen_sha256') != json.loads(MANIFEST_PATH.read_text())['sha256']
+                or status.get('published_cards') != text.count('#EXTINF:')
+                or status.get('reference_rows') != 5034
+                or status.get('reference_cards') != sum(map(len, groups.values()))
+                or status.get('blockers') != [] or not validate(text, groups, frozen)):
+            raise PublishError('Incomplete REF v5 playlist or network scan')
+        coverage = json.loads(Path('coverage.json').read_text())
+        network = json.loads(Path('network.json').read_text())
+        for audit in (coverage, network):
+            if any(audit.get(k) != v for k, v in status.items()):
+                raise PublishError('REF v5 audit does not match release report')
+        stats = status.get('categories', {})
+        if (list(stats) != list(groups) or any(set(v['losses']) != set(LOSS) for v in stats.values())
+                or sum(v['published_cards'] for v in stats.values()) != status['published_cards']
+                or sum(v['verified'] for v in stats.values()) != status['working_channels']
+                or sum(v['frozen_cards'] for v in stats.values()) != status['frozen_cards']):
+            raise PublishError('Inconsistent REF v5 category counts')
+        details = coverage.get('channels', [])
+        checks = network.get('checks', [])
+        if (len(details) != status['reference_cards']
+                or len({c['fingerprint'] for c in checks}) != status['routes']
+                or any(c.get('checked_at') != status['scan_started_at'] for c in checks)
+                or release_checks(text, groups, frozen, stats, details,
+                                  complete=True, full_scan=True, own_epg='verified')):
+            raise PublishError('REF v5 release requirements not met')
+        return data
+
     if status.get('catalog_version') == 4:
         from telik_v4 import validate, reference
         if not status.get('complete') or not validate(text,reference()):

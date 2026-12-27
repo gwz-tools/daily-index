@@ -9,6 +9,10 @@ on:
       - 'refresh.py'
       - 'catalog_v3.py'
       - 'telik_v4.py'
+      - 'telik_v5.py'
+      - 'test_telik_v5.py'
+      - 'frozen_groups.m3u'
+      - 'frozen_groups.json'
       - 'route_cache.py'
       - 'test_route_cache.py'
       - 'test_telik_v4.py'
@@ -41,7 +45,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-index-v4-${{ github.ref }}
+  group: daily-index-v5-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -71,33 +75,18 @@ jobs:
       - name: Apply runtime priorities and aliases
         run: python apply_runtime_overrides.py
 
-      - name: Restore fingerprint-only route history
-        uses: actions/cache/restore@v4
-        continue-on-error: true
-        with:
-          path: .routes-v1.json
-          key: routes-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            routes-v1-${{ github.ref_name }}-
-
-      - name: Verify all matched v4 routes
+      - name: Verify every matched REF v5 route (fresh scan)
         id: build
+        env:
+          GWZ_EPG_URL: ${{ secrets.GWZ_EPG_URL }}
         run: python refresh.py
-
-      - name: Save complete network scan even if release checks failed
-        if: ${{ !cancelled() && steps.build.outcome != 'skipped' && hashFiles('.routes-v1.json') != '' }}
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: .routes-v1.json
-          key: routes-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify final playlist and both reports
         run: python -c "from publish_dropbox import verified_data, load_config; verified_data(load_config())"
 
       - name: Audit EPG metadata coverage
-        if: steps.build.outcome == 'success'
-        run: python epg_audit.py playlistRU.m3u --output epg_audit.json
+        if: ${{ always() && hashFiles('preview-v5.m3u') != '' }}
+        run: python epg_audit.py preview-v5.m3u --output epg_audit.json
 
       - name: Save diagnostics
         if: always()
@@ -105,7 +94,7 @@ jobs:
         with:
           name: run-report-${{ github.run_id }}
           path: |
-            preview-v4.m3u
+            preview-v5.m3u
             strict_status.json
             coverage.json
             network.json

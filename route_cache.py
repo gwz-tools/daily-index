@@ -27,9 +27,9 @@ def read(path, now):
         return 0, {}
 
 
-def verify(pools, probe, workers, path=Path('.routes-v1.json'), now=None, critical=()):
+def verify(pools, probe, workers, path=Path('.routes-v1.json'), now=None, critical=(), force_full=False):
     now = int(time.time()) if now is None else now
-    full, history = read(path, now)
+    full, history = (0, {}) if force_full else read(path, now)
     ids = {x:fingerprint(x) for pool in pools for x in pool}
     fresh = {}
     needed = {x for x in ids if ids[x] not in history}

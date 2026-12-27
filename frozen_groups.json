@@ -1,0 +1,12 @@
+{
+  "source_commit": "c0bc19d104409ce99d6fda4ac49de185acd3a351",
+  "source_path": "playlistRU.m3u",
+  "sha256": "e28c26c54c88341ba39160ce96a11dc7b380e43340d8d456a84ef5ce99827265",
+  "counts": {
+    "📺 Общие": 437,
+    "🕒 Федеральные +1/+2/+3": 178,
+    "▶️ Rutube": 224,
+    "📷 Камеры": 127
+  },
+  "policy": "Exact published records, only Rutube (VPN) renamed; no dynamic additions, pruning or reordering."
+}
