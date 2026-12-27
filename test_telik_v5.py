@@ -55,7 +55,7 @@ class Ref5(unittest.TestCase):
         self.assertEqual(hashlib.sha256(v.FROZEN_PATH.read_bytes()).hexdigest(),
                          'e28c26c54c88341ba39160ce96a11dc7b380e43340d8d456a84ef5ce99827265')
 
-    def test_release_requires_all_categories_both_hockey_and_full_fresh_scan(self):
+    def test_release_requires_main_hockey_and_full_fresh_scan(self):
         text, details, stats, _ = self.fixture()
         self.assertTrue(v.validate(text, self.groups, self.frozen))
         self.assertEqual(v.release_checks(text, self.groups, self.frozen, stats, details,
@@ -67,9 +67,15 @@ class Ref5(unittest.TestCase):
             params.update(kwargs)
             self.assertIn(blocker, v.release_checks(text,self.groups,self.frozen,stats,details,**params))
         no_prime, no_details, no_stats, _ = self.fixture(prime=False)
-        self.assertFalse(v.validate(no_prime,self.groups,self.frozen))
-        self.assertIn('no_verified_hockey:КХЛ Prime',v.release_checks(no_prime,self.groups,self.frozen,no_stats,no_details,
+        self.assertTrue(v.validate(no_prime,self.groups,self.frozen))
+        self.assertEqual([],v.release_checks(no_prime,self.groups,self.frozen,no_stats,no_details,
             complete=True,full_scan=True,own_epg='verified'))
+        for playlist, audit in [(text, no_details), (no_prime, details)]:
+            self.assertIn('no_verified_hockey:КХЛ Prime',v.release_checks(playlist,self.groups,self.frozen,stats,audit,
+                complete=True,full_scan=True,own_epg='verified'))
+        self.assertFalse(v.validate(no_prime.replace(',КХЛ\n', ',КХЛ Prime\n'),self.groups,self.frozen))
+        for group in (v.RU, v.FILM):
+            self.assertEqual(sum(e.name == 'Marvel' and e.group == group for e in v.r.parse_source_records(no_prime)),1)
         self.assertFalse(v.validate(text.replace('group-title="▶️ Rutube"', 'group-title="▶️ Rutube (VPN)"', 1), self.groups,self.frozen))
         record = self.frozen['📺 Общие'][0]
         self.assertFalse(v.validate(text.replace(record, '', 1),self.groups,self.frozen))
@@ -91,6 +97,16 @@ class Ref5(unittest.TestCase):
             if v.record_group(block)==other:
                 text=text.replace(block,'',1)
         self.assertFalse(v.validate(text,self.groups,self.frozen))
+
+    def test_pinned_sources_supply_thematic_candidates_once(self):
+        idx = v.Index(self.groups, {}, [])
+        v.add_fixed(idx, '#EXTM3U\n', self.frozen)
+        self.assertIn((v.FILM, 'marvel'), idx.pools)
+        self.assertTrue(any(g == '🧠 Познавательные' for g, _ in idx.pools))
+        sizes = {t: len(pool) for t, pool in idx.pools.items()}
+        v.add_fixed(idx, '#EXTM3U\n', self.frozen)
+        self.assertEqual(sizes, {t: len(pool) for t, pool in idx.pools.items()})
+        self.assertFalse(any(g in v.FROZEN for g, _ in idx.pools))
 
     def test_critical_favorites_never_optional(self):
         text, details, stats, _ = self.fixture()
@@ -131,8 +147,8 @@ class Ref5(unittest.TestCase):
                 raise Reject('http_403')
         with patch.object(v.r,'check_stream',side_effect=check):
             pre=v.preflight(self.groups,idx,None,2)
-        self.assertEqual(pre['status'],'blocked')
-        self.assertIn('no_verified_hockey:КХЛ Prime',pre['blockers'])
+        self.assertEqual(pre['status'],'ok')
+        self.assertEqual(pre['blockers'],[])
         self.assertFalse(pre['full_scan'])
         self.assertEqual(set(pre['losses']),set(v.LOSS))
         self.assertEqual(next(row for row in pre['channels'] if row['channel']=='КХЛ Prime')['status'],'geo_or_auth')

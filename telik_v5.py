@@ -366,10 +366,21 @@ def probe(route, fetcher, *, attempts=1, trace=None):
     return state
 
 
-def add_fixed(idx, text):
+def add_fixed(idx, text, frozen=None):
     # Fixed snapshot groups are emitted verbatim. Existing original sources
     # are candidates only for non-frozen thematic cards; not pinned primaries.
+    seen = set()
+    if frozen:
+        # Only the reference may assign a second, thematic home. Preserve the
+        # original pinned blocks and never turn cameras into TV candidates.
+        text = text.rstrip() + '\n' + '\n'.join(
+            record.rstrip() for g in FROZEN if g != CAM for record in frozen[g])
     for e in r.parse_source_records(text):
+        signature = (e.group, e.name, e.url, e.user_agent, e.referrer, e.tvg_id,
+                     e.tvg_name, e.unsafe_options, tuple(sorted(e.catchup.items())))
+        if signature in seen:
+            continue
+        seen.add(signature)
         if 'WINK' in e.group:
             e.source = 'WINK'
         elif 'rutube' in e.group.casefold():
@@ -571,9 +582,10 @@ def validate(text, groups, frozen=None):
             return False
     sports = [e for record in by[SPORT] for e in r.parse_source_records(record)]
     hockey = [e for e in sports if family(e.name)]
-    if [e.name for e in hockey] != list(KHL) or [e.name for e in sports[:2]] != list(KHL):
+    expected = list(KHL) if len(hockey) == 2 else [KHL[0]]
+    if [e.name for e in hockey] != expected or [e.name for e in sports[:len(expected)]] != expected:
         return False
-    if len({e.url for e in hockey}) != 2:
+    if len({e.url for e in hockey}) != len(expected):
         return False
     return True
 
@@ -581,9 +593,12 @@ def validate(text, groups, frozen=None):
 def release_checks(text, groups, frozen, stats, details, *, complete, full_scan, own_epg):
     blockers = [f'empty_category:{g}' for g, v in stats.items()
                 if not v['published_cards'] and g not in OPTIONAL_EMPTY]
+    # Prime may be absent, but its audit row and the emitted playlist must agree.
+    prime_present = any(e.group == SPORT and e.name == KHL[1] for e in r.parse_source_records(text))
     for title in KHL:
         matches = [d for d in details if d['group'] == SPORT and d['channel'] == title]
-        if len(matches) != 1 or not matches[0]['verified']:
+        required = title == KHL[0] or prime_present
+        if len(matches) != 1 or matches[0]['verified'] is not required:
             blockers.append(f'no_verified_hockey:{title}')
     for group, title in ((KIDS, 'Мульт HD'), (FILM, 'Marvel')):
         if not any(d['group'] == group and d['channel'] == title and d['verified'] for d in details):
@@ -696,7 +711,7 @@ def preflight(groups, idx, fetcher, workers):
                 source=c.entry.source if '://' not in c.entry.source else 'playlist', **trace[rt]))
         title = display(g, k, groups[g][k])
         status = 'ok' if known['ok'] else loss(known or events)
-        if t in CRITICAL and status != 'ok':
+        if t in CRITICAL and t != (SPORT, HKEY[1]) and status != 'ok':
             blockers.append(('no_verified_hockey:' if g == SPORT else 'no_verified_favorite:') + title)
         rows.append(dict(group=g, channel=title, status=status, routes=len(pool),
                          verified_routes=known['ok'], events=dict(events), checks=checks))
@@ -714,7 +729,7 @@ def build(cfg, report, metadata, entries, history, read_source, fetcher):
     assert len(groups) == 34 and sum(len(v) for rows in groups.values() for v in rows.values()) == 5034
     header, frozen = load_frozen()
     idx = Index(groups, cfg['russian_aliases'], metadata)
-    add_fixed(idx, Path(cfg['fixed_prefix']).read_text('utf-8-sig'))
+    add_fixed(idx, Path(cfg['fixed_prefix']).read_text('utf-8-sig'), frozen)
     for e in entries + history:
         idx.match(e)
     for url in dict.fromkeys(s['url'] for s in cfg.get('radio_sources', [])):
