@@ -1,0 +1,157 @@
+{
+  "works": [
+    {
+      "id": "open-bbb-2008",
+      "title": "Большой Бак Банни",
+      "original_title": "Big Buck Bunny",
+      "kind": "movie",
+      "year": 2008,
+      "categories": [
+        "cartoons"
+      ],
+      "description": "Лесная анимационная история о кролике и троих хулиганах.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "units": [
+        {
+          "id": "open-bbb-2008",
+          "edition_id": "original",
+          "title": "Большой Бак Банни",
+          "season": null,
+          "episode": null,
+          "source_ids": [
+            "open-bbb-2008-720",
+            "open-bbb-2008-480",
+            "open-bbb-2008-1080"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-sintel-2010",
+      "title": "Синтел",
+      "original_title": "Sintel",
+      "kind": "movie",
+      "year": 2010,
+      "categories": [
+        "cartoons"
+      ],
+      "description": "Девушка отправляется искать своего маленького дракона.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+      "units": [
+        {
+          "id": "open-sintel-2010",
+          "edition_id": "original",
+          "title": "Синтел",
+          "season": null,
+          "episode": null,
+          "source_ids": [
+            "open-sintel-2010-720",
+            "open-sintel-2010-480",
+            "open-sintel-2010-1080"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-tears-2012",
+      "title": "Слёзы стали",
+      "original_title": "Tears of Steel",
+      "kind": "movie",
+      "year": 2012,
+      "categories": [],
+      "description": "Научно-фантастическая короткометражка о будущем и технологиях.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "units": [
+        {
+          "id": "open-tears-2012",
+          "edition_id": "original",
+          "title": "Слёзы стали",
+          "season": null,
+          "episode": null,
+          "source_ids": [
+            "open-tears-2012-720",
+            "open-tears-2012-480",
+            "open-tears-2012-1080"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-elephants-2006",
+      "title": "Мечта слонов",
+      "original_title": "Elephants Dream",
+      "kind": "movie",
+      "year": 2006,
+      "categories": [
+        "cartoons"
+      ],
+      "description": "Двое персонажей исследуют загадочный механический мир.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+      "units": [
+        {
+          "id": "open-elephants-2006",
+          "edition_id": "original",
+          "title": "Мечта слонов",
+          "season": null,
+          "episode": null,
+          "source_ids": [
+            "open-elephants-2006-original"
+          ],
+          "duration_seconds": 658
+        }
+      ]
+    },
+    {
+      "id": "open-spring-2019",
+      "title": "Весна",
+      "original_title": "Spring",
+      "kind": "movie",
+      "year": 2019,
+      "categories": [
+        "cartoons"
+      ],
+      "description": "Анимационная история о девочке и таинственных силах природы.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "units": [
+        {
+          "id": "open-spring-2019",
+          "edition_id": "original",
+          "title": "Весна",
+          "season": null,
+          "episode": null,
+          "source_ids": [
+            "open-spring-2019-original",
+            "open-spring-2019-official-page"
+          ],
+          "duration_seconds": 464
+        }
+      ]
+    },
+    {
+      "id": "open-caminandes",
+      "title": "Каминандес",
+      "original_title": "Caminandes",
+      "kind": "animated-series",
+      "year": null,
+      "categories": [
+        "cartoons",
+        "series"
+      ],
+      "description": "Короткие анимационные приключения ламы Коро.",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "units": [
+        {
+          "id": "open-caminandes-ep3",
+          "edition_id": "original",
+          "title": "Каминандес — Llamigos (выпуск 3)",
+          "season": null,
+          "episode": 3,
+          "source_ids": [
+            "open-caminandes-ep3-original"
+          ],
+          "duration_seconds": 150
+        }
+      ]
+    }
+  ]
+}

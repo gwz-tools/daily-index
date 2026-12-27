@@ -1,0 +1,29 @@
+name: TELIK VOD Index candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: telik-vod-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify offline VOD index
+        run: python -m unittest vod.tests -v
+      - name: Build isolated snapshot
+        run: python -m vod.build --out out/vod-index
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telik-vod-index-candidate
+          path: out/vod-index/
+          retention-days: 7
+          if-no-files-found: error

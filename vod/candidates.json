@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "note": "For review only; not consumed by the compiler or emitted in vod.json.",
+  "candidates": [
+    {"id":"legal-free-iptv","status":"REVIEW_PER_ITEM","documentation":"https://github.com/TheITGuyGlobal/legalFreeIPTVplaylist","next":"Verify each original file and its rights; use catalog legal evidence."},
+    {"id":"nexonic","status":"REVIEW_PER_ITEM","documentation":"https://github.com/nexonic-technologies/nexonic-iptv","next":"Treat compilation license separately; check file rights at original provider."},
+    {"id":"dearbulut","status":"REVIEW_PER_ITEM","documentation":"https://github.com/dearbulut/iptv","next":"Match reviewed archive identifiers, avoid duplicates with Nexonic."},
+    {"id":"onlinem3u","status":"REVIEW_PER_ITEM","documentation":"https://github.com/OnlineM3U/publicdomainm3u","next":"Verify primary source and metadata permission."},
+    {"id":"dimonovich","status":"BLOCKED_UNCONFIRMED_RIGHTS","documentation":"https://github.com/Dimonovich/TV","next":"Obtain permission for entries; no extraction or refresh of restricted URLs."},
+    {"id":"karnei4","status":"BLOCKED_UNCONFIRMED_RIGHTS","documentation":"https://github.com/Karnei4/Karnei4.github.io","next":"Confirm rights and availability."},
+    {"id":"rutube","status":"REVIEW_APP_EMBED_PERMISSION","documentation":"https://rutube.ru/info/platforma/","next":"Confirm authorized catalog/Android integration; no CDN URL extraction."}
+  ]
+}
