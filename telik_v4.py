@@ -321,18 +321,45 @@ def compose(groups,idx,results,baseline,observed=None,fresh=None):
     return '\n'.join(lines)+'\n',details,stats,checks
 
 
-def validate(text,groups):
+def validate(text,groups,*,prime_verified=None):
     entries = list(r.parse_m3u(text))
     counts = Counter(e.group for e in entries)
-    if list(counts)!=list(groups) or len(counts)!=34:
+    if len(counts)!=34 or [e.group for e in entries] != [g for g in groups for _ in range(counts[g])]:
         return False
     if len(set((e.group,key(e.name)) for e in entries))!=len(entries):
         return False
-    if [e.name for e in entries if e.group==SPORT][:2]!=KHL:
+    hockey = [e.name for e in entries if key(e.name) in ('кхл','кхл прайм')]
+    if prime_verified is None:
+        prime_verified = KHL[1] in hockey
+    expected = KHL if prime_verified else KHL[:1]
+    if hockey != expected:
         return False
-    if [e.name for e in entries if key(e.name) in ('кхл','кхл прайм')]!=KHL:
+    if [e.name for e in entries if e.group==SPORT][:len(expected)] != expected:
         return False
     return all(next(e.name for e in entries if e.group==g)==title for g,title in ((KIDS,'Мульт HD'),(FILM,'Marvel')))
+
+
+def release_checks(text,groups,stats,details,complete):
+    blockers = [g for g,v in stats.items() if not v['published_cards']]
+    warnings = []
+    prime = None
+    for d in details:
+        if (d['group'],d['channel']) in ((SPORT,KHL[0]),(SPORT,KHL[1]),(KIDS,'Мульт HD'),(FILM,'Marvel')):
+            print(d['channel'],d['status'],d['events'],flush=True)
+            if d['channel']==KHL[1]:
+                prime = d['verified']
+                if not prime and not d['routes']:
+                    warnings.append('КХЛ Прайм: нет подтверждённого потока, карточка пропущена')
+                    continue
+            if not d['routes'] or (d['channel'] in KHL and not d['verified']):
+                blockers.append(d['channel'])
+    if prime is None:
+        blockers.append('missing_prime_report')
+    if not validate(text,groups,prime_verified=prime):
+        blockers.append('playlist_validation')
+    if not complete:
+        blockers.append('network_incomplete')
+    return blockers,warnings
 
 
 def save(path,data):
@@ -376,23 +403,16 @@ def build(cfg,report,metadata,entries,history,read_source,fetcher):
     complete = not fetcher.budget.exhausted and len(results)==len(routes) and all(countries.get(c)=='ok' for c in COUNTRIES)
     if complete:
         save('.routes-v1.json',payload)
-    blockers = [g for g,v in stats.items() if not v['published_cards']]
-    for d in details:
-        if (d['group'],d['channel']) in ((SPORT,KHL[0]),(SPORT,KHL[1]),(KIDS,'Мульт HD'),(FILM,'Marvel')):
-            print(d['channel'],d['status'],d['events'],flush=True)
-            if not d['routes'] or (d['channel'] in KHL and not d['verified']):
-                blockers.append(d['channel'])
-    if not validate(text,groups):
-        blockers.append('playlist_validation')
-    if not complete:
-        blockers.append('network_incomplete')
+    blockers,warnings = release_checks(text,groups,stats,details,complete)
+    for warning in warnings:
+        print('::warning::'+warning,flush=True)
     ready = not blockers
     print('Release blockers:',blockers,flush=True)
     digest = hashlib.sha256(text.encode()).hexdigest()
     summary = dict(checked_at=datetime.now(timezone.utc).isoformat(),playlist_sha256=digest,
                    status='ok' if ready else 'incomplete',complete=complete,catalog_version=4,
                    countries=countries,working_channels=sum(v['verified'] for v in stats.values()),
-                   blockers=blockers,probe_seconds=round(time.monotonic()-started,1),
+                   blockers=blockers,warnings=warnings,probe_seconds=round(time.monotonic()-started,1),
                    network_scope='github_runner' if os.getenv('GITHUB_ACTIONS') else 'local',
                    pinned_unverified=sum(d['status']=='pinned_unverified' for d in details),
                    full_scan=len(fresh)==len(routes),fresh=len(fresh),cached=len(routes)-len(fresh),
