@@ -1,0 +1,483 @@
+{
+  "categories": [
+    {
+      "id": "new",
+      "label": "Новинки"
+    },
+    {
+      "id": "movies",
+      "label": "Фильмы"
+    },
+    {
+      "id": "series",
+      "label": "Сериалы"
+    },
+    {
+      "id": "cartoons",
+      "label": "Мультфильмы"
+    },
+    {
+      "id": "animated-series",
+      "label": "Мультсериалы"
+    },
+    {
+      "id": "russian",
+      "label": "Российское кино"
+    },
+    {
+      "id": "soviet",
+      "label": "Советское кино"
+    },
+    {
+      "id": "documentary",
+      "label": "Документальные"
+    },
+    {
+      "id": "science",
+      "label": "Наука и технологии"
+    },
+    {
+      "id": "travel",
+      "label": "Путешествия"
+    },
+    {
+      "id": "humor",
+      "label": "Юмор"
+    },
+    {
+      "id": "shows",
+      "label": "Телешоу"
+    },
+    {
+      "id": "cooking",
+      "label": "Кулинарные"
+    },
+    {
+      "id": "home",
+      "label": "Строительство и ремонт"
+    },
+    {
+      "id": "nature",
+      "label": "Живая природа"
+    },
+    {
+      "id": "family",
+      "label": "Семейный просмотр"
+    },
+    {
+      "id": "kids",
+      "label": "Детям"
+    },
+    {
+      "id": "movies4k",
+      "label": "4K"
+    }
+  ],
+  "index_version": "0.1.0",
+  "schema_version": 1,
+  "works": [
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Лесная анимационная история о кролике и троих хулиганах.",
+      "id": "open-bbb-2008",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+      "original_title": "Big Buck Bunny",
+      "title": "Большой Бак Банни",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-bbb-2008",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bbb-2008-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | peach.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bbb-2008-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | peach.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bbb-2008-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | peach.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c0/Big_Buck_Bunny_4K.webm/Big_Buck_Bunny_4K.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Большой Бак Банни"
+        }
+      ],
+      "year": 2008
+    },
+    {
+      "categories": [
+        "series",
+        "cartoons",
+        "animated-series"
+      ],
+      "description": "Короткие анимационные приключения ламы Коро.",
+      "id": "open-caminandes",
+      "kind": "animated-series",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+      "original_title": "Caminandes",
+      "title": "Каминандес",
+      "units": [
+        {
+          "duration_seconds": 150,
+          "edition_id": "original",
+          "episode": 3,
+          "id": "open-caminandes-ep3",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-caminandes-ep3-original",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Оригинал (адрес не проверен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender | Caminandes 3: Llamigos",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Каминандес — Llamigos (выпуск 3)"
+        }
+      ],
+      "year": null
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Двое персонажей исследуют загадочный механический мир.",
+      "id": "open-elephants-2006",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+      "original_title": "Elephants Dream",
+      "title": "Мечта слонов",
+      "units": [
+        {
+          "duration_seconds": 658,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-elephants-2006",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-elephants-2006-original",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Оригинал (адрес не проверен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation / Netherlands Media Art Institute / elephantsdream.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_(2006).webm",
+                "license": "https://creativecommons.org/licenses/by/2.5/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Elephants_Dream_(2006).webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Мечта слонов"
+        }
+      ],
+      "year": 2006
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Девушка отправляется искать своего маленького дракона.",
+      "id": "open-sintel-2010",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+      "original_title": "Sintel",
+      "title": "Синтел",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-sintel-2010",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-sintel-2010-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | sintel.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-sintel-2010-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | sintel.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-sintel-2010-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | sintel.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Синтел"
+        }
+      ],
+      "year": 2010
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Анимационная история о девочке и таинственных силах природы.",
+      "id": "open-spring-2019",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+      "original_title": "Spring",
+      "title": "Весна",
+      "units": [
+        {
+          "duration_seconds": 464,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-spring-2019",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-spring-2019-original",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Оригинал (адрес не проверен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | cloud.blender.org/spring",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Spring_-_Blender_Open_Movie.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-spring-2019-official-page",
+              "mode": "page",
+              "priority": 100,
+              "provider": "blender-studio",
+              "rights": {
+                "credit": "Blender Foundation | cloud.blender.org/spring",
+                "evidence": "https://studio.blender.org/projects/spring/pages/about/",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://studio.blender.org/projects/spring/pages/about/"
+            }
+          ],
+          "title": "Весна"
+        }
+      ],
+      "year": 2019
+    },
+    {
+      "categories": [
+        "movies"
+      ],
+      "description": "Научно-фантастическая короткометражка о будущем и технологиях.",
+      "id": "open-tears-2012",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+      "original_title": "Tears of Steel",
+      "title": "Слёзы стали",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-tears-2012",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-tears-2012-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | mango.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Tears_of_Steel_1080p.webm/Tears_of_Steel_1080p.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-tears-2012-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | mango.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Tears_of_Steel_1080p.webm/Tears_of_Steel_1080p.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-tears-2012-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation | mango.blender.org",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_1080p.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-27",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Tears_of_Steel_1080p.webm/Tears_of_Steel_1080p.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Слёзы стали"
+        }
+      ],
+      "year": 2012
+    }
+  ]
+}
