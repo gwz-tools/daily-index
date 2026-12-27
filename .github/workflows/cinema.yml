@@ -24,8 +24,14 @@ jobs:
           restore-keys: vod-v1-
       - run: python3 -m unittest cinema.tests
       - run: python3 -m cinema.build
-      - run: python3 -m cinema.publish
-        env:
-          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+      # The IPTV OAuth grant belongs to a different Dropbox account.
+      # The Friday transfer updates the existing tv box files by revision.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telik-cinema
+          path: |
+            out/all.m3u
+            out/catalog.json
+            out/version.json
+          retention-days: 2
+          if-no-files-found: error
