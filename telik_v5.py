@@ -355,7 +355,12 @@ def _probe_once(route, fetcher):
 def probe(route, fetcher, *, attempts=1, trace=None):
     reasons = []
     for _ in range(attempts):
-        state, code = _probe_once(route, fetcher)
+        client = fetcher
+        if reasons and reasons[-1] in ('download_timeout', 'timeout') and type(fetcher) is r.Fetcher:
+            # Only critical streams get a retry. Keep the shared download
+            # budget and do not mutate the timeout of other worker threads.
+            client = r.Fetcher(timeout=max(20, fetcher.timeout), budget=fetcher.budget)
+        state, code = _probe_once(route, client)
         reasons.append(code)
         if state == 'ok' or not (code in ('download_timeout', 'timeout', 'network_failed',
                                          'probe_failed', 'no_working_variant', 'http_429')

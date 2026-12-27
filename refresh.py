@@ -109,10 +109,13 @@ def url_policy(url: str, strict: bool = True) -> None:
         raise Reject('query_parameters')
 
     pinned_id = pinned_rutube_id.get()
-    pinned_public_path = bool(pinned_id and p.hostname == 'bl.rutube.ru'
-        and p.path.startswith('/livestream/' + pinned_id + '/')
-        and not SECRET.search(p.path) and '..' not in p.path.split('/'))
-    opaque_path = p.path.replace(pinned_id, '', 1) if pinned_public_path else p.path
+    # A playlist may point to a different Rutube edge. Only the exact
+    # already-approved public content ID is metadata, never another token.
+    parts = p.path.split('/')
+    pinned_public_path = bool(pinned_id and p.scheme == 'https' and p.port in (None, 443)
+        and p.hostname.endswith('.rutube.ru') and parts.count(pinned_id) == 1
+        and not SECRET.search(p.path) and '..' not in parts)
+    opaque_path = '/'.join('content' if part == pinned_id else part for part in parts) if pinned_public_path else p.path
     if strict and (SECRET.search(p.path) or OPAQUE.search(opaque_path)):
         raise Reject('credential_like_path')
 

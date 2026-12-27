@@ -247,6 +247,29 @@ class Ref5(unittest.TestCase):
             check.assert_not_called()
         self.assertIsNone(v.r.pinned_rutube_id.get())
 
+    def test_pinned_edge_only_accepts_same_id_and_no_other_secrets(self):
+        content = 'ab12' * 8
+        token = v.r.pinned_rutube_id.set(content)
+        try:
+            path = 'https://edge.rutube.ru/hls/' + content + '/index.m3u8'
+            v.r.url_policy(path)
+            for other in (path.replace(content, 'ab34'*8), path.replace('edge.', 'edge.not'),
+                          path.replace('https:', 'http:'), path.replace('index', 'f'*32),
+                          path.replace('index','token'), path.replace('index',content)):
+                with self.assertRaises(Reject):
+                    v.r.url_policy(other)
+        finally:
+            v.r.pinned_rutube_id.reset(token)
+
+    def test_critical_retry_keeps_budget_and_does_not_change_other_workers(self):
+        client = v.r.Fetcher(timeout=8, budget=object())
+        with patch.object(v, '_probe_once', side_effect=[('timeout','timeout'),('ok','ok')]) as probe:
+            self.assertEqual(v.probe(('https://example.org/a','','',False),client,attempts=2),'ok')
+            retry = probe.call_args.args[1]
+            self.assertEqual(client.timeout,8)
+            self.assertEqual(retry.timeout,20)
+            self.assertIs(client.budget,retry.budget)
+
     def test_epg_header_matches_generated_ids(self):
         from datetime import datetime, timedelta, timezone
         from types import SimpleNamespace

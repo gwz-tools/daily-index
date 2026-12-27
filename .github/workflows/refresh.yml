@@ -129,17 +129,30 @@ jobs:
           git push origin HEAD:main
 
       - name: Update existing Dropbox playlist
-        if: ${{ success() && github.ref == 'refs/heads/main' && steps.build.outcome == 'success' }}
+        if: >-
+          success() && steps.build.outcome == 'success' &&
+          (github.ref == 'refs/heads/main' ||
+           (github.event_name == 'push' && github.ref == 'refs/heads/preview/telik-v3-5039' &&
+            github.event.before == '637a7102c7b4ff0664cc892eca7e35edc5184041'))
         env:
+          GH_TOKEN: ${{ github.token }}
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
         run: |
-          git fetch origin main
-
-          if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
-            echo 'Repository changed after this build; refusing a stale Dropbox update.'
-            exit 1
+          set -euo pipefail
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            git fetch origin main
+            test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)"
+          else
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+            python - <<'PY'
+          import json
+          from publish_dropbox import load_config
+          cfg = load_config()
+          if cfg['dropbox'] != {'path':'/IPTV-GWZ/playlist-full.txt','expected_file_id':'id:KiRq1Z54PGAAAAAAAAAAIg'} or json.load(open(cfg['report']))['catalog_version'] != 5:
+              raise SystemExit('Incorrect Dropbox target or catalog version')
+          PY
           fi
 
           python publish_dropbox.py
