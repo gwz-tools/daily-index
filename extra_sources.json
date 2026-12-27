@@ -158,6 +158,20 @@
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/it.m3u",
       "priority": 85,
       "max_source_bytes": 1048576
+    },
+    {
+      "name": "[candidate] Nexonic All",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/all.m3u",
+      "priority": 90,
+      "trusted_russian": false,
+      "max_source_bytes": 4194304
+    },
+    {
+      "name": "[candidate] Nexonic Community untested",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/community/untested.m3u",
+      "priority": 100,
+      "trusted_russian": false,
+      "max_source_bytes": 1048576
     }
   ],
   "radio_sources": [
