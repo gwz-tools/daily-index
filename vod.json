@@ -73,7 +73,7 @@
       "label": "4K"
     }
   ],
-  "index_version": "0.1.0",
+  "index_version": "0.1.1",
   "schema_version": 1,
   "works": [
     {
@@ -174,6 +174,66 @@
       "title": "Каминандес",
       "units": [
         {
+          "duration_seconds": 90,
+          "edition_id": "original",
+          "episode": 1,
+          "id": "open-caminandes-ep1",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-caminandes-ep1-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Pablo Vazquez, Beorn Leonard, Francesco Siddi; Jan Morgenstern",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv/Caminandes-_Llama_Drama_-_Short_Movie.ogv.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Каминандес — Llama Drama"
+        },
+        {
+          "duration_seconds": 146,
+          "edition_id": "original",
+          "episode": 2,
+          "id": "open-caminandes-ep2",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-caminandes-ep2-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation; Caminandes team; Jan Morgenstern",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Caminandes,_Gran_Dillama_-_Blender_Foundation.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/Caminandes,_Gran_Dillama_-_Blender_Foundation.webm/Caminandes,_Gran_Dillama_-_Blender_Foundation.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Каминандес — Gran Dillama"
+        },
+        {
           "duration_seconds": 150,
           "edition_id": "original",
           "episode": 3,
@@ -183,25 +243,25 @@
             {
               "audio_language": null,
               "availability": "NOT_RUN",
-              "id": "open-caminandes-ep3-original",
+              "id": "open-caminandes-ep3-720",
               "mime": "video/webm",
               "mode": "native",
               "priority": 0,
-              "profile_label": "Оригинал (адрес не проверен)",
+              "profile_label": "Профиль VP9 720p (не измерен)",
               "provider": "wikimedia-commons",
               "rights": {
-                "credit": "Blender | Caminandes 3: Llamigos",
+                "credit": "Blender; Pablo Vazquez; Caminandes team",
                 "evidence": "https://commons.wikimedia.org/wiki/File:Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
                 "license": "https://creativecommons.org/licenses/by/3.0/",
-                "reviewed_on": "2026-12-27",
+                "reviewed_on": "2026-12-28",
                 "territory": "global-open-license"
               },
-              "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm",
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm/Caminandes_3_-_Llamigos_-_Blender_Animated_Short.webm.720p.vp9.webm",
               "verified_height": null,
               "verified_width": null
             }
           ],
-          "title": "Каминандес — Llamigos (выпуск 3)"
+          "title": "Каминандес — Llamigos"
         }
       ],
       "year": null
@@ -478,6 +538,231 @@
         }
       ],
       "year": 2012
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Короткометражный анимационный фильм студии Blender.",
+      "id": "open-coffee-run-2020",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+      "original_title": "Coffee Run",
+      "title": "Кофейный забег",
+      "units": [
+        {
+          "duration_seconds": 185,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-coffee-run-2020",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-coffee-run-2020-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Coffee_Run_-_Blender_Open_Movie-full_movie.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Кофейный забег"
+        }
+      ],
+      "year": 2020
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Компания подростков встречает необычных обитателей леса.",
+      "id": "open-sprite-fright-2021",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Open_Movie_by_Blender_Studio.webm",
+      "original_title": "Sprite Fright",
+      "title": "Лесной ужас",
+      "units": [
+        {
+          "duration_seconds": 630,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-sprite-fright-2021",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-sprite-fright-2021-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Studio",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Open_Movie_by_Blender_Studio.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/Sprite_Fright_-_Open_Movie_by_Blender_Studio.webm/Sprite_Fright_-_Open_Movie_by_Blender_Studio.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Лесной ужас"
+        }
+      ],
+      "year": 2021
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Короткометражная анимация студии Blender.",
+      "id": "open-wing-it-2023",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm",
+      "original_title": "WING IT!",
+      "title": "Wing It!",
+      "units": [
+        {
+          "duration_seconds": 238,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-wing-it-2023",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wing-it-2023-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Studio",
+                "evidence": "https://commons.wikimedia.org/wiki/File:WING_IT!_-_Blender_Open_Movie-full_movie.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/WING_IT!_-_Blender_Open_Movie-full_movie.webm/WING_IT!_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Wing It!"
+        }
+      ],
+      "year": 2023
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Научно-фантастический короткометражный фильм студии Blender.",
+      "id": "open-charge-2022",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+      "original_title": "Charge",
+      "title": "Заряд",
+      "units": [
+        {
+          "duration_seconds": 263,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-charge-2022",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-charge-2022-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Charge_-_Blender_Open_Movie-full_movie.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Заряд"
+        }
+      ],
+      "year": 2022
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Короткая комедийная анимация студии Blender.",
+      "id": "open-daily-dweebs-2017",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm",
+      "original_title": "The Daily Dweebs",
+      "title": "The Daily Dweebs",
+      "units": [
+        {
+          "duration_seconds": 60,
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-daily-dweebs-2017",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-daily-dweebs-2017-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Blender Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-28",
+                "territory": "global-open-license"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm/The_Daily_Dweebs_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "The Daily Dweebs"
+        }
+      ],
+      "year": 2017
     }
   ]
 }
