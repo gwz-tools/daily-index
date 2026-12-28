@@ -15,13 +15,15 @@ class Ref5(unittest.TestCase):
         self.groups = v.reference()
         self.header, self.frozen = v.load_frozen()
 
-    def fixture(self, *, prime=True, extra=True):
+    def fixture(self, *, prime=True, extra=True, favorites=True):
         idx = v.Index(self.groups, {}, [])
         for g, rows in self.groups.items():
             if g in v.FROZEN:
                 continue
             keys = sorted(rows, key=lambda k: v.priority(g, k))
             selected = keys[:2] if g == v.SPORT else keys[:1]
+            if not favorites and g in (v.FILM, v.KIDS):
+                selected = keys[1:2]
             for k in selected:
                 if g == v.SPORT and k == v.HKEY[1] and not prime:
                     continue
@@ -108,7 +110,22 @@ class Ref5(unittest.TestCase):
         self.assertEqual(sizes, {t: len(pool) for t, pool in idx.pools.items()})
         self.assertFalse(any(g in v.FROZEN for g, _ in idx.pools))
 
-    def test_critical_favorites_never_optional(self):
+    def test_optional_favorites_require_consistent_audit(self):
+        missing, audit, counts, _ = self.fixture(prime=False, favorites=False)
+        self.assertEqual([], v.release_checks(missing,self.groups,self.frozen,counts,audit,
+            complete=True,full_scan=True,own_epg='verified'))
+        rows = {(e.group,e.name) for e in v.r.parse_source_records(missing)}
+        self.assertIn((v.RU,'Marvel'),rows)
+        self.assertIn((v.RU,'Мульт'),rows)
+        self.assertNotIn((v.FILM,'Marvel'),rows)
+        self.assertNotIn((v.KIDS,'Мульт HD'),rows)
+        full, _, stats, _ = self.fixture(prime=False)
+        blockers = v.release_checks(full,self.groups,self.frozen,stats,audit,
+            complete=True,full_scan=True,own_epg='verified')
+        for title in ('Marvel','Мульт HD'):
+            self.assertIn('no_verified_favorite:'+title,blockers)
+
+    def test_favorite_audit_row_required(self):
         text, details, stats, _ = self.fixture()
         details=[d for d in details if not (d['group']==v.FILM and d['channel']=='Marvel')]
         self.assertIn('no_verified_favorite:Marvel',v.release_checks(text,self.groups,self.frozen,stats,details,
@@ -131,6 +148,8 @@ class Ref5(unittest.TestCase):
     def test_preflight_retry_transient_not_auth_and_report(self):
         idx=v.Index(self.groups,{},[])
         for g,k in v.CRITICAL:
+            if g in (v.KIDS, v.FILM):
+                continue
             idx.match(Entry(v.display(g,k,self.groups[g][k]),'https://example.org/'+str(len(idx.pools))))
         idx.match(Entry('КХЛ РЕЗЕРВ 1','https://example.org/reserve'))
         route=next(iter(idx.pools[v.SPORT,v.HKEY[1]]))

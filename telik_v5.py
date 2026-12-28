@@ -599,14 +599,17 @@ def release_checks(text, groups, frozen, stats, details, *, complete, full_scan,
     blockers = [f'empty_category:{g}' for g, v in stats.items()
                 if not v['published_cards'] and g not in OPTIONAL_EMPTY]
     # Prime may be absent, but its audit row and the emitted playlist must agree.
-    prime_present = any(e.group == SPORT and e.name == KHL[1] for e in r.parse_source_records(text))
+    emitted = {(e.group, e.name) for e in r.parse_source_records(text)}
     for title in KHL:
         matches = [d for d in details if d['group'] == SPORT and d['channel'] == title]
-        required = title == KHL[0] or prime_present
+        required = title == KHL[0] or (SPORT, title) in emitted
         if len(matches) != 1 or matches[0]['verified'] is not required:
             blockers.append(f'no_verified_hockey:{title}')
     for group, title in ((KIDS, 'Мульт HD'), (FILM, 'Marvel')):
-        if not any(d['group'] == group and d['channel'] == title and d['verified'] for d in details):
+        # A pinned Rutube copy is neither evidence nor a requirement for a
+        # thematic card. The fresh audit must match actual thematic output.
+        matches = [d for d in details if d['group'] == group and d['channel'] == title]
+        if len(matches) != 1 or matches[0]['verified'] is not ((group, title) in emitted):
             blockers.append(f'no_verified_favorite:{title}')
     if not validate(text, groups, frozen):
         blockers.append('playlist_validation')
@@ -716,8 +719,8 @@ def preflight(groups, idx, fetcher, workers):
                 source=c.entry.source if '://' not in c.entry.source else 'playlist', **trace[rt]))
         title = display(g, k, groups[g][k])
         status = 'ok' if known['ok'] else loss(known or events)
-        if t in CRITICAL and t != (SPORT, HKEY[1]) and status != 'ok':
-            blockers.append(('no_verified_hockey:' if g == SPORT else 'no_verified_favorite:') + title)
+        if t == (SPORT, HKEY[0]) and status != 'ok':
+            blockers.append('no_verified_hockey:' + title)
         rows.append(dict(group=g, channel=title, status=status, routes=len(pool),
                          verified_routes=known['ok'], events=dict(events), checks=checks))
     return dict(status='blocked' if blockers else 'ok', full_scan=False, routes=len(fresh),

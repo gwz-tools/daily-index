@@ -133,7 +133,7 @@ jobs:
           success() && steps.build.outcome == 'success' &&
           (github.ref == 'refs/heads/main' ||
            (github.event_name == 'push' && github.ref == 'refs/heads/preview/telik-v3-5039' &&
-            github.event.before == '637a7102c7b4ff0664cc892eca7e35edc5184041'))
+            github.event.before == '2bc78012dafe1ffd7e09fe07f454a3ac0f147e13'))
         env:
           GH_TOKEN: ${{ github.token }}
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
