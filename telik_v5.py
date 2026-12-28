@@ -595,7 +595,7 @@ def validate(text, groups, frozen=None):
     return True
 
 
-def release_checks(text, groups, frozen, stats, details, *, complete, full_scan, own_epg):
+def release_checks(text, groups, frozen, stats, details, *, complete, full_scan, own_epg, epg_preview=None):
     blockers = [f'empty_category:{g}' for g, v in stats.items()
                 if not v['published_cards'] and g not in OPTIONAL_EMPTY]
     # Prime may be absent, but its audit row and the emitted playlist must agree.
@@ -615,7 +615,7 @@ def release_checks(text, groups, frozen, stats, details, *, complete, full_scan,
         blockers.append('playlist_validation')
     if not complete or not full_scan:
         blockers.append('network_incomplete')
-    if own_epg != 'verified':
+    if own_epg != 'verified' and not verified_fallback(text, epg_preview):
         blockers.append('own_epg_unavailable')
     return blockers
 
@@ -672,9 +672,43 @@ def epg_header(header, fetcher, playlist):
         return header, 'unavailable', coverage
 
 
+def guide_sources(header):
+    from epg_merge import SOURCES
+    urls = re.search(r'url-tvg="([^"]+)"', header)
+    advertised = [u for u in (urls[1].split(',') if urls else []) if u.startswith('https://')]
+    sources = [('playlist_fallback_'+str(i+1), u) for i,u in enumerate(advertised)]
+    sources.extend((label, u) for label,u in SOURCES if u not in advertised)
+    return sources
+
+
+def fallback_header(header, report):
+    # merge() counts matches only for channels with fresh, titled programmes.
+    # Its IDs are rewritten for the artifact, not for the public provider.
+    if (not report or report.get('status') != 'generated'
+            or report.get('covered_keys', 0) < 30 or report.get('programmes', 0) < 30):
+        return None
+    sources = dict(guide_sources(header))
+    matches = {s['name']: s['matched'] for s in report.get('sources', [])
+               if s.get('status') == 'ok' and s.get('matched', 0) > 0
+               and s.get('name') in sources}
+    if max(matches.values(), default=0) < 30:
+        return None
+    urls = list(dict.fromkeys(sources[k] for k in sorted(matches, key=matches.get, reverse=True)))
+    if not re.search(r'url-tvg="[^"]+"', header):
+        return None
+    return re.sub(r'url-tvg="[^"]+"', lambda _: 'url-tvg="' + ','.join(urls) + '"', header, count=1)
+
+
+def verified_fallback(text, report):
+    if not report:
+        return False
+    expected = fallback_header(load_frozen()[0], report)
+    return bool(expected and text.partition('\n')[0] == expected.rstrip('\n'))
+
+
 def build_preview_epg(text):
     """Build the own XMLTV as an artifact; do not advertise an unpublished URL."""
-    from epg_merge import merge, targets, SOURCES
+    from epg_merge import merge, targets
     from epg_cache import atomic
     path = Path('preview-v5-epg.xml.gz')
     path.unlink(missing_ok=True)
@@ -682,10 +716,7 @@ def build_preview_epg(text):
         # Try the public HTTPS guides already advertised in the snapshot,
         # followed by the independent GWZ guide's configured providers.
         head = text.partition('\n')[0]
-        urls = re.search(r'url-tvg="([^"]+)"', head)
-        advertised = [u for u in (urls[1].split(',') if urls else []) if u.startswith('https://')]
-        sources = [('playlist_fallback_'+str(i+1), u) for i,u in enumerate(advertised)]
-        sources.extend((label, u) for label,u in SOURCES if u not in advertised)
+        sources = guide_sources(head)
         data, report = merge(targets(text), datetime.now(timezone.utc), sources=sources)
         if not report.get('covered_keys') or not report.get('programmes'):
             raise ValueError('empty XMLTV')
@@ -798,12 +829,17 @@ def build(cfg, report, metadata, entries, history, read_source, fetcher):
     new_header, own_epg, own_epg_coverage = epg_header(header, fetcher, text)
     text = new_header.rstrip('\n') + '\n' + text.partition('\n')[2]
     epg_preview = build_preview_epg(text) if own_epg != 'verified' else {'status':'not_needed'}
+    fallback = fallback_header(header, epg_preview)
+    if fallback:
+        text = fallback.rstrip('\n') + '\n' + text.partition('\n')[2]
+        print('REF v5 EPG: verified public fallback, matched keys:', epg_preview['covered_keys'], flush=True)
     countries = {s['name'].split()[-1]: s['status'] for s in report['sources'] if s['name'].startswith('[country] ')}
     full_scan = len(fresh) == len(all_routes) == len(outcomes) and not fetcher.budget.exhausted
     complete = not fetcher.budget.exhausted and full_scan and all(countries.get(c) == 'ok' for c in COUNTRIES)
     for g, st in stats.items():
         st['previous_cards'] = baseline_counts[g]
-    blockers = release_checks(text, groups, frozen, stats, details, complete=complete, full_scan=full_scan, own_epg=own_epg)
+    blockers = release_checks(text, groups, frozen, stats, details, complete=complete, full_scan=full_scan,
+                              own_epg=own_epg, epg_preview=epg_preview)
     for d in details:
         if d['group'] == SPORT and d['channel'] in KHL:
             print(d['channel'], d['status'], d['events'], flush=True)
@@ -822,7 +858,8 @@ def build(cfg, report, metadata, entries, history, read_source, fetcher):
         previous_cards=sum(baseline_counts.values()), previous_categories=dict(baseline_counts),
         losses={code: sum(v['losses'][code] for v in stats.values()) for code in LOSS},
         source_status=report['sources'], own_epg=own_epg, own_epg_coverage=own_epg_coverage, epg_mapping=epg_mapping,
-        epg_preview=epg_preview, allowed_empty_categories=[g for g in OPTIONAL_EMPTY if not stats[g]['published_cards']],
+        epg_preview=epg_preview, epg_mode='fallback' if fallback else ('own' if own_epg == 'verified' else 'unavailable'),
+        allowed_empty_categories=[g for g in OPTIONAL_EMPTY if not stats[g]['published_cards']],
         outcomes=dict(Counter(outcomes.values())), downloaded_bytes=fetcher.budget.bytes)
     save('coverage.json', dict(**summary, channels=details))
     save('network.json', dict(**summary, checks=checks))

@@ -335,6 +335,26 @@ class Ref5(unittest.TestCase):
                 cfg={'report':'report.json','output':'p.m3u','catalog_version':5,'order_file':str(v.ROOT/'order.txt')}
                 save(summary)
                 self.assertEqual(verified_data(cfg),text.encode())
+                preview=dict(status='generated',covered_keys=498,programmes=41305,sources=[
+                    dict(name='playlist_fallback_1',status='ok',matched=470),
+                    dict(name='playlist_fallback_2',status='ok',matched=0),
+                    dict(name='EPG.ONE HTTPS',status='ok',matched=204)])
+                head=v.fallback_header(self.header,preview)
+                self.assertIn('url-tvg="https://iptvx.one/epg/epg.xml.gz,https://epg.one/ru.xml.gz"',head)
+                fallback=head.rstrip('\n')+'\n'+text.partition('\n')[2]
+                report=dict(summary,own_epg='not_configured',own_epg_coverage={'matched_active_ids':0},
+                    epg_mode='fallback',epg_preview=preview)
+                save(report)
+                with self.assertRaises(PublishError): verified_data(cfg)
+                Path('p.m3u').write_text(fallback)
+                report['playlist_sha256']=hashlib.sha256(fallback.encode()).hexdigest()
+                save(report)
+                self.assertEqual(verified_data(cfg),fallback.encode())
+                for bad in (dict(status='unavailable'),dict(covered_keys=0),dict(sources=[]),
+                            dict(sources=[dict(name='unknown',status='ok',matched=470)])):
+                    save(dict(report,epg_preview=dict(preview,**bad)))
+                    with self.assertRaises(PublishError): verified_data(cfg)
+                Path('p.m3u').write_text(text)
                 save(dict(summary,cached=1))
                 with self.assertRaises(PublishError): verified_data(cfg)
                 save(summary)

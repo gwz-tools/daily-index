@@ -78,7 +78,7 @@ jobs:
       - name: Verify mandatory streams, then every matched REF v5 route (fresh scan)
         id: build
         env:
-          GWZ_EPG_URL: ${{ secrets.GWZ_EPG_URL }}
+          GWZ_EPG_URL: ${{ secrets.GWZ_EPG_URL || vars.GWZ_EPG_URL }}
         run: python refresh.py
 
       - name: Verify final playlist and both reports
@@ -133,7 +133,7 @@ jobs:
           success() && steps.build.outcome == 'success' &&
           (github.ref == 'refs/heads/main' ||
            (github.event_name == 'push' && github.ref == 'refs/heads/preview/telik-v3-5039' &&
-            github.event.before == '2bc78012dafe1ffd7e09fe07f454a3ac0f147e13'))
+            github.event.before == '6c8f64fb42ad05cfc5952b20d9f8f6a511c7881e'))
         env:
           GH_TOKEN: ${{ github.token }}
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}

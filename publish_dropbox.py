@@ -191,8 +191,8 @@ def verified_data(config):
                 or status.get('cached') != 0 or status.get('fresh') != status.get('routes')
                 or status.get('network_scope') != 'github_runner'
                 or type(status.get('scan_started_at')) is not int
-                or status.get('own_epg') != 'verified'
-                or status.get('own_epg_coverage', {}).get('matched_active_ids', 0) <= 0
+                or (status.get('own_epg_coverage', {}).get('matched_active_ids', 0) <= 0
+                    if status.get('own_epg') == 'verified' else status.get('epg_mode') != 'fallback')
                 or status.get('frozen_sha256') != json.loads(MANIFEST_PATH.read_text())['sha256']
                 or status.get('published_cards') != text.count('#EXTINF:')
                 or status.get('reference_rows') != 5034
@@ -216,7 +216,8 @@ def verified_data(config):
                 or len({c['fingerprint'] for c in checks}) != status['routes']
                 or any(c.get('checked_at') != status['scan_started_at'] for c in checks)
                 or release_checks(text, groups, frozen, stats, details,
-                                  complete=True, full_scan=True, own_epg='verified')):
+                                  complete=True, full_scan=True, own_epg=status.get('own_epg'),
+                                  epg_preview=status.get('epg_preview'))):
             raise PublishError('REF v5 release requirements not met')
         return data
 
