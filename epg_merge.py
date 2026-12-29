@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from epg_cache import date, atomic
 import io
 from urllib.error import HTTPError, URLError
-from publish_dropbox import access_token, metadata, request_json, content_hash, PublishError, load_config
+from publish_dropbox import metadata, request_json, content_hash, PublishError
 
 SOURCES = [
     ("IPTVX", "https://iptvx.one/EPG_LITE"),
@@ -180,69 +180,106 @@ def direct_link():
     query=[(k,v) for k,v in parse_qsl(u.query) if k not in ("dl","raw")]+[("dl","1")]
     return urlunsplit((u.scheme,u.netloc,u.path,urlencode(query),""))
 
-def publish(data, report, now):
-    token=access_token()
-    folder=load_config()["dropbox"]["path"].rsplit("/",1)[0]
-    path=folder+"/gwz-epg.xml.gz"
-    auth={"Authorization":"Bearer "+token,"Content-Type":"application/json"}
-    def api(endpoint,obj):
-        return request_json("https://api.dropboxapi.com/2/"+endpoint,json.dumps(obj).encode(),auth)
-    # Locate existing file via folder listing, not by treating arbitrary metadata errors as absence.
-    listing=api("files/list_folder",{"path":folder})
-    entries=listing["entries"]
-    while listing.get("has_more"):
-        listing=api("files/list_folder/continue",{"cursor":listing["cursor"]})
-        entries+=listing["entries"]
-    previous=next((e for e in entries if e.get("path_lower","").casefold()==path.casefold()),None)
-    if previous:
-        if previous.get(".tag")!="file":
-            raise ValueError("EPG destination not a file")
-        # Preserve the old guide if still useful and new coverage has collapsed.
-        headers={"Authorization":"Bearer "+token,"Dropbox-API-Arg":json.dumps({"path":previous["id"]})}
-        try:
-            with urlopen(Request("https://content.dropboxapi.com/2/files/download",headers=headers,method="POST"),timeout=45) as resp:
-                old=resp.read(LIMIT+1)
-        except HTTPError as exc:
-            if exc.code not in (401,403):
-                raise
-            exc.close()
-            direct=direct_link()
-            if not direct:
-                report["publication"]="blocked_previous_file_read"
-                raise PublishError("Dropbox token cannot read previous guide. Set GWZ_EPG_URL or grant files.content.read; previous guide untouched.") from None
-            with urlopen(Request(direct,headers={"User-Agent":"GWZ-EPG/1.0"}),timeout=45) as resp:
-                old=resp.read(LIMIT+1)
-            if content_hash(old)!=previous.get("content_hash"):
-                raise PublishError("Public link does not match previous Dropbox file; previous guide untouched.")
-        if len(old)>LIMIT:
-            raise ValueError("previous guide too large")
-        oldroot=ET.fromstring(gzip.decompress(old))
-        live=set()
-        for p in oldroot.findall("programme"):
-            try:
-                if date(p.get("stop"))>now and date(p.get("start"))<now+timedelta(hours=24):
-                    live.add(p.get("channel"))
-            except ValueError:
-                pass
-        if report["covered_keys"]<len(live)*0.7:
-            raise ValueError("fresh coverage dropped >30%; previous file retained")
-    mode={".tag":"update","update":previous["rev"]} if previous else {".tag":"add"}
-    arg={"path":path,"mode":mode,"autorename":False,"mute":True,"strict_conflict":True}
+EPG_PATH = "/IPTV-GWZ/gwz-epg.xml.gz"
+# SHA-256 of the existing Dropbox file ID verified during one-time authorization.
+EPG_ID_SHA256 = "f1aaa6836c81ae4204ffe52f95e9aeb08257729c8cc06bfc7effac7ae6e46d15"
+
+
+def epg_access_token():
+    key, sep, refresh = os.environ.get("EPG_DROPBOX", "").strip().partition(":")
+    if not (key and sep and refresh):
+        raise PublishError("Configure EPG_DROPBOX with the dedicated EPG OAuth grant.")
+    response = request_json(
+        "https://api.dropboxapi.com/oauth2/token",
+        urlencode({"grant_type":"refresh_token", "client_id":key,
+                   "refresh_token":refresh}).encode(),
+        {"Content-Type":"application/x-www-form-urlencoded"},
+    )
+    token = response.get("access_token")
+    if not token:
+        raise PublishError("Dropbox did not return an EPG access token")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print("::add-mask::" + token)
+    return token
+
+
+def check_epg_target(info):
+    if (info.get(".tag") != "file"
+            or hashlib.sha256(info.get("id", "").encode()).hexdigest() != EPG_ID_SHA256
+            or info.get("path_lower", "").casefold() != EPG_PATH.casefold()):
+        raise PublishError("Wrong Dropbox EPG file; previous guide untouched.")
+    return info
+
+
+def preflight(token, report, now):
+    previous = check_epg_target(metadata(token, EPG_PATH))
+    report["previous_bytes_gzip"] = previous.get("size")
+    headers = {"Authorization":"Bearer "+token,
+               "Dropbox-API-Arg":json.dumps({"path":previous["id"]})}
+    with urlopen(Request("https://content.dropboxapi.com/2/files/download",
+                         headers=headers, method="POST"), timeout=60) as resp:
+        old = resp.read(LIMIT+1)
+    if (len(old)>LIMIT or len(old)!=previous.get("size")
+            or content_hash(old)!=previous.get("content_hash")):
+        raise PublishError("Previous EPG readback does not match Dropbox metadata; nothing written.")
+    direct = direct_link()
+    if not direct:
+        raise PublishError("GWZ_EPG_URL must point to the existing EPG shared link; nothing written.")
+    with urlopen(Request(direct,headers={"User-Agent":"GWZ-EPG/1.0"}),timeout=60) as resp:
+        linked=resp.read(LIMIT+1)
+    if content_hash(linked)!=previous.get("content_hash"):
+        raise PublishError("Public link does not match verified Dropbox EPG file; nothing written.")
+    report["publication"]="identity_and_link_verified"
+    print("Dropbox EPG access, file identity, and existing shared link verified.")
+    # Stream the large existing guide so the preflight cannot exhaust runner memory.
+    live=set()
+    with gzip.GzipFile(fileobj=io.BytesIO(old)) as z:
+        events=ET.iterparse(z, events=("start","end"))
+        _,root=next(events)
+        if root.tag!="tv":
+            raise PublishError("Previous guide is not XMLTV; nothing written.")
+        depth=1
+        for event,element in events:
+            if z.tell()>LIMIT*24:
+                raise PublishError("Previous EPG exceeds XML size limit; nothing written.")
+            if event=="start":
+                depth+=1
+                continue
+            if depth==2:
+                if element.tag=="programme":
+                    try:
+                        if date(element.get("stop"))>now and date(element.get("start"))<now+timedelta(hours=24):
+                            live.add(element.get("channel"))
+                    except ValueError:
+                        pass
+                root.clear()
+            depth-=1
+    report["previous_live_keys"]=len(live)
+    print("EPG coverage: previous live keys =", len(live), "; new covered keys =", report["covered_keys"])
+    if report["covered_keys"]<len(live)*0.7:
+        raise PublishError("Fresh coverage dropped >30%; previous file retained.")
+    return previous, direct
+
+
+def publish(data, report, now, verify_only=False):
+    report["publication"]="preflight"
+    token=epg_access_token()
+    previous,direct=preflight(token, report, now)
+    if verify_only:
+        report["publication"]="preflight_verified_read_only"
+        print("Read-only verification passed; Dropbox was not modified.")
+        return
+    path=EPG_PATH
+    mode={".tag":"update","update":previous["rev"]}
+    arg={"path":path,"mode":mode,"autorename":False,"mute":True,"strict_conflict":True,"content_hash":content_hash(data)}
     uploaded=request_json("https://content.dropboxapi.com/2/files/upload",data,{
         "Authorization":"Bearer "+token,"Content-Type":"application/octet-stream",
         "Dropbox-API-Arg":json.dumps(arg,ensure_ascii=True,separators=(",",":"))
     })
-    remote=metadata(token,uploaded["id"])
+    remote=check_epg_target(metadata(token,uploaded["id"]))
     if remote.get("content_hash")!=content_hash(data) or remote.get("size")!=len(data) or (previous and remote.get("id")!=previous["id"]):
         raise ValueError("EPG upload not verified")
-    # Existing token uploads files but sharing/list_shared_links returned HTTP 400.
-    # Set a manually created Dropbox download link once in Actions Secrets.
     print("Dropbox EPG file uploaded and verified by identity, size and content hash.")
-    direct=direct_link()
-    if not direct:
-        report["publication"]="uploaded_link_not_configured"
-        print("::warning::Set GWZ_EPG_URL to the Dropbox download link to verify device access.")
-        return
     with urlopen(Request(direct,headers={"User-Agent":"GWZ-EPG/1.0"}),timeout=60) as resp:
         received=resp.read(len(data)+1)
     if received!=data:
@@ -253,7 +290,9 @@ def publish(data, report, now):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--publish",action="store_true")
+    mode=ap.add_mutually_exclusive_group()
+    mode.add_argument("--publish",action="store_true")
+    mode.add_argument("--verify-dropbox",action="store_true")
     args=ap.parse_args()
     now=datetime.now(timezone.utc)
     rows=targets(Path("playlistRU.m3u").read_text("utf-8-sig"))
@@ -262,9 +301,9 @@ def main():
     atomic("epg-output/gwz-epg.xml.gz",data)
     atomic("epg-output/status.json",(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
     print(json.dumps(report,ensure_ascii=False))
-    if args.publish:
+    if args.publish or args.verify_dropbox:
         try:
-            publish(data,report,now)
+            publish(data,report,now,verify_only=args.verify_dropbox)
         finally:
             atomic("epg-output/status.json",(json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
 
