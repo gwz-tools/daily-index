@@ -73,7 +73,7 @@
       "label": "4K"
     }
   ],
-  "index_version": "0.1.2",
+  "index_version": "0.1.3",
   "schema_version": 1,
   "works": [
     {
@@ -2176,6 +2176,1303 @@
         }
       ],
       "year": 1908
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Испанский короткометражный фильм в технике покадровой анимации.",
+      "id": "open-minocas-2017",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm",
+      "original_title": "Miñocas",
+      "title": "Разноцветные червячки",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-minocas-2017",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-minocas-2017-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Paula Vázquez et al.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-minocas-2017-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Paula Vázquez et al.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-minocas-2017-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Paula Vázquez et al.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm/Paula_V%C3%A1zquez_et_al._-_Mi%C3%B1ocas.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Разноцветные червячки"
+        }
+      ],
+      "year": 2017
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Авторская двумерная анимация о Киви.",
+      "id": "open-terrarium-2023",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Max_Richey_-_Terrarium_(2023).webm",
+      "original_title": "Terrarium",
+      "title": "Террариум",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-terrarium-2023",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-terrarium-2023-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Max Richey (Maximpy)",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Max_Richey_-_Terrarium_(2023).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/Max_Richey_-_Terrarium_(2023).webm/Max_Richey_-_Terrarium_(2023).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-terrarium-2023-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Max Richey (Maximpy)",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Max_Richey_-_Terrarium_(2023).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/Max_Richey_-_Terrarium_(2023).webm/Max_Richey_-_Terrarium_(2023).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-terrarium-2023-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Max Richey (Maximpy)",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Max_Richey_-_Terrarium_(2023).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/Max_Richey_-_Terrarium_(2023).webm/Max_Richey_-_Terrarium_(2023).webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Террариум"
+        }
+      ],
+      "year": 2023
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Миниатюра в технике покадровой анимации.",
+      "id": "open-gum-2014",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Zach_Lyles_-_Gum.webm",
+      "original_title": "Gum",
+      "title": "Жвачка",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-gum-2014",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-gum-2014-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Zach Lyles",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Zach_Lyles_-_Gum.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Zach_Lyles_-_Gum.webm/Zach_Lyles_-_Gum.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-gum-2014-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Zach Lyles",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Zach_Lyles_-_Gum.webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/09/Zach_Lyles_-_Gum.webm/Zach_Lyles_-_Gum.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Жвачка"
+        }
+      ],
+      "year": 2014
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Австралийская покадровая анимация.",
+      "id": "open-king-gorecrow-2017",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Luka_Yates_-_King_Gorecrow_(2017).webm",
+      "original_title": "King Gorecrow",
+      "title": "Король Горкроу",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-king-gorecrow-2017",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-king-gorecrow-2017-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Luka Yates",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Luka_Yates_-_King_Gorecrow_(2017).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/Luka_Yates_-_King_Gorecrow_(2017).webm/Luka_Yates_-_King_Gorecrow_(2017).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-king-gorecrow-2017-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Luka Yates",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Luka_Yates_-_King_Gorecrow_(2017).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/Luka_Yates_-_King_Gorecrow_(2017).webm/Luka_Yates_-_King_Gorecrow_(2017).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-king-gorecrow-2017-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Luka Yates",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Luka_Yates_-_King_Gorecrow_(2017).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fd/Luka_Yates_-_King_Gorecrow_(2017).webm/Luka_Yates_-_King_Gorecrow_(2017).webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Король Горкроу"
+        }
+      ],
+      "year": 2017
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Короткая анимация в жанре ужасов, вдохновлённая легендой о Бубаке.",
+      "id": "open-jeremy-2024",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Destiny_Zukevich_et_al._-_Jeremy_(2024).webm",
+      "original_title": "Jeremy",
+      "title": "Джереми",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-jeremy-2024",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-jeremy-2024-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Destiny Zukevich, Angelica Gallegos, Brianna Vela",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Destiny_Zukevich_et_al._-_Jeremy_(2024).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Destiny_Zukevich_et_al._-_Jeremy_(2024).webm/Destiny_Zukevich_et_al._-_Jeremy_(2024).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-jeremy-2024-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Destiny Zukevich, Angelica Gallegos, Brianna Vela",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Destiny_Zukevich_et_al._-_Jeremy_(2024).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Destiny_Zukevich_et_al._-_Jeremy_(2024).webm/Destiny_Zukevich_et_al._-_Jeremy_(2024).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Джереми"
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальный фильм об индийской системе Aadhaar.",
+      "id": "open-marginalized-aadhaar-2021",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:MarginalizedAadhaar_2021.webm",
+      "original_title": "MarginalizedAadhaar",
+      "title": "Marginalized Aadhaar",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-marginalized-aadhaar-2021",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-marginalized-aadhaar-2021-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Psubhashish",
+                "evidence": "https://commons.wikimedia.org/wiki/File:MarginalizedAadhaar_2021.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4e/MarginalizedAadhaar_2021.webm/MarginalizedAadhaar_2021.webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Marginalized Aadhaar"
+        }
+      ],
+      "year": 2021
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary",
+        "travel"
+      ],
+      "description": "Фильм о швейцарской долине Зас и горном курорте Зас-Фе.",
+      "id": "open-saas-fee-2016",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Saas-Fee.webm",
+      "original_title": "Saas-Fee",
+      "title": "Зас-Фе",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-saas-fee-2016",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-saas-fee-2016-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Alexey M.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Saas-Fee.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Saas-Fee.webm/Saas-Fee.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-saas-fee-2016-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Alexey M.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Saas-Fee.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Saas-Fee.webm/Saas-Fee.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-saas-fee-2016-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Alexey M.",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Saas-Fee.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Saas-Fee.webm/Saas-Fee.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Зас-Фе"
+        }
+      ],
+      "year": 2016
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Мастера ткачества из Ганы рассказывают о ремесле и его традициях.",
+      "id": "open-ewe-kente-2024",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:The_Art_of_Ewe_Kente.webm",
+      "original_title": "The Art of Ewe Kente",
+      "title": "Искусство ткачества кенте",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-ewe-kente-2024",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-ewe-kente-2024-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Mwintirew",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Art_of_Ewe_Kente.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/The_Art_of_Ewe_Kente.webm/The_Art_of_Ewe_Kente.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-ewe-kente-2024-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Mwintirew",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Art_of_Ewe_Kente.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/The_Art_of_Ewe_Kente.webm/The_Art_of_Ewe_Kente.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-ewe-kente-2024-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Mwintirew",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Art_of_Ewe_Kente.webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/The_Art_of_Ewe_Kente.webm/The_Art_of_Ewe_Kente.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Искусство ткачества кенте"
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Фильм о конференции Викимания в Мехико.",
+      "id": "open-wikimania-2015",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Wikimania_2015_documentary.webm",
+      "original_title": "Wikimania 2015 documentary",
+      "title": "Викимания 2015",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-wikimania-2015",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wikimania-2015-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Wikimedia México",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Wikimania_2015_documentary.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/Wikimania_2015_documentary.webm/Wikimania_2015_documentary.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wikimania-2015-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Wikimedia México",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Wikimania_2015_documentary.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/Wikimania_2015_documentary.webm/Wikimania_2015_documentary.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Викимания 2015"
+        }
+      ],
+      "year": 2016
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальный фильм о сообществе хо в Индии.",
+      "id": "open-mage-porob-2019",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Mage_Porob_(2019_documentary).webm",
+      "original_title": "Mage Porob",
+      "title": "Маге Пороб",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-mage-porob-2019",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-mage-porob-2019-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Ho community; Subhashish Panigrahi; O Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Mage_Porob_(2019_documentary).webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Mage_Porob_(2019_documentary).webm/Mage_Porob_(2019_documentary).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-mage-porob-2019-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Ho community; Subhashish Panigrahi; O Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Mage_Porob_(2019_documentary).webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Mage_Porob_(2019_documentary).webm/Mage_Porob_(2019_documentary).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-mage-porob-2019-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Ho community; Subhashish Panigrahi; O Foundation",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Mage_Porob_(2019_documentary).webm",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/90/Mage_Porob_(2019_documentary).webm/Mage_Porob_(2019_documentary).webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Маге Пороб"
+        }
+      ],
+      "year": 2019
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Коллективный документальный фильм, представленный на фестивале ZINEBI в Бильбао.",
+      "id": "open-wikiemakume-2023",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:WikiEmakumeOK_DOnK_ZINEBI65.webm",
+      "original_title": "WikiEmakumeOK DOnK",
+      "title": "WikiEmakumeOK DOnK",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-wikiemakume-2023",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wikiemakume-2023-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Josi",
+                "evidence": "https://commons.wikimedia.org/wiki/File:WikiEmakumeOK_DOnK_ZINEBI65.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/WikiEmakumeOK_DOnK_ZINEBI65.webm/WikiEmakumeOK_DOnK_ZINEBI65.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wikiemakume-2023-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Josi",
+                "evidence": "https://commons.wikimedia.org/wiki/File:WikiEmakumeOK_DOnK_ZINEBI65.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/WikiEmakumeOK_DOnK_ZINEBI65.webm/WikiEmakumeOK_DOnK_ZINEBI65.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-wikiemakume-2023-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Josi",
+                "evidence": "https://commons.wikimedia.org/wiki/File:WikiEmakumeOK_DOnK_ZINEBI65.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/77/WikiEmakumeOK_DOnK_ZINEBI65.webm/WikiEmakumeOK_DOnK_ZINEBI65.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "WikiEmakumeOK DOnK"
+        }
+      ],
+      "year": 2023
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Как из старой обуви изготавливают новую.",
+      "id": "open-shoemaking-2024",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:From_Old_To_New_(The_Shoemaking_Process).webm",
+      "original_title": "From Old To New (The Shoemaking Process)",
+      "title": "Из старого в новое",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-shoemaking-2024",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-shoemaking-2024-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "SamOfAfrica",
+                "evidence": "https://commons.wikimedia.org/wiki/File:From_Old_To_New_(The_Shoemaking_Process).webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/From_Old_To_New_(The_Shoemaking_Process).webm/From_Old_To_New_(The_Shoemaking_Process).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-shoemaking-2024-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "SamOfAfrica",
+                "evidence": "https://commons.wikimedia.org/wiki/File:From_Old_To_New_(The_Shoemaking_Process).webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/From_Old_To_New_(The_Shoemaking_Process).webm/From_Old_To_New_(The_Shoemaking_Process).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-shoemaking-2024-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "SamOfAfrica",
+                "evidence": "https://commons.wikimedia.org/wiki/File:From_Old_To_New_(The_Shoemaking_Process).webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/From_Old_To_New_(The_Shoemaking_Process).webm/From_Old_To_New_(The_Shoemaking_Process).webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Из старого в новое"
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальный фильм о рабочих и студентах, участвующих в движении за достойные условия труда.",
+      "id": "open-stitched-together-2012",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:TejidXs_JuntXs.ogv",
+      "original_title": "Stitched Together: Workers, Students, and the movement for Alta Gracia",
+      "title": "Сшитые вместе",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-stitched-together-2012",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-stitched-together-2012-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Will Delphia",
+                "evidence": "https://commons.wikimedia.org/wiki/File:TejidXs_JuntXs.ogv",
+                "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/TejidXs_JuntXs.ogv/TejidXs_JuntXs.ogv.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Сшитые вместе"
+        }
+      ],
+      "year": 2012
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Российский немой фильм Евгения Бауэра.",
+      "id": "pd-to-happiness-1917",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:To_Happiness_(1917).webm",
+      "original_title": "To Happiness",
+      "title": "За счастьем",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-to-happiness-1917",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-to-happiness-1917-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:To_Happiness_(1917).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/To_Happiness_(1917).webm/To_Happiness_(1917).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-to-happiness-1917-360",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 360p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:To_Happiness_(1917).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/To_Happiness_(1917).webm/To_Happiness_(1917).webm.360p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "За счастьем"
+        }
+      ],
+      "year": 1917
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Немая экранизация одноимённого произведения Пушкина.",
+      "id": "pd-queen-spades-1910",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm",
+      "original_title": "The Queen of Spades",
+      "title": "Пиковая дама",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-queen-spades-1910",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-queen-spades-1910-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Пётр Чардынин",
+                "evidence": "https://commons.wikimedia.org/wiki/File:1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm/1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-queen-spades-1910-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Пётр Чардынин",
+                "evidence": "https://commons.wikimedia.org/wiki/File:1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm/1910_%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B4%D0%B0%D0%BC%D0%B0.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Пиковая дама"
+        }
+      ],
+      "year": 1910
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Российская немая кинокомедия.",
+      "id": "pd-antosha-1916",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Antosha_Ruined_by_a_Corset_(1916).webm",
+      "original_title": "Antosha Ruined by a Corset",
+      "title": "Антошу корсет погубил",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-antosha-1916",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-antosha-1916-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Эдвард Пухальский",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Antosha_Ruined_by_a_Corset_(1916).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/Antosha_Ruined_by_a_Corset_(1916).webm/Antosha_Ruined_by_a_Corset_(1916).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Антошу корсет погубил"
+        }
+      ],
+      "year": 1916
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Немой художественный фильм Евгения Бауэра.",
+      "id": "pd-dying-swan-1917",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:The_Dying_Swan_(1917).webm",
+      "original_title": "The Dying Swan",
+      "title": "Умирающий лебедь",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-dying-swan-1917",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-dying-swan-1917-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Dying_Swan_(1917).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/The_Dying_Swan_(1917).webm/The_Dying_Swan_(1917).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-dying-swan-1917-360",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 360p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Dying_Swan_(1917).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/32/The_Dying_Swan_(1917).webm/The_Dying_Swan_(1917).webm.360p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Умирающий лебедь"
+        }
+      ],
+      "year": 1917
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Российская немая кинокомедия.",
+      "id": "pd-1002nd-ruse-1915",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:The_1002nd_Ruse_(1915).webm",
+      "original_title": "The 1002nd Ruse",
+      "title": "Тысяча вторая хитрость",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-1002nd-ruse-1915",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-1002nd-ruse-1915-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_1002nd_Ruse_(1915).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/The_1002nd_Ruse_(1915).webm/The_1002nd_Ruse_(1915).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-1002nd-ruse-1915-360",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 360p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_1002nd_Ruse_(1915).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/The_1002nd_Ruse_(1915).webm/The_1002nd_Ruse_(1915).webm.360p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Тысяча вторая хитрость"
+        }
+      ],
+      "year": 1915
+    },
+    {
+      "categories": [
+        "movies",
+        "russian"
+      ],
+      "description": "Российская немая драма.",
+      "id": "pd-life-for-life-1916",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:A_Life_for_a_Life_(1916).webm",
+      "original_title": "A Life for a Life",
+      "title": "Жизнь за жизнь",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "pd-life-for-life-1916",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "pd-life-for-life-1916-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Евгений Бауэр",
+                "evidence": "https://commons.wikimedia.org/wiki/File:A_Life_for_a_Life_(1916).webm",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "public-domain-mark-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f6/A_Life_for_a_Life_(1916).webm/A_Life_for_a_Life_(1916).webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Жизнь за жизнь"
+        }
+      ],
+      "year": 1916
     }
   ]
 }
