@@ -1,11 +1,17 @@
 name: GWZ EPG cache
 on:
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Check EPG access and coverage without modifying Dropbox
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths:
       - epg_merge.py
       - epg_cache.py
+      - test_epg_publish.py
       - .github/workflows/epg.yml
   schedule:
     - cron: '23 */6 * * *'
@@ -25,7 +31,7 @@ jobs:
           python-version: '3.12'
       - name: Test matching and existing cache
         run: |
-          python -m unittest test_epg_cache -v
+          python -m unittest test_epg_cache test_epg_publish -v
           python - <<'PY'
           from epg_merge import targets, merge
           from datetime import datetime, timezone
@@ -36,13 +42,16 @@ jobs:
           assert report['covered_keys'] == 2
           assert len(ET.fromstring(gzip.decompress(data)).findall('programme')) == 2
           PY
-      - name: Build and publish EPG without touching playlist
+      - name: Build and verify or publish EPG without touching playlist
         env:
-          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          EPG_DROPBOX: ${{ secrets.EPG_DROPBOX }}
           GWZ_EPG_URL: ${{ secrets.GWZ_EPG_URL }}
-        run: python epg_merge.py --publish
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ] || [ "${{ inputs.verify_only }}" = "true" ]; then
+            python epg_merge.py --verify-dropbox
+          else
+            python epg_merge.py --publish
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
