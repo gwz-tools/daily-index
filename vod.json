@@ -73,7 +73,7 @@
       "label": "4K"
     }
   ],
-  "index_version": "0.1.3",
+  "index_version": "0.1.4",
   "schema_version": 1,
   "works": [
     {
@@ -3473,6 +3473,452 @@
         }
       ],
       "year": 1916
+    },
+    {
+      "categories": [
+        "movies"
+      ],
+      "description": "Научно-фантастический короткометражный фильм о машине X33, столкнувшейся с новым государственным решением. Оригинальный английский язык.",
+      "id": "open-man-machine-2023",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm",
+      "original_title": "The Man Behind the Machine",
+      "title": "Человек за машиной",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-man-machine-2023",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-man-machine-2023-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Dalano’s Films / Dalano Barnes",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-man-machine-2023-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Dalano’s Films / Dalano Barnes",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-man-machine-2023-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Dalano’s Films / Dalano Barnes",
+                "evidence": "https://commons.wikimedia.org/wiki/File:The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9d/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm/The_Man_Behind_the_Machine_(sci-fi_thriller_short_film).webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Человек за машиной"
+        }
+      ],
+      "year": 2023
+    },
+    {
+      "categories": [
+        "movies"
+      ],
+      "description": "Индийский полнометражный экспериментальный фильм, снятый на мобильный телефон. Оригинальный язык малаялам.",
+      "id": "open-jalachhayam-2010",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg",
+      "original_title": "Jalachhayam",
+      "title": "Джалачхаям",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-jalachhayam-2010",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-jalachhayam-2010-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Sathish Kalathil",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg/Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-jalachhayam-2010-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Sathish Kalathil",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg/Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Джалачхаям"
+        }
+      ],
+      "year": 2010
+    },
+    {
+      "categories": [
+        "movies",
+        "cartoons"
+      ],
+      "description": "Трёхмерная короткометражная анимация Изабель Уоллер.",
+      "id": "open-poached-2018",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Isabel_Waller_-_Poached_(2018).webm",
+      "original_title": "Poached",
+      "title": "Пашот",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-poached-2018",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-poached-2018-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Isabel Waller",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Isabel_Waller_-_Poached_(2018).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Isabel_Waller_-_Poached_(2018).webm/Isabel_Waller_-_Poached_(2018).webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-poached-2018-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Isabel Waller",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Isabel_Waller_-_Poached_(2018).webm",
+                "license": "https://creativecommons.org/licenses/by/3.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Isabel_Waller_-_Poached_(2018).webm/Isabel_Waller_-_Poached_(2018).webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Пашот"
+        }
+      ],
+      "year": 2018
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "История и культурное значение традиционного ткачества кенте в Гане.",
+      "id": "open-bonwire-2024",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Kente_Weaving_at_Bonwire.webm",
+      "original_title": "Kente Weaving at Bonwire",
+      "title": "Ткачество в Бонвире",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-bonwire-2024",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bonwire-2024-720",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 720p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Global Open Initiative Foundation / Sunkanmi12",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Kente_Weaving_at_Bonwire.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Kente_Weaving_at_Bonwire.webm/Kente_Weaving_at_Bonwire.webm.720p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bonwire-2024-480",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 480p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Global Open Initiative Foundation / Sunkanmi12",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Kente_Weaving_at_Bonwire.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Kente_Weaving_at_Bonwire.webm/Kente_Weaving_at_Bonwire.webm.480p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-bonwire-2024-1080",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 2,
+              "profile_label": "Профиль VP9 1080p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Global Open Initiative Foundation / Sunkanmi12",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Kente_Weaving_at_Bonwire.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Kente_Weaving_at_Bonwire.webm/Kente_Weaving_at_Bonwire.webm.1080p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Ткачество в Бонвире"
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальная прогулка по чешскому городу Хомутов.",
+      "id": "open-chomutov-2014",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Chomutov_-_documentary.webm",
+      "original_title": "Chomutov",
+      "title": "Хомутов",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-chomutov-2014",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-chomutov-2014-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Jiří Pálka (A-video)",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Chomutov_-_documentary.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Chomutov_-_documentary.webm/Chomutov_-_documentary.webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Хомутов"
+        }
+      ],
+      "year": 2014
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальный фильм о чешском городе Млада-Болеслав.",
+      "id": "open-mlada-boleslav-2014",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Mlad%C3%A1_Boleslav_-_documentary.webm",
+      "original_title": "Mladá Boleslav",
+      "title": "Млада-Болеслав",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-mlada-boleslav-2014",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-mlada-boleslav-2014-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Jiří Pálka (A-video)",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Mlad%C3%A1_Boleslav_-_documentary.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ac/Mlad%C3%A1_Boleslav_-_documentary.webm/Mlad%C3%A1_Boleslav_-_documentary.webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Млада-Болеслав"
+        }
+      ],
+      "year": 2014
+    },
+    {
+      "categories": [
+        "movies",
+        "documentary"
+      ],
+      "description": "Документальная работа Ээкатля Кабреры.",
+      "id": "open-nuestras-maestras-2018",
+      "kind": "movie",
+      "metadata_evidence": "https://commons.wikimedia.org/wiki/File:Nuestras_maestras.webm",
+      "original_title": "Nuestras maestras",
+      "title": "Наши учительницы",
+      "units": [
+        {
+          "edition_id": "original",
+          "episode": null,
+          "id": "open-nuestras-maestras-2018",
+          "season": null,
+          "sources": [
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-nuestras-maestras-2018-360",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 0,
+              "profile_label": "Профиль VP9 360p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Ehécatl Cabrera",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Nuestras_maestras.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Nuestras_maestras.webm/Nuestras_maestras.webm.360p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            },
+            {
+              "audio_language": null,
+              "availability": "NOT_RUN",
+              "id": "open-nuestras-maestras-2018-240",
+              "mime": "video/webm",
+              "mode": "native",
+              "priority": 1,
+              "profile_label": "Профиль VP9 240p (не измерен)",
+              "provider": "wikimedia-commons",
+              "rights": {
+                "credit": "Ehécatl Cabrera",
+                "evidence": "https://commons.wikimedia.org/wiki/File:Nuestras_maestras.webm",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "reviewed_on": "2026-12-30",
+                "territory": "license-per-source"
+              },
+              "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Nuestras_maestras.webm/Nuestras_maestras.webm.240p.vp9.webm",
+              "verified_height": null,
+              "verified_width": null
+            }
+          ],
+          "title": "Наши учительницы"
+        }
+      ],
+      "year": 2018
     }
   ]
 }
