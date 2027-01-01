@@ -2873,18 +2873,12 @@ https://live.antenna-tv.com/boevye-iskusstva/index.m3u8
 https://live.antenna-tv.com/vov/index.m3u8
 #EXTINF:-1 tvg-id="AntennaWesterns.ru" tvg-name="ANTENNA Вестерны" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vesterny/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Вестерны
 https://live.antenna-tv.com/vesterny/index.m3u8
-#EXTINF:-1 tvg-id="AntennaWar.ru" tvg-name="ANTENNA Военные" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/voennye/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Военные
-https://live.antenna-tv.com/voennye/index.m3u8
-#EXTINF:-1 tvg-id="AntennaVostochnayaEvropa.ru" tvg-name="ANTENNA Восточная Европа" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vostochnaya-evropa/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Восточная Европа
-https://live.antenna-tv.com/vostochnaya-evropa/index.m3u8
 #EXTINF:-1 tvg-id="AntennaVyzhivanie.ru" tvg-name="ANTENNA Выживание" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/vyzhivanie/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Выживание
 https://live.antenna-tv.com/vyzhivanie/index.m3u8
-#EXTINF:-1 tvg-id="AntennaGollivudKlassika.ru" tvg-name="ANTENNA Голливудская классика" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/gollivud-klassika/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Голливудская классика
-https://live.antenna-tv.com/gollivud-klassika/index.m3u8
+#EXTINF:-1 tvg-id="AntennaTopRated.ru" tvg-name="ANTENNA Высокий рейтинг" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/top-rating/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Высокий рейтинг
+https://live.antenna-tv.com/top-rating/index.m3u8
 #EXTINF:-1 tvg-id="AntennaFamily.ru" tvg-name="ANTENNA Для всей семьи" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/dlya-semi/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Для всей семьи
 https://live.antenna-tv.com/dlya-semi/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKanadaAvstraliya.ru" tvg-name="ANTENNA Канада и Австралия" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kanada-avstraliya/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Канада и Австралия
-https://live.antenna-tv.com/kanada-avstraliya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKitay.ru" tvg-name="ANTENNA Китай и Гонконг" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kitay/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Китай и Гонконг
 https://live.antenna-tv.com/kitay/index.m3u8
 #EXTINF:-1 tvg-id="AntennaComedy.ru" tvg-name="ANTENNA Комедии" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Комедии
@@ -2897,20 +2891,18 @@ https://live.antenna-tv.com/kosmos/index.m3u8
 https://live.antenna-tv.com/kriminal-film/index.m3u8
 #EXTINF:-1 tvg-id="AntennaCrimeComedy.ru" tvg-name="ANTENNA Криминальные комедии" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/krimkom/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Криминальные комедии
 https://live.antenna-tv.com/krimkom/index.m3u8
-#EXTINF:-1 tvg-id="AntennaMafia.ru" tvg-name="ANTENNA Мафия и гангстеры" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/mafiya/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Мафия и гангстеры
-https://live.antenna-tv.com/mafiya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaRomance.ru" tvg-name="ANTENNA Мелодрамы" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/melodramy/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Мелодрамы
 https://live.antenna-tv.com/melodramy/index.m3u8
 #EXTINF:-1 tvg-id="AntennaMystic.ru" tvg-name="ANTENNA Мистика" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/mistika/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Мистика
 https://live.antenna-tv.com/mistika/index.m3u8
-#EXTINF:-1 tvg-id="AntennaMonstry.ru" tvg-name="ANTENNA Монстры и зомби" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/monstry/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Монстры и зомби
-https://live.antenna-tv.com/monstry/index.m3u8
 #EXTINF:-1 tvg-id="AntennaMyuzikly.ru" tvg-name="ANTENNA Мюзиклы" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/myuzikly/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Мюзиклы
 https://live.antenna-tv.com/myuzikly/index.m3u8
 #EXTINF:-1 tvg-id="AntennaNoir.ru" tvg-name="ANTENNA Нуар" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/noir/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Нуар
 https://live.antenna-tv.com/noir/index.m3u8
 #EXTINF:-1 tvg-id="AntennaHeist.ru" tvg-name="ANTENNA Ограбления" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/ogrableniya/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Ограбления
 https://live.antenna-tv.com/ogrableniya/index.m3u8
+#EXTINF:-1 tvg-id="AntennaTrueStories.ru" tvg-name="ANTENNA По реальным событиям" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/realnye-sobytiya/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA По реальным событиям
+https://live.antenna-tv.com/realnye-sobytiya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaAdventure.ru" tvg-name="ANTENNA Приключения" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/priklyucheniya/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Приключения
 https://live.antenna-tv.com/priklyucheniya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaProZhivotnyh.ru" tvg-name="ANTENNA Про животных" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/pro-zhivotnyh/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Про животных
@@ -2923,12 +2915,10 @@ https://live.antenna-tv.com/retro-fantastika/index.m3u8
 https://live.antenna-tv.com/russkie-komedii/index.m3u8
 #EXTINF:-1 tvg-id="AntennaFamilyComedy.ru" tvg-name="ANTENNA Семейные комедии" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/semeynye-komedii/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Семейные комедии
 https://live.antenna-tv.com/semeynye-komedii/index.m3u8
+#EXTINF:-1 tvg-id="AntennaFairyTales.ru" tvg-name="ANTENNA Сказки" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/skazki/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Сказки
+https://live.antenna-tv.com/skazki/index.m3u8
 #EXTINF:-1 tvg-id="AntennaSovietComedy.ru" tvg-name="ANTENNA Советские комедии" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/sovetskie-komedii/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Советские комедии
 https://live.antenna-tv.com/sovetskie-komedii/index.m3u8
-#EXTINF:-1 tvg-id="AntennaSuperheroes.ru" tvg-name="ANTENNA Супергерои" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/supergeroi/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Супергерои
-https://live.antenna-tv.com/supergeroi/index.m3u8
-#EXTINF:-1 tvg-id="AntennaTyurma.ru" tvg-name="ANTENNA Тюрьма и побег" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/tyurma/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Тюрьма и побег
-https://live.antenna-tv.com/tyurma/index.m3u8
 #EXTINF:-1 tvg-id="AntennaDisaster.ru" tvg-name="ANTENNA Фильмы-катастрофы" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/katastrofy/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Фильмы-катастрофы
 https://live.antenna-tv.com/katastrofy/index.m3u8
 #EXTINF:-1 tvg-id="AntennaFantasy.ru" tvg-name="ANTENNA Фэнтези" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/fentezi/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Фэнтези
@@ -2949,8 +2939,6 @@ https://streaming.thestream.cyou/live/43-req_offset_28000000-req_window_0-3k_v5.
 https://w1.manasat.com/tvmana-leste/smil:tvmana-leste.smil/chunklist_w314064191_b413000_sleng.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Большая Азия" tvg-language="Russian" group-title="📺 Общие",Большая Азия
 https://flussonic.mkpnet.ru/tv-d5d21f78cdf69c47/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Вместе-РФ" tvg-language="Russian" group-title="📺 Общие",Вместе-РФ
-http://cdn-01.bonus-tv.ru:80/vmesterf/tracks-v1a1/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Волгоград 24" tvg-language="Russian" group-title="📺 Общие",Волгоград 24
 https://live-gtrk.smotrim.ru/vgtrk/volgograd/volgograd24-hd/track_105_1f3a2163/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Восток 24" tvg-language="Russian" group-title="📺 Общие",Восток 24
@@ -2973,12 +2961,8 @@ https://live-gtrk.smotrim.ru/vgtrk/stavropol/kavkaz24-hd/track_103_93b61749/chun
 https://live.antenna-tv.com/kadr-anime/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrBoevik.ru" tvg-name="КАДР Боевик" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-boevik/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Боевик
 https://live.antenna-tv.com/kadr-boevik/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrBollivud.ru" tvg-name="КАДР Болливуд" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-bollivud/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Болливуд
-https://live.antenna-tv.com/kadr-bollivud/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrVoennoe.ru" tvg-name="КАДР Военное" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-voennoe/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Военное
 https://live.antenna-tv.com/kadr-voennoe/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrDok.ru" tvg-name="КАДР Док" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-dok/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Док
-https://live.antenna-tv.com/kadr-dok/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrKult.ru" tvg-name="КАДР Культ" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-kult/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Культ
 https://live.antenna-tv.com/kadr-kult/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrMalyshi.ru" tvg-name="КАДР Малыши" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-malyshi/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Малыши
@@ -2997,15 +2981,9 @@ https://live.antenna-tv.com/kadr-rodnoe/index.m3u8
 https://live.antenna-tv.com/kadr-semya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrSovetskoe.ru" tvg-name="КАДР Советское" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-sovetskoe/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Советское
 https://live.antenna-tv.com/kadr-sovetskoe/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrTurciya.ru" tvg-name="КАДР Турция" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-turciya/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Турция
-https://live.antenna-tv.com/kadr-turciya/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrFantastika.ru" tvg-name="КАДР Фантастика" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-fantastika/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Фантастика
-https://live.antenna-tv.com/kadr-fantastika/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrHity.ru" tvg-name="КАДР Хиты" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-hity/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Хиты
 https://live.antenna-tv.com/kadr-hity/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="КУХНЯ ТВ" tvg-language="Russian" group-title="📺 Общие",КУХНЯ ТВ
-http://91.205.196.18:8000/play/a02b
-#EXTINF:-1 tvg-id="" tvg-name="Матур ТВ HD" tvg-language="Russian" group-title="📺 Общие",Матур ТВ HD
+#EXTINF:-1 tvg-id="" tvg-name="Матур ТВ" tvg-language="Russian" group-title="📺 Общие",Матур ТВ
 http://providers.streaming.matur-tv.ru/hls/h264_aac/stream.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Нижний Новгород 24" tvg-language="Russian" group-title="📺 Общие",Нижний Новгород 24
 https://live-gtrk.smotrim.ru/vgtrk/nigniynovgorod/nigniynovgorod24-hd/track_105_a38f1be2/chunklist.m3u8
@@ -3030,23 +3008,16 @@ https://live-gtrk.smotrim.ru/vgtrk/krasnoyarsk/sibir24-hd/track_103_e34bec23/chu
 https://live-gtrk.smotrim.ru/vgtrk/novosibirsk/sibir24-hd/track_103_2da7a401/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Смотрим 100% Горького" tvg-language="Russian" group-title="📺 Общие",Смотрим 100% Горького
 https://stream.smotrim.ru/hls/fasttv07/playlist_3.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Союз" tvg-language="Russian" group-title="📺 Общие",Союз
-http://tv.ttk.mx:9142
-#EXTINF:-1 tvg-id="" tvg-name="СУРГУТИНФОРМТВ" tvg-language="Russian" group-title="📺 Общие",СУРГУТИНФОРМТВ
-#EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
-https://sitv.ru/vgtrk/stv.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ТБН Россия" tvg-language="Russian" group-title="📺 Общие",ТБН Россия
 https://5d23269b3ec0c.streamlock.net/WEB_TBN/ngrp:TBN.stream-adaptive/chunklist_w158002013_b1322291.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Твое ТВ HD" tvg-language="Russian" group-title="📺 Общие",Твое ТВ HD
 http://tvoetv.space:8080/tvoetv/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="tvoetv" tvg-name="Твоё ТВ HD v4" tvg-logo="http://tvoetv.space/tvoetv.png" tvg-language="Russian" group-title="📺 Общие",Твоё ТВ HD v4
+https://tvoetv.space/tvoetv/mpegts
 #EXTINF:-1 tvg-id="tvoetv" tvg-name="Твоё ТВ HD v5" tvg-logo="http://tvoetv.space/tvoetv.png" tvg-language="Russian" group-title="📺 Общие",Твоё ТВ HD v5
 https://tvoetv.space/tvoetv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Твоё ТВ юмор" tvg-language="Russian" group-title="📺 Общие",Твоё ТВ юмор
 https://tvoetv.space/tvoetv_humor/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="ТЕЛЕКАФЕ" tvg-language="Russian" group-title="📺 Общие",ТЕЛЕКАФЕ
-http://91.205.196.18:8000/play/a02d
-#EXTINF:-1 tvg-id="" tvg-name="Урал 24" tvg-language="Russian" group-title="📺 Общие",Урал 24
-https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/track_105_4e9e7e3b/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Урал 24" tvg-language="Russian" group-title="📺 Общие",Урал 24
 https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/track_103_4e9e7e3b/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Успех" tvg-language="Russian" group-title="📺 Общие",Успех
@@ -3065,14 +3036,12 @@ https://kgtv.online/live/osh_tv/0.m3u8
 https://kgtv.online/live/utrk/chunklist_w1037221610.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="УТРК Маданият [KG]" tvg-language="Russian" group-title="📺 Общие",УТРК Маданият [KG]
 https://kgtv.online/live/madaniyat/chunklist_w631758037.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Сити Эдем ТВ Христианский" tvg-language="Russian" group-title="📺 Общие",Сити Эдем ТВ Христианский
+https://cityeden.catcast.tv/content/34246/index.m3u8
 #EXTINF:-1 tvg-id="AntennaAction.ru" tvg-name="ANTENNA Боевики" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/boeviki/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Боевики
 https://live.antenna-tv.com/boeviki/index.m3u8
 #EXTINF:-1 tvg-id="AntennaNewReleases.ru" tvg-name="ANTENNA Новинки" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/novinki/picon.png" tvg-language="Russian" group-title="📺 Общие",ANTENNA Новинки
 https://live.antenna-tv.com/novinki/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrArthaus.ru" tvg-name="КАДР Артхаус" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-arthaus/picon.png" tvg-language="Russian" group-title="📺 Общие",КАДР Артхаус
-https://live.antenna-tv.com/kadr-arthaus/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Смотрим 100% К одному" tvg-language="Russian" group-title="📺 Общие",Смотрим 100% К одному
-https://stream.smotrim.ru/hls3/fasttv08/playlist_3.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Башкортостан 24" tvg-language="Russian" group-title="🏙️ Региональные",Башкортостан 24
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 https://bl.rutube.ru/livestream/cf7e6ad2c24ce743b5b60478c176037b/index.m3u8?s=S2rHYaPFD6pFE7zJU_DAEA&e=2076107310&scheme=https
@@ -3114,8 +3083,6 @@ https://streaming.televizor24.cc/live/29-req_offset_28000000-req_window_0-1k_v5.
 https://stream.tvmtm.online/hls/live.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="НТРК Ингушетия" tvg-language="Russian" group-title="🏙️ Региональные",НТРК Ингушетия
 https://ingushetia.mediacdn.ru/cdn/ingushetia/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Первый крымский" tvg-language="Russian" group-title="🏙️ Региональные",Первый крымский
-http://tv.ttk.mx:9132
 #EXTINF:-1 tvg-id="" tvg-name="Первый Крымский" tvg-language="Russian" group-title="🏙️ Региональные",Первый Крымский
 http://live1.1tvcrimea.ru/1tvcrimea.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Раменское ТВ" tvg-language="Russian" group-title="🏙️ Региональные",Раменское ТВ
@@ -3141,12 +3108,10 @@ http://stream.novouralsk-news.ru/echotv24/echotv24-576p.m3u8
 https://streaming.televizor24.cc/live/27-req_offset_28000000-req_window_0-1k_v5.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="OVAA TV HD720" tvg-language="Russian" group-title="🏙️ Региональные",OVAA TV HD720
 http://tv.tuva.ru/ovaa/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Тел+ Астрахань" tvg-logo="https://i.postimg.cc/ydG9W9Pz/1.jpg" tvg-language="Russian" group-title="🏙️ Региональные",Тел+ Астрахань
-https://streaming.astrakhan.ru/telplushd/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Теледом ТВ HD" tvg-language="Russian" group-title="🏙️ Региональные",Теледом ТВ HD
 https://iam-profi.ru/hls-live/livepkgr/_definst_/liveevent/td720.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Телеканал Андийцы" tvg-logo="https://catcast.tv/assets/no-logo.svg" tvg-language="Russian" group-title="🏙️ Региональные",Телеканал Андийцы
-https://v2.catcast.tv/content/34114/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Первый Псковский" tvg-language="Russian" group-title="🏙️ Региональные",Первый Псковский
+http://live-3.otcnet.ru/pskov/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Мульт" tvg-language="Russian" group-title="🧸 Детские",Мульт
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 http://31.148.48.15:80/Mult/index.m3u8
@@ -3178,6 +3143,8 @@ https://live.antenna-tv.com/multfilmy/index.m3u8
 https://live.antenna-tv.com/kadr-mult/index.m3u8
 #EXTINF:-1 tvg-id="BabyTime.ru@SD" tvg-name="Baby Time" tvg-logo="https://i.imgur.com/lW3WIBD.png" tvg-language="Russian" group-title="🧸 Детские",Baby Time
 http://178.134.1.158:8081/babytime/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="О!" tvg-language="Russian" group-title="🧸 Детские",О!
+http://tv.ttk.mx:9092
 #EXTINF:-1 tvg-id="" tvg-name="Мамонтенок" tvg-language="Russian" group-title="🧸 Детские",Мамонтенок
 https://venera.movify.tv/MamontRu/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="КХЛ" tvg-language="Russian" group-title="⚽ Спорт",КХЛ
@@ -3188,24 +3155,31 @@ https://live-gtrk.smotrim.ru/vgtrk/cheboksar/russia24-sd/track_103_1a4943a1/chun
 https://flussonic.mkpnet.ru/tv-ee3651e1e7ce5cbf/tracks-v1a1l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Матч! Футбол 1" tvg-language="Russian" group-title="⚽ Спорт",Матч! Футбол 1
 https://cdn.telecloud.tv/authnoaccess/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Матч! Футбол 3" tvg-language="Russian" group-title="⚽ Спорт",Матч! Футбол 3
+http://tv.ttk.mx:9112
 #EXTINF:-1 tvg-id="" tvg-name="Матч! Арена" tvg-language="Russian" group-title="⚽ Спорт",Матч! Арена
 https://flussonic.mkpnet.ru/tv-9dda1dd9d740a9a4/tracks-v1a1l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Матч! Игра" tvg-language="Russian" group-title="⚽ Спорт",Матч! Игра
 https://flussonic.mkpnet.ru/tv-1bfac9df3d938c1f/tracks-v1a1l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Матч! Страна" tvg-language="Russian" group-title="⚽ Спорт",Матч! Страна
 https://flussonic.mkpnet.ru/tv-6db4f59c21aec361/tracks-v1a1l1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Точка Отрыва" tvg-language="Russian" group-title="⚽ Спорт",Точка Отрыва
+https://flussonic.mkpnet.ru/tv-025f6f42ae5bcfc6/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Живи Активно" tvg-language="Russian" group-title="⚽ Спорт",Живи Активно
 https://flussonic.mkpnet.ru/tv-fa810958620d77d8/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="sportivny" tvg-name="ТВ Спорт HD" tvg-logo="https://iptvx.one/picons/sportivny.png" tvg-language="Russian" group-title="⚽ Спорт",ТВ Спорт HD
-http://live-3.otcnet.ru/sportivny/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ESPN 2" tvg-language="Russian" group-title="⚽ Спорт",ESPN 2
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 http://190.102.242.130:25461/171465451/1234/19
+#EXTINF:-1 tvg-id="" tvg-name="ESPN 5" tvg-language="Russian" group-title="⚽ Спорт",ESPN 5
+#EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
+http://190.102.242.130:25461/171465451/1234/20
 #EXTINF:-1 tvg-id="" tvg-name="ESPN 6" tvg-language="Russian" group-title="⚽ Спорт",ESPN 6
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 http://190.102.242.130:25461/171465451/1234/23
 #EXTINF:-1 tvg-id="" tvg-name="Спортивный" tvg-language="Russian" group-title="⚽ Спорт",Спортивный
 http://live-3.otcnet.ru/sportivny/tracks-v3a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="КХЛ РЕЗЕРВ 2" tvg-language="Russian" group-title="⚽ Спорт",КХЛ РЕЗЕРВ 2
+https://stream1.cinerama.uz/1422/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Кинохит" tvg-language="Russian" group-title="🎬 Кино",Кинохит
 http://185.121.1.163:8083/Kinohit/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Киносемья" tvg-language="Russian" group-title="🎬 Кино",Киносемья
@@ -3214,6 +3188,8 @@ http://185.121.1.163:8083/Kinosemya/tracks-v1a1/mono.m3u8
 http://185.121.1.163:8083/MuzhskoeKino/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Киносвидание" tvg-language="Russian" group-title="🎬 Кино",Киносвидание
 https://flussonic.mkpnet.ru/tv-be2ba983babad866/tracks-v1a1l1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="ИНДИЙСКОЕ КИНО" tvg-language="Russian" group-title="🎬 Кино",ИНДИЙСКОЕ КИНО
+http://91.205.196.18:8000/play/a02q
 #EXTINF:-1 tvg-id="domkino" tvg-name="Дом Кино HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_%D0%94%D0%BE%D0%BC_%D0%9A%D0%B8%D0%BD%D0%BE.png/960px-%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_%D0%94%D0%BE%D0%BC_%D0%9A%D0%B8%D0%BD%D0%BE.png" tvg-language="Russian" group-title="🎬 Кино",Дом Кино HD
 https://streaming.televizor24.cc/live/44-req_offset_28000000-req_window_0-3k_v5.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Мосфильм. Золотая коллекция" tvg-language="Russian" group-title="🎬 Кино",Мосфильм. Золотая коллекция
@@ -3224,8 +3200,8 @@ http://vod.tuva.ru/rusroman/tracks-v1a1/mono.ts.m3u8
 https://flussonic.mkpnet.ru/tv-ccf8c891702508a7/tracks-v1a1l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Русский детектив" tvg-language="Russian" group-title="🎬 Кино",Русский детектив
 https://flussonic.mkpnet.ru/tv-2997fed720614567/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="ЕВРОКИНО HD" tvg-language="Russian" group-title="🎬 Кино",ЕВРОКИНО HD
-http://91.205.196.18:8000/play/a02o
+#EXTINF:-1 tvg-id="" tvg-name="Еврокино" tvg-language="Russian" group-title="🎬 Кино",Еврокино
+http://tv.ttk.mx:9030
 #EXTINF:-1 tvg-id="" tvg-name="TV1000 Русское кино" tvg-language="Russian" group-title="🎬 Кино",TV1000 Русское кино
 https://flussonic.mkpnet.ru/tv-7510472b0133abb2/tracks-v1a1a2l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="НТВ Хит" tvg-language="Russian" group-title="🎬 Кино",НТВ Хит
@@ -3255,7 +3231,9 @@ http://85.117.61.84/mirseriala/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="НСТ" tvg-language="Russian" group-title="🎬 Кино",НСТ
 http://vod.tuva.ru/nst/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="red.ru@HD" tvg-name=".red HD" tvg-logo="https://i.imgur.com/GET9Qut.png" tvg-language="Russian" group-title="🎬 Кино",.red HD
-http://176.113.48.221:8986/111
+http://178.124.152.238:8088/sony
+#EXTINF:-1 tvg-id="" tvg-name="Комедия" tvg-language="Russian" group-title="🎬 Кино",Комедия
+http://tv.ttk.mx:9050
 #EXTINF:-1 tvg-id="AntennaAziatskieUzhasy.ru" tvg-name="ANTENNA Азиатские ужасы" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/aziatskie-uzhasy/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Азиатские ужасы
 https://live.antenna-tv.com/aziatskie-uzhasy/index.m3u8
 #EXTINF:-1 tvg-id="AntennaZhenskoe.ru" tvg-name="ANTENNA Женское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/zhenskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Женское кино
@@ -3266,20 +3244,16 @@ https://live.antenna-tv.com/indiyskoe/index.m3u8
 https://live.antenna-tv.com/2000s/index.m3u8
 #EXTINF:-1 tvg-id="Antenna70S.ru" tvg-name="ANTENNA Кино 70-х" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/70s/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Кино 70-х
 https://live.antenna-tv.com/70s/index.m3u8
-#EXTINF:-1 tvg-id="Antenna80s.ru" tvg-name="ANTENNA Кино 80-х" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/80s/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Кино 80-х
-https://live.antenna-tv.com/80s/index.m3u8
 #EXTINF:-1 tvg-id="AntennaHorrorComedy.ru" tvg-name="ANTENNA Комедии ужасов" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/komedii-uzhasov/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Комедии ужасов
 https://live.antenna-tv.com/komedii-uzhasov/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKoreanCinema.ru" tvg-name="ANTENNA Корейское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/koreyskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Корейское кино
-https://live.antenna-tv.com/koreyskoe/index.m3u8
-#EXTINF:-1 tvg-id="AntennaNemeckoe.ru" tvg-name="ANTENNA Немецкое кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/nemeckoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Немецкое кино
-https://live.antenna-tv.com/nemeckoe/index.m3u8
 #EXTINF:-1 tvg-id="AntennaNewYear.ru" tvg-name="ANTENNA Новогоднее кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/novogodnee/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Новогоднее кино
 https://live.antenna-tv.com/novogodnee/index.m3u8
 #EXTINF:-1 tvg-id="AntennaPodrostki.ru" tvg-name="ANTENNA Подростковое кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/podrostki/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Подростковое кино
 https://live.antenna-tv.com/podrostki/index.m3u8
 #EXTINF:-1 tvg-id="AntennaPsychoThriller.ru" tvg-name="ANTENNA Психологические триллеры" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/psy-trillery/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Психологические триллеры
 https://live.antenna-tv.com/psy-trillery/index.m3u8
+#EXTINF:-1 tvg-id="AntennaRomcom.ru" tvg-name="ANTENNA Романтические комедии" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/romkom/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Романтические комедии
+https://live.antenna-tv.com/romkom/index.m3u8
 #EXTINF:-1 tvg-id="AntennaRussianCinema.ru" tvg-name="ANTENNA Российское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/rossiyskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Российское кино
 https://live.antenna-tv.com/rossiyskoe/index.m3u8
 #EXTINF:-1 tvg-id="AntennaSkandinavskoe.ru" tvg-name="ANTENNA Скандинавское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/skandinavskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Скандинавское кино
@@ -3290,14 +3264,10 @@ https://live.antenna-tv.com/sovetskie-detektivy/index.m3u8
 https://live.antenna-tv.com/sovetskoe/index.m3u8
 #EXTINF:-1 tvg-id="AntennaTureckoe.ru" tvg-name="ANTENNA Турецкое кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/tureckoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Турецкое кино
 https://live.antenna-tv.com/tureckoe/index.m3u8
-#EXTINF:-1 tvg-id="AntennaHorror.ru" tvg-name="ANTENNA Ужасы" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/uzhasy/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Ужасы
-https://live.antenna-tv.com/uzhasy/index.m3u8
 #EXTINF:-1 tvg-id="AntennaYaponskoe.ru" tvg-name="ANTENNA Японское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/yaponskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Японское кино
 https://live.antenna-tv.com/yaponskoe/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrDetektiv.ru" tvg-name="КАДР Детектив" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-detektiv/picon.png" tvg-language="Russian" group-title="🎬 Кино",КАДР Детектив
 https://live.antenna-tv.com/kadr-detektiv/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrKino.ru" tvg-name="КАДР Кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-kino/picon.png" tvg-language="Russian" group-title="🎬 Кино",КАДР Кино
-https://live.antenna-tv.com/kadr-kino/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrKomediya.ru" tvg-name="КАДР Комедия" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-komediya/picon.png" tvg-language="Russian" group-title="🎬 Кино",КАДР Комедия
 https://live.antenna-tv.com/kadr-komediya/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrTriller.ru" tvg-name="КАДР Триллер" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-triller/picon.png" tvg-language="Russian" group-title="🎬 Кино",КАДР Триллер
@@ -3308,10 +3278,14 @@ https://live.antenna-tv.com/kadr-uzhasy/index.m3u8
 https://183.giatvcdn.com/ssh101/ssh101/russerials/chunks.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ИНДИЯ" tvg-language="Russian" group-title="🎬 Кино",ИНДИЯ
 http://91.205.196.18:8000/play/a02r
+#EXTINF:-1 tvg-id="" tvg-name="Кино 1 International" tvg-logo="https://img.catcast.tv/uploads/25062020/logos/38617-5ef3d12196e3e.png" tvg-language="Russian" group-title="🎬 Кино",Кино 1 International
+https://kino-1.catcast.tv/content/38617/index.m3u8
 #EXTINF:-1 tvg-id="kinosat" tvg-name="Киноман" tvg-logo="https://i.imgur.com/38yMv7L.png" tvg-language="Russian" group-title="🎬 Кино",Киноман
 http://flussonic.mkpnet.ru/tv-e055808223a74709/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Киносат" tvg-language="Russian" group-title="🎬 Кино",Киносат
 https://flussonic.mkpnet.ru/tv-e055808223a74709/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Ретро" tvg-language="Russian" group-title="🎬 Кино",Ретро
+http://tv.ttk.mx:9032
 #EXTINF:-1 tvg-id="" tvg-name="СМОТРИМ 100% КЛАССИКА" tvg-language="Russian" group-title="🎬 Кино",СМОТРИМ 100% КЛАССИКА
 https://stream.smotrim.ru/hls3/fasttv03/playlist_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="СМОТРИМ 100% ЛЮБОВЬ" tvg-language="Russian" group-title="🎬 Кино",СМОТРИМ 100% ЛЮБОВЬ
@@ -3325,12 +3299,8 @@ http://188.225.31.197/bpk-tv/000001662/tve/index.m3u8
 http://185.121.1.163:8083/KinoTV/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="star-family" tvg-name="Star Family" tvg-logo="https://i.imgur.com/eGuGHnZ.png" tvg-language="Russian" group-title="🎬 Кино",Star Family
 https://dash2.antik.sk/live/test_star_family_atktv/playlist.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Феникс+Кино" tvg-language="Russian" group-title="🎬 Кино",Феникс+Кино
-http://88.218.242.237:8001/feniks_plus_kino_HD
-#EXTINF:-1 tvg-id="" tvg-name="Сити Эдем - КиноКлассика" tvg-logo="https://i.ibb.co/qyZkQb0/image-1.png" tvg-language="Russian" group-title="🎬 Кино",Сити Эдем - КиноКлассика
-https://cityeden.catcast.tv/content/34185/index.m3u8
-#EXTINF:-1 tvg-id="AntennaSpy.ru" tvg-name="ANTENNA Шпионское кино" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/shpionskoe/picon.png" tvg-language="Russian" group-title="🎬 Кино",ANTENNA Шпионское кино
-https://live.antenna-tv.com/shpionskoe/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="365 Дней" tvg-language="Russian" group-title="🎬 Кино",365 Дней
+http://176.113.48.221:8986/135
 #EXTINF:-1 tvg-id="" tvg-name="МузТВ" tvg-language="Russian" group-title="🎵 Музыкальные",МузТВ
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 https://bl.rutube.ru/livestream/df6fe73494a26f74da51573fd97b9baa/index.m3u8?s=KSu0l7HngRsr0EokBmh6SA&e=2076107327&scheme=https
@@ -3341,6 +3311,8 @@ https://bl.rutube.ru/livestream/b1eb8e90d7e636677b3eb73b4fcbb717/index.m3u8?s=3F
 https://flussonic.mkpnet.ru/tv-3cdc33d3606ba23f/tracks-v1a1l1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Шансон ТВ" tvg-language="Russian" group-title="🎵 Музыкальные",Шансон ТВ
 https://flussonic.mkpnet.ru/tv-181e3f7698288892/tracks-v1a1l1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Музыка 1 International" tvg-logo="https://img.catcast.tv/uploads/25062020/logos/37745-5ef3d10ff0621.png" tvg-language="Russian" group-title="🎵 Музыкальные",Музыка 1 International
+https://kino-1.catcast.tv/content/37745/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Музыка 2 International" tvg-logo="https://img.catcast.tv/uploads/25062020/logos/37742-5ef3cf8ca433c.png" tvg-language="Russian" group-title="🎵 Музыкальные",Музыка 2 International
 https://kino-1.catcast.tv/content/37742/index.m3u8
 #EXTINF:-1 tvg-id="FirstMusicChannel.by@SD" tvg-name="First Music Channel" tvg-logo="https://raw.githubusercontent.com/Monoloshka/iptv/main/logo/first-music-channel.png" tvg-language="Russian" group-title="🎵 Музыкальные",First Music Channel
@@ -3349,6 +3321,10 @@ http://hz1.teleport.cc/HLS/SD.m3u8
 https://kgtv.online/live/muzyka/chunklist_w952237967.m3u8
 #EXTINF:-1 tvg-id="BRIDGEDeluxe.ru@SD" tvg-name="BRIDGE Deluxe" tvg-logo="https://i.imgur.com/EazL8w7.png" tvg-language="Russian" group-title="🎵 Музыкальные",BRIDGE Deluxe
 http://5.188.159.128:8070/Bridge_TV_Deluxe/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Первый музыкальный HD" tvg-language="Russian" group-title="🎵 Музыкальные",Первый музыкальный HD
+http://rtmp.one.by:1300
+#EXTINF:-1 tvg-id="" tvg-name="О!2" tvg-language="Russian" group-title="🎵 Музыкальные",О!2
+https://flussonic.mkpnet.ru/tv-0294ab1062723c48/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Первый музыкальный Россия" tvg-language="Russian" group-title="🎵 Музыкальные",Первый музыкальный Россия
 http://rtmp.one.by:2200
 #EXTINF:-1 tvg-id="" tvg-name="НТВ Стиль" tvg-language="Russian" group-title="🎭 Развлекательные",НТВ Стиль
@@ -3360,8 +3336,6 @@ http://185.121.1.163:8083/Avto24/tracks-v1a1/mono.m3u8
 https://flussonic.mkpnet.ru/tv-319cadb3fff5fb3e/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Наша Тема" tvg-language="Russian" group-title="🎭 Развлекательные",Наша Тема
 https://flussonic.mkpnet.ru/tv-c922a9201f5073f8/tracks-v1a1/mono.ts.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Сарафан" tvg-language="Russian" group-title="🎭 Развлекательные",Сарафан
-http://tv.ttk.mx:9044
 #EXTINF:-1 tvg-id="" tvg-name="СМОТРИМ 100% ПРАЗДНИК" tvg-language="Russian" group-title="🎭 Развлекательные",СМОТРИМ 100% ПРАЗДНИК
 https://stream.smotrim.ru/hls3/fasttv04/playlist_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Смотрим 100% Ток-шоу" tvg-language="Russian" group-title="🎭 Развлекательные",Смотрим 100% Ток-шоу
@@ -3370,16 +3344,14 @@ https://stream.smotrim.ru/hls3/fasttv09/playlist_3.m3u8
 http://tvoetv.space:8080/tvoetv_humor/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Твоё ТВ HD Юмор v3" tvg-logo="https://i.postimg.cc/85hJM1pk/Tvoe-TV-Umor.png" tvg-language="Russian" group-title="🎭 Развлекательные",Твоё ТВ HD Юмор v3
 https://tvoetv.space/tvoetv_humor/mpegts
-#EXTINF:-1 tvg-id="pro-zhizn" tvg-name="Про жизнь HD" tvg-logo="https://iptvx.one/picons/pro-zhizn.png" tvg-language="Russian" group-title="🎭 Развлекательные",Про жизнь HD
-https://27trk.iptv2022.com/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Вопросы и ответы" tvg-language="Russian" group-title="🎭 Развлекательные",Вопросы и ответы
+http://tv.ttk.mx:9038
 #EXTINF:-1 tvg-id="" tvg-name="Моя планета" tvg-language="Russian" group-title="🧠 Познавательные",Моя планета
 http://vod.tuva.ru/myplanet/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Наука 2.0" tvg-language="Russian" group-title="🧠 Познавательные",Наука 2.0
 http://vod.tuva.ru/nauka2/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Живая планета" tvg-language="Russian" group-title="🧠 Познавательные",Живая планета
-http://tv.ttk.mx:9047
-#EXTINF:-1 tvg-id="doktor" tvg-name="Доктор HD" tvg-logo="https://i.imgur.com/VNirxxn.png" tvg-language="Russian" group-title="🧠 Познавательные",Доктор HD
-http://45.11.139.43:8555/doctor/39977957.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Доктор" tvg-language="Russian" group-title="🧠 Познавательные",Доктор
+http://tv.ttk.mx:9058
 #EXTINF:-1 tvg-id="" tvg-name="Охота и рыбалка" tvg-language="Russian" group-title="🧠 Познавательные",Охота и рыбалка
 http://185.121.1.163:8083/OhotaRybalka/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="zagorodnaya-zhizn" tvg-name="Загородная жизнь" tvg-logo="https://i.imgur.com/RoYd5pz.png" tvg-language="Russian" group-title="🧠 Познавательные",Загородная жизнь
@@ -3394,6 +3366,8 @@ https://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Нано ТВ" tvg-language="Russian" group-title="🧠 Познавательные",Нано ТВ
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 https://bl.rutube.ru/livestream/cf958b6c9ae4504be5fc2c1de358a017/index.m3u8?s=UPYFv8whFjfiJM1oYYgRCA&e=2076107300&scheme=https
+#EXTINF:-1 tvg-id="" tvg-name="Техно 24" tvg-language="Russian" group-title="🧠 Познавательные",Техно 24
+http://tv.ttk.mx:9056
 #EXTINF:-1 tvg-id="" tvg-name="Красная Линия" tvg-language="Russian" group-title="🧠 Познавательные",Красная Линия
 https://s55766.cdn.ngenix.net/s55766-media-origin/rline_high/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Мужской" tvg-language="Russian" group-title="🧠 Познавательные",Мужской
@@ -3410,26 +3384,14 @@ https://live.antenna-tv.com/istoriya/index.m3u8
 https://bl.rutube.ru/livestream/f785d738a845cc80658e887843a18ed9/index.m3u8?s=rbGfQdOmWvqHzFoi8ivfQA&e=2076107300&scheme=https
 #EXTINF:-1 tvg-id="" tvg-name="АВТО ПЛЮС" tvg-language="Russian" group-title="🧠 Познавательные",АВТО ПЛЮС
 http://91.205.196.18:8000/play/a026
-#EXTINF:-1 tvg-id="" tvg-name="Домашние животные" tvg-language="Russian" group-title="🧠 Познавательные",Домашние животные
-http://tv.ttk.mx:9035
-#EXTINF:-1 tvg-id="" tvg-name="Драйв" tvg-language="Russian" group-title="🧠 Познавательные",Драйв
-http://tv.ttk.mx:9039
-#EXTINF:-1 tvg-id="" tvg-name="Здоровое ТВ" tvg-language="Russian" group-title="🧠 Познавательные",Здоровое ТВ
-http://tv.ttk.mx:9036
 #EXTINF:-1 tvg-id="" tvg-name="Зоопарк" tvg-language="Russian" group-title="🧠 Познавательные",Зоопарк
 http://tv.ttk.mx:9029
-#EXTINF:-1 tvg-id="AntennaKadrIstoriya.ru" tvg-name="КАДР История" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-istoriya/picon.png" tvg-language="Russian" group-title="🧠 Познавательные",КАДР История
-https://live.antenna-tv.com/kadr-istoriya/index.m3u8
-#EXTINF:-1 tvg-id="AntennaKadrNauka.ru" tvg-name="КАДР Наука" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-nauka/picon.png" tvg-language="Russian" group-title="🧠 Познавательные",КАДР Наука
-https://live.antenna-tv.com/kadr-nauka/index.m3u8
 #EXTINF:-1 tvg-id="AntennaKadrPriroda.ru" tvg-name="КАДР Природа" tvg-logo="https://containercinema.b-cdn.net/ant-8e114372e7/antenna-channels/v1/kadr-priroda/picon.png" tvg-language="Russian" group-title="🧠 Познавательные",КАДР Природа
 https://live.antenna-tv.com/kadr-priroda/index.m3u8
 #EXTINF:-1 tvg-id="konny-mir" tvg-name="Конный Мир HD" tvg-logo="https://i.imgur.com/X6otbK0.png" tvg-language="Russian" group-title="🧠 Познавательные",Конный Мир HD
 http://streaming.astrakhan.ru/astrakhanrusporthd/tracks-v5a1/mono.ts.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Первый Туристический" tvg-logo="https://1tourtv.ru/wp-content/uploads/2026/01/sayt-scaled.png" tvg-language="Russian" group-title="🧠 Познавательные",Первый Туристический
 http://91.186.196.185/hls/hotels/stream.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Пёс и Ко" tvg-language="Russian" group-title="🧠 Познавательные",Пёс и Ко
-http://88.218.242.237:8001/pes-i-ko
 #EXTINF:-1 tvg-id="" tvg-name="СМОТРИМ 100% ФАКТЫ" tvg-language="Russian" group-title="🧠 Познавательные",СМОТРИМ 100% ФАКТЫ
 https://stream.smotrim.ru/hls3/fasttv06/playlist_1.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="РБК" tvg-language="Russian" group-title="📰 Новостные",РБК
@@ -3454,38 +3416,31 @@ http://video.iluki.ru:8080/NVL-KOM-13-OUT-1/tracks-v1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ГЕРМАНИЯ 6" tvg-language="Russian" group-title="📷 Камеры",ГЕРМАНИЯ 6
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 https://stream.neupfarrplatz.r-kom.de
+#EXTINF:-1 tvg-id="" tvg-name="КИНГИСЕПП" tvg-language="Russian" group-title="📷 Камеры",КИНГИСЕПП
+#EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
+http://flussonic.king-online.ru/camera07/tracks-v1/mono.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ЛАХДЕНПОХЬЯ" tvg-language="Russian" group-title="📷 Камеры",ЛАХДЕНПОХЬЯ
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
 https://moidom.citylink.pro/previews/fsb/fsb.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="США VOLLEYBALL" tvg-language="Russian" group-title="📷 Камеры",США VOLLEYBALL
+#EXTINF:-1 tvg-id="" tvg-name="НЕВЕЛЬ" tvg-language="Russian" group-title="📷 Камеры",НЕВЕЛЬ
 #EXTVLCOPT:http-user-agent=WINK/1.130.1 (AndroidTV/9) HlsWinkPlayer
-https://5ab0d1d85f91f.streamlock.net/Riptydz/cam-rt-volleyball.stream/chunklist_w1032612813.m3u8
+https://video.iluki.ru/NVL-KOM-17-OUT-1/tracks-v1/mono.m3u8
 #EXTINF:-1 tvg-id="belarus24" tvg-name="Беларусь 24" tvg-language="Russian" group-title="🇧🇾 Беларусь",Беларусь 24
 http://ott-7.sevstar.net/belarus24/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="Интекс Барановичи" tvg-language="Russian" group-title="🇧🇾 Беларусь",Интекс Барановичи
+http://86.57.177.44:8110/intex
 #EXTINF:-1 tvg-id="" tvg-name="СТВ Беларусь" tvg-language="Russian" group-title="🇧🇾 Беларусь",СТВ Беларусь
 https://edge53.dc.beltelecom.by/ctv/_definst_/ctv.stream/chunklist_w1093126388.m3u8
-#EXTINF:-1 tvg-id="ATR.ua@SD" tvg-name="ATR" tvg-logo="https://i.imgur.com/lRJAXC7.png" tvg-language="Russian" group-title="🇺🇦 Украина",ATR
-#EXTVLCOPT:http-user-agent=UA
-https://ext.cdn.nashnet.tv/228.0.0.49/index.m3u8
-#EXTINF:-1 tvg-id="StarCinema.ru@SD" tvg-name="Star Cinema" tvg-logo="https://i.imgur.com/5sis895.png" tvg-language="Russian" group-title="🇺🇦 Украина",Star Cinema
-http://185.249.173.133:3333/play/a0a9/77716796.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="ДнiпроTV" tvg-language="Russian" group-title="🇺🇦 Украина",ДнiпроTV
 https://vcdn1.produck.company/out/ngrp:dtv_all/chunklist_w550723719_b796000.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Орбiта" tvg-logo="http://orbita.dn.ua/wp-content/uploads/2020/09/logo_Orbita_fin14.png" tvg-language="Russian" group-title="🇺🇦 Украина",Орбiта
 http://ftp.orbita.dn.ua/hls/orbita.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Суспільне Київ" tvg-language="Russian" group-title="🇺🇦 Украина",Суспільне Київ
-#EXTVLCOPT:http-user-agent=UA
-https://ext.cdn.nashnet.tv/228.0.0.41/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Суспільне Крим" tvg-language="Russian" group-title="🇺🇦 Украина",Суспільне Крим
-#EXTVLCOPT:http-user-agent=UA
-https://ext.cdn.nashnet.tv/228.0.0.71/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="Перший західний HD" tvg-language="Russian" group-title="🇺🇦 Украина",Перший західний HD
-#EXTVLCOPT:http-user-agent=UA
-https://ext.cdn.nashnet.tv/228.0.0.162/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="Мир KZ" tvg-language="Russian" group-title="🇰🇿 Казахстан",Мир KZ
 http://tvcdn01.esilnet.kz/tv/mir/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="ktk-kz" tvg-name="КТК" tvg-logo="https://raw.githubusercontent.com/Monoloshka/iptv/main/logo/ktk.png" tvg-language="Russian" group-title="🇰🇿 Казахстан",КТК
 http://89.218.30.37/ktklive/live.hq/chunklist_w1801697713.m3u8
+#EXTINF:-1 tvg-id="Home4K.ru@SD" tvg-name="Home 4K" tvg-logo="https://i.imgur.com/3UXk7JR.png" tvg-language="Russian" group-title="📺 UHD / 4K",Home 4K
+http://88.212.7.14/live/test_home_uhd_tizen/playlist.m3u8
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Вести ФМ" tvg-logo="https://cdn-st1.smotrim.ru/smotrimru/i/favicon/apple-touch-icon-120x120.png" tvg-language="Russian" group-title="📻 Радио",Вести ФМ
 https://icecast-vgtrk.cdnvideo.ru/vestifm_mp3_64kbps
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Европа Плюс" tvg-logo="https://radiomap.eu/2015/images/icon-120.png" tvg-language="Russian" group-title="📻 Радио",Европа Плюс
@@ -3504,6 +3459,8 @@ http://pub0101.101.ru:8000/stream/air/aac/64/102
 http://nashe.streamr.ru/nashe-128.mp3
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Радио Шансон" tvg-language="Russian" group-title="📻 Радио",Радио Шансон
 http://chanson.hostingradio.ru:8041/chanson256.mp3
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="Радио Дача" tvg-language="Russian" group-title="📻 Радио",Радио Дача
+http://listen13.vdfm.ru:8000/dacha
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="DFM Дискач 90-х" tvg-language="Russian" group-title="📻 Радио",DFM Дискач 90-х
 https://dfm-disc90.hostingradio.ru/disc9096.aacp
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="record rock" tvg-logo="https://www.radiorecord.ru/icons/apple-touch-icon.png" tvg-language="Russian" group-title="📻 Радио",record rock
@@ -3811,10 +3768,6 @@ http://chill.friskyradio.com/friskychill_mp3_high
 http://streamer.psyradio.org:8020/;
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Chillout FM" tvg-logo="https://i.postimg.cc/QxCwpCcC/1.png" tvg-language="Russian" group-title="📻 Радио",Chillout FM
 https://listen2.myradio24.com/8795
-#EXTINF:-1 radio="true" tvg-id="" tvg-name="City Radio Pop" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",City Radio Pop
-http://cityradio.ddns.net:8000/citypop
-#EXTINF:-1 radio="true" tvg-id="" tvg-name="City Radio Smooth & Jazz" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",City Radio Smooth & Jazz
-http://cityradio.ddns.net:8000/cityradio48flac
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Classic" tvg-logo="https://cdn.onlineradiobox.com/img/l/5/345.v4.png" tvg-language="Russian" group-title="📻 Радио",Classic
 https://abs.zaycev.fm/classic256k
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Club" tvg-logo="https://cdn.onlineradiobox.com/img/l/5/345.v4.png" tvg-language="Russian" group-title="📻 Радио",Club
@@ -3823,6 +3776,8 @@ https://abs.zaycev.fm/club256k
 https://ais-sa2.cdnstream1.com/1369_128
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Cygnus Radio" tvg-logo="https://i.postimg.cc/3W5dkPxq/1.jpg" tvg-language="Russian" group-title="📻 Радио",Cygnus Radio
 http://108.163.245.230:8026/stream
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="DANCE MUSIC" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",DANCE MUSIC
+http://harddanceradio.ddns.is74.ru:9000/dance.ogg
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Dance Wave" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",Dance Wave
 https://dancewave.online/dance.flac.ogg
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Dance Wave Retro!" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",Dance Wave Retro!
@@ -3873,6 +3828,8 @@ http://ice3.somafm.com/groovesalad-128-aac
 http://14.162.146.90:8000/HANOI90
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="HAPPY HARDCORE" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",HAPPY HARDCORE
 http://harddanceradio.ddns.is74.ru:9000/happyhardcore.ogg
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="Heavy Metal" tvg-logo="https://i.postimg.cc/nr4zRjZQ/8189-5l-LPn-L.png" tvg-language="Russian" group-title="📻 Радио",Heavy Metal
+https://mp3channels.webradio.de/heavy-metal
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Hot Mix Metal" tvg-logo="https://i.postimg.cc/nr4zRjZQ/8189-5l-LPn-L.png" tvg-language="Russian" group-title="📻 Радио",Hot Mix Metal
 https://streaming.hotmixradio.fr/hotmix-metal-en-mp3
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="IBC Tamil" tvg-logo="https://i.postimg.cc/3W5dkPxq/1.jpg" tvg-language="Russian" group-title="📻 Радио",IBC Tamil
@@ -3967,6 +3924,8 @@ https://mscp4.live-streams.nl:8142/lounge.ogg
 https://c2.radioboss.fm:8478/live
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="R'n'B" tvg-logo="https://cdn.onlineradiobox.com/img/l/5/345.v4.png" tvg-language="Russian" group-title="📻 Радио",R'n'B
 https://abs.zaycev.fm/rnb256k
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="Radio Audiomastering" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",Radio Audiomastering
+http://radio.audiomastering.lt:8000/pure
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Radio Beta - Hráme Jubilantom" tvg-logo="https://i.postimg.cc/3W5dkPxq/1.jpg" tvg-language="Russian" group-title="📻 Радио",Radio Beta - Hráme Jubilantom
 http://109.71.67.102:8000/beta_jubilanti.mp3
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Radio Bias" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",Radio Bias
@@ -4035,6 +3994,8 @@ http://radiosputnik.nl:8002/flac
 http://146.59.7.218:8100/stream
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Radio Yeraz" tvg-logo="https://i.postimg.cc/3W5dkPxq/1.jpg" tvg-language="Russian" group-title="📻 Радио",Radio Yeraz
 http://149.255.60.194:8008/stream
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="Rap" tvg-logo="https://cdn.onlineradiobox.com/img/l/5/345.v4.png" tvg-language="Russian" group-title="📻 Радио",Rap
+https://abs.zaycev.fm/rap256k
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Relax" tvg-logo="https://cdn.onlineradiobox.com/img/l/5/345.v4.png" tvg-language="Russian" group-title="📻 Радио",Relax
 https://abs.zaycev.fm/relax256k
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Relaxing Jazz Radio" tvg-logo="https://i.postimg.cc/qMYWQckN/500x500.jpg" tvg-language="Russian" group-title="📻 Радио",Relaxing Jazz Radio
@@ -4053,8 +4014,6 @@ http://harddanceradio.ddns.is74.ru:9000/russian.ogg
 http://162.244.80.34:9648/stream/1/
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="RVE Predici" tvg-logo="https://i.postimg.cc/3W5dkPxq/1.jpg" tvg-language="Russian" group-title="📻 Радио",RVE Predici
 http://162.244.80.32:9468/;stream
-#EXTINF:-1 radio="true" tvg-id="" tvg-name="SCOOTER" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",SCOOTER
-http://harddanceradio.ddns.is74.ru:9000/scooter.ogg
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="SECTOR 00s" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",SECTOR 00s
 http://89.223.45.5:8000/indigo-flac
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="SECTOR 10s FLAC" tvg-logo="https://i.postimg.cc/4yJhwCg3/1.jpg" tvg-language="Russian" group-title="📻 Радио",SECTOR 10s FLAC
@@ -4149,8 +4108,8 @@ http://nashe1.hostingradio.ru/nashe-128.mp3
 http://23.105.238.4/gpm-comedyradio495.aacp
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Dewtone Radio" tvg-logo="https://i.postimg.cc/3NWY0KZV/30425588dbb82b4e0bd4dd2d5cfcc764.jpg" tvg-language="Russian" group-title="📻 Радио",Dewtone Radio
 https://us3.streamingpulse.com/ssl/7278
-#EXTINF:-1 radio="true" tvg-id="" tvg-name="NRJ Ukraine" tvg-logo="https://i.postimg.cc/WzLh40Th/image.png" tvg-language="Russian" group-title="📻 Радио",NRJ Ukraine
-https://cast.mediaonline.net.ua/nrj320
+#EXTINF:-1 radio="true" tvg-id="" tvg-name="Mega Night RADIO" tvg-logo="https://i.postimg.cc/QxCwpCcC/1.png" tvg-language="Russian" group-title="📻 Радио",Mega Night RADIO
+https://listen5.myradio24.com/meganight
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Radio Record" tvg-language="Russian" group-title="📻 Радио",Radio Record
 http://radiorecord.hostingradio.ru/rr_main96.aacp
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Золотая Коллекция - Пикник" tvg-logo="https://101.ru/proxy/vardata/modules/channel/image/03b2c080b5b3af3a239dc81187f136a9.png" tvg-language="Russian" group-title="📻 Радио",Золотая Коллекция - Пикник
@@ -4165,8 +4124,6 @@ https://srv01.gpmradio.ru/stream/pro/aac/64/154
 https://srv01.gpmradio.ru/stream/pro/aac/64/116
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Золотая Коллекция - Чайф" tvg-logo="https://101.ru/proxy/vardata/modules/channel/image/529f449f0fd5552600b56a02447a5c78.png" tvg-language="Russian" group-title="📻 Радио",Золотая Коллекция - Чайф
 https://srv01.gpmradio.ru/stream/pro/aac/64/106
-#EXTINF:-1 radio="true" tvg-id="" tvg-name="Золотая Коллекция - Чиж & Co" tvg-logo="https://101.ru/proxy/vardata/modules/channel/image/fdc1f9a8e0e3643412d8c3aec855cda5.png" tvg-language="Russian" group-title="📻 Радио",Золотая Коллекция - Чиж & Co
-https://srv01.gpmradio.ru/stream/pro/aac/64/221
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Новое Радио" tvg-language="Russian" group-title="📻 Радио",Новое Радио
 http://stream.newradio.ru/moscow.novoe.aacp
 #EXTINF:-1 radio="true" tvg-id="" tvg-name="Эльдорадио" tvg-logo="https://eldoradio.ru/favicon.ico" tvg-language="Russian" group-title="📻 Радио",Эльдорадио
