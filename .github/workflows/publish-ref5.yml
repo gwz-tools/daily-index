@@ -1,0 +1,72 @@
+name: Publish approved REF v5 to Dropbox
+on:
+  push:
+    branches: [preview/telik-v3-5039]
+    paths: ['.github/workflows/publish-ref5.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+# Queue behind the existing scan, without a second scan or a polling runner.
+concurrency:
+  group: daily-index-v5-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SCAN_ID: '52169529844'
+      SCAN_SHA: '00634ccc57e64f56f2dc4b8b0483b96752fa0645'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Require successful branch scan and publication-only change
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SCAN_ID" |
+            jq -e --arg sha "$SCAN_SHA" --arg branch "$GITHUB_REF_NAME" '
+              .head_sha == $sha and .head_branch == $branch and
+              .path == ".github/workflows/refresh.yml" and .event == "push" and
+              .status == "completed" and .conclusion == "success"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" |
+            jq -e --arg sha "$SCAN_SHA" '
+              [.parents[].sha] == [$sha] and
+              [.files[].filename] == [".github/workflows/publish-ref5.yml"]' >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SCAN_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: run-report-${{ env.SCAN_ID }}
+          run-id: ${{ env.SCAN_ID }}
+          github-token: ${{ github.token }}
+          path: scan
+      - name: Recheck playlist and matching coverage and network reports
+        run: |
+          set -euo pipefail
+          python apply_runtime_overrides.py
+          cp scan/preview-v5.m3u playlistRU.m3u
+          cp scan/strict_status.json scan/coverage.json scan/network.json .
+          python - <<'PY'
+          from publish_dropbox import load_config, verified_data
+          import json
+          cfg = load_config('sources.json')
+          assert cfg['dropbox'] == {'path':'/IPTV-GWZ/playlist-full.txt','expected_file_id':'id:KiRq1Z54PGAAAAAAAAAAIg'}
+          assert json.load(open('strict_status.json'))['catalog_version'] == 5
+          verified_data(cfg)
+          PY
+      - name: Update existing Dropbox playlist and read back hash
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          python publish_dropbox.py
