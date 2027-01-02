@@ -1,0 +1,52 @@
+name: TELIK Cinema
+on:
+  workflow_dispatch:
+  schedule:
+    # Friday 03:17 Moscow
+    - cron: '17 0 * * 5'
+permissions:
+  contents: write
+concurrency:
+  group: telik-cinema
+  cancel-in-progress: false
+jobs:
+  cinema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .cinema-cache
+          key: vod-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: vod-v1-
+      - run: python3 -m unittest cinema.tests
+      - run: python3 -m cinema.build
+      - name: Publish only generated files to cinema-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd out
+          sha256sum --check <(python3 -c 'import json;print(json.load(open("version.json"))["sha256"]," all.m3u")')
+          git init -q -b cinema-data
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          gh auth setup-git
+          if git ls-remote --heads origin cinema-data | grep -q refs/heads/cinema-data; then
+            git fetch --depth=1 origin refs/heads/cinema-data
+            git reset --mixed FETCH_HEAD
+          fi
+          git add -- all.m3u catalog.json version.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh TELIK Cinema'
+          git push origin HEAD:refs/heads/cinema-data
+      - name: Update tv box in place and verify Dropbox hashes
+        env:
+          CINEMA_DROPBOX: ${{ secrets.CINEMA_DROPBOX }}
+        run: |
+          if [ -z "$CINEMA_DROPBOX" ]; then
+            echo "::warning::Raw published. Dropbox pending one-time cinema/setup.ps1 authorization."
+            exit 0
+          fi
+          python3 -m cinema.publish

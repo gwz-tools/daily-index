@@ -1,0 +1,8 @@
+https://raw.githubusercontent.com/Dimonovich/TV/refs/heads/Dimonovich/FREE/FILMS.m3u
+https://raw.githubusercontent.com/Karnei4/Karnei4.github.io/master/Films-FREE-Karnei4.m3u
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/movies.m3u
+https://nexonic-technologies.github.io/nexonic-iptv/playlists/vod/series.m3u
+https://dearbulut.github.io/iptv/playlists/vod/movies.m3u
+https://dearbulut.github.io/iptv/playlists/vod/series.m3u
+https://raw.githubusercontent.com/onlinem3u/publicdomainm3u/main/movies.m3u
+https://raw.githubusercontent.com/onlinem3u/publicdomainm3u/main/series.m3u
